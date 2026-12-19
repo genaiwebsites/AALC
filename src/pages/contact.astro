@@ -1,40 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
-import Band from '../components/Band.astro';
+import { ContactChambers } from '../components/ContactChambers';
 import { firm, people } from '../data/firm';
 import { practices } from '../data/practices';
+
+const advocateContacts = people.map(({ slug, name, role, phone }) => ({
+  slug,
+  name,
+  role,
+  phone,
+}));
+const practiceNames = practices.map((p) => p.name);
 ---
-<Base title="Contact" description="Telephone numbers, email and office addresses of Agarwal & Agarwal Law Chambers in Cuttack and Rourkela, Odisha.">
-  <Mast title="Contact the Chambers" lead="Telephone an advocate directly, or write with a short outline of the matter and the date of any notice or order." />
-  <section class="light"><div class="wrap two">
-    <div>
-      <h2 class="sub" style="margin-bottom:18px">By telephone</h2>
-      <dl class="issues one">{people.map((p) => <div><dt>{p.name}</dt><dd><a class="link" href={`tel:${p.phone.replaceAll(' ', '')}`}>{p.phone}</a></dd></div>)}<div><dt>Email</dt><dd><a class="link" href={`mailto:${firm.email}`}>{firm.email}</a></dd></div></dl>
-      <p style="margin-top:26px;color:var(--slate)">{firm.virtual}</p>
-    </div>
-    <div>
-      <h2 class="sub" style="margin-bottom:12px">In writing</h2>
-      <p style="color:var(--slate);margin-bottom:28px;max-width:38em">Your message goes by email to the Chambers. Please leave out confidential details, since writing to us does not make you a client.</p>
-      <form class="form" id="enquiry" action="/enquiry.php" method="post">
-        <div class="pair">
-          <div class="field"><label for="name">Full name</label><input id="name" name="name" maxlength="120" autocomplete="name" required aria-describedby="e1" /><span class="err" id="e1">Enter your name.</span></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" maxlength="200" type="email" autocomplete="email" required aria-describedby="e2" /><span class="err" id="e2">Enter an email address, such as name@example.com.</span></div>
-          <div class="field"><label for="phone">Telephone (optional)</label><input id="phone" name="phone" maxlength="40" type="tel" autocomplete="tel" /></div>
-          <div class="field"><label for="office">Preferred office</label><select id="office" name="office"><option>Cuttack</option><option>Rourkela</option><option>Online</option></select></div>
-          <div class="field"><label for="subject">Subject</label><select id="subject" name="subject">{practices.map((p) => <option>{p.name}</option>)}<option>Something else</option></select></div>
-          <div class="field"><label for="date">Date of notice or order (optional)</label><input id="date" name="date" type="date" /></div>
-        </div>
-        <div class="field"><label for="message">Outline of the matter</label><textarea id="message" name="message" maxlength="1500" required aria-describedby="e3"></textarea><span class="err" id="e3">Write a line or two about the matter.</span></div>
-        <div class="trap" aria-hidden="true"><label for="company_site">Leave this box empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off" /></div>
-        <p class="fine">We use these details only to reply and to check for conflicts of interest. See the <a class="link" href="/privacy/">privacy page</a>.</p>
-        <div class="btns"><button class="btn">Send message</button></div>
-        <p class="unsent" id="unsent" role="alert" hidden><span data-why>Your message was not sent.</span> Please telephone, or write to <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>.</p>
-      </form>
-      <div class="sent" id="sent" tabindex="-1" role="status" hidden><h3>Your message has been sent</h3><p>It is now with the Chambers. If a time limit is close, please also telephone, since an email may not be read the same day.</p></div>
-    </div>
-  </div></section>
-  <Band />
-  <section class="navy"><div class="wrap"><div class="offices">{firm.offices.map((o) => <div class="office"><h2 style="margin-bottom:18px">{o.city}</h2><address>{o.lines.map((l) => <>{l}<br /></>)}</address><p>{o.note}</p><a class="link" href={o.map} rel="noopener">Open in Google Maps</a></div>)}</div></div></section>
+<Base
+  title="Contact"
+  description="Telephone numbers, email and office addresses of Agarwal & Agarwal Law Chambers in Cuttack and Rourkela, Odisha."
+>
+  <Mast
+    wheel
+    band={false}
+    title="Contact the Chambers"
+    lead="Telephone an advocate directly, or write with a short outline of the matter and the date of any notice or order."
+  />
+  <ContactChambers
+    client:load
+    people={advocateContacts}
+    firmEmail={firm.email}
+    virtualNote={firm.virtual}
+    offices={firm.offices}
+    practiceNames={practiceNames}
+  />
 </Base>
-<style>@media (min-width: 640px) { .issues.one > div { grid-template-columns: 1fr auto; } }</style>

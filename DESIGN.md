@@ -422,7 +422,7 @@ Eight main pages in two groups, then the two office addresses.
 |---|---|
 | About, People, Insights, Contact | Practice areas, Sectors, Courts and tribunals, Time limits |
 
-A darker strip below holds the copyright, a one-line disclaimer, and the Disclaimer and Privacy links. **Never list individual practice areas or sectors here.** They have their own index pages.
+A darker strip below holds the copyright and the Disclaimer and Privacy links. **Never list individual practice areas or sectors here.** They have their own index pages.
 
 ---
 

@@ -2,14 +2,12 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import { firm } from '../data/firm';
-import Band from './Band.astro';
 const groups: [string, [string, string][]][] = [
   ['The Chambers', [['About', '/about/'], ['People', '/people/'], ['Insights', '/insights/'], ['Contact', '/contact/']]],
   ['Our work', [['Practice areas', '/practice-areas/'], ['Sectors', '/sectors/'], ['Courts and tribunals', '/forums/'], ['Time limits', '/time-limits/']]],
 ];
 ---
 <footer class="foot">
-  <Band />
   <div class="wrap cols">
     <div class="who">
       <a href="/" aria-label={`${firm.name}, home`}><Image src={logo} width={460} alt="" /></a>
@@ -21,7 +19,6 @@ const groups: [string, [string, string][]][] = [
   </div>
   <div class="legal"><div class="wrap">
     <p>© {new Date().getFullYear()} {firm.name}</p>
-    <p class="say">For general information only. Not legal advice, advertisement or solicitation.</p>
     <nav aria-label="Legal"><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a></nav>
   </div></div>
 </footer>
