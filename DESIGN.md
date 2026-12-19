@@ -256,7 +256,7 @@ Both are open-source Google Fonts. They are served from the site itself through 
 | `.head.split` | 7 : 5 | Section heading with a lead on the right |
 | `.chapter` | 4 : 8 | Practice group beside its list |
 | `.detail` | 7.6 : 4.4 | Detail page with side panel |
-| `.trio` | 1.28 : 1 : 1 | Advocates, with the Managing Partner larger |
+| `.trio` | 3 equal | Advocates |
 | `.sgrid` | 3 equal | All sectors |
 | `.cols` | 1.7 : 1 : 1.15 : 1.35 : 1.2 | Footer |
 
