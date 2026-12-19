@@ -340,7 +340,13 @@ Fifteen icons, one for each practice area, on a 48-unit grid. Strokes are 1.25 w
 
 ### Portraits
 
-Three portraits, 4:5, 1200 × 1500, on one shared navy studio background with matching light. Any new portrait must match. Keep faces natural, and get the person's approval before publishing.
+Three portraits, 4:5, 1200 × 1500. All share one midnight navy studio background with a soft light behind the shoulders and dark corners. Any new portrait must match.
+
+- Formal attire only: a dark suit with a closed white collar and tie, or a plain navy bandhgala. No open collars, patterned cloth, pocket squares or pens.
+- Suits and jackets sit in charcoal or navy. Gilt buttons stay gilt.
+- Two portraits have retouched clothing. Dilip Kumar Agarwal's collar and tie were added. Abhijeet Agarwal's patterned maroon jacket was made plain navy.
+- Retouched cloth must show weave, folds and shadow at full size. Never smooth skin or reshape a face.
+- Get the person's approval before publishing.
 
 ### Logo
 
@@ -557,6 +563,6 @@ Measured on 19 December 2026 from a local copy, on the home page, one practice p
 - A few pages have small inline spacing styles that could become classes.
 - The one-off colours in section 2 are not tokens yet.
 - There are no photographs of the offices.
-- Two portraits show signs of retouching up close. A proper portrait session would fix this.
+- The original portrait photos are soft at full size, the one of Dilip Kumar Agarwal most of all. A new portrait session would give sharper files.
 - There is no Odia or Hindi version, though the typeface family allows for one.
 - Safari, Firefox and real phones have not been tested.
