@@ -153,13 +153,6 @@ const plates: Record<string, () => string> = {
 };
 export const plate = (slug: string) => { k = 0; return plates[slug](); };
 
-/** Chain of counter-phased waves, as on a banknote or stamp paper. One seamless tile. */
-export const guilloche = (w = 72, h = 26) => {
-  const wave = (amp: number, ph: number) => curve(range(27).map((i): P => { const x = (i - 1) * (w / 24); return [x, h / 2 + amp * Math.sin((x / w) * T + ph)]; }));
-  const A = h / 2 - 1.5;
-  return range(7).map((i) => { const a = A * (1 - (i / 3)); return `<path d="${wave(a, 0)}"/><path d="${wave(a * 0.72, Math.PI / 2)}"/>`; }).join('');
-};
-
 // 48-unit practice icons. `g` strokes take the gold accent.
 const I: Record<string, [string, string]> = {
   'tender-public-procurement': ['M6 14h36v24H6zM6 14l18 14 18-14M6 38l12.5-14M42 38 29.5 24', 'M24 23.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10M21.5 33l-1.5 6 4-2 4 2-1.5-6'],

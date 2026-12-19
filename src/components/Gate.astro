@@ -1,11 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
-import Band from './Band.astro';
 import Wheel from './Wheel.astro';
 ---
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <Band />
   <div class="mid">
     <div class="wrap">
       <div class="panel" data-ask>
@@ -31,6 +29,5 @@ import Wheel from './Wheel.astro';
       </div>
     </div>
   </div>
-  <Band />
   <Wheel eager />
 </div>
