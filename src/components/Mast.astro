@@ -1,0 +1,20 @@
+---
+import Band from './Band.astro';
+import Wheel from './Wheel.astro';
+interface Props { title: string; lead?: string; crumbs?: [string, string][]; wheel?: boolean; band?: boolean; morph?: string }
+const { title, lead, crumbs = [], wheel, band = true } = Astro.props;
+const art = Astro.slots.has('art');
+---
+<div class:list={['mast', wheel && 'round-art']}>
+  {wheel && <Wheel eager />}
+  <div class:list={['wrap in', art && 'has-art']}>
+    <div>
+      {crumbs.length > 0 && <nav class="crumb" aria-label="Breadcrumb">{crumbs.map(([t, h]) => <a href={h}>{t}</a>)}</nav>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {art && <div class="art"><slot name="art" /></div>}
+  </div>
+</div>
+{band && <Band />}

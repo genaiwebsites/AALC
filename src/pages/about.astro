@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import Band from '../components/Band.astro';
+import Person from '../components/Person.astro';
+import seal from '../assets/brand/seal.png';
+import { people } from '../data/firm';
+---
+<Base title="The Chambers" description="The history, outlook and working method of Agarwal & Agarwal Law Chambers, founded on a tax practice begun in Rourkela in 1992.">
+  <Mast wheel title="A family of advocates, and a practice built on preparation" lead="Agarwal & Agarwal Law Chambers grew from an indirect tax practice begun in Rourkela in 1992. It now advises and represents clients across fifteen areas of law." />
+  <section class="light"><div class="wrap two">
+    <h2>How it began</h2>
+    <div class="prose serif">
+      <p>Dilip Kumar Agarwal moved to Rourkela in 1988 and joined the chamber of Mr S.C. Agarwal, Senior Advocate, while still reading law. He began his own practice in 1992, in a steel city where indirect tax touches almost every business.</p>
+      <p>His sons Abhisek and Abhijeet also became advocates. Together they brought tender and constitutional litigation, arbitration, insolvency, intellectual property and labour law to a practice already rooted in tax.</p>
+      <p>The Chambers now have offices in Cuttack, the seat of the High Court, and in Rourkela, where the work began.</p>
+    </div>
+  </div></section>
+  <section class="light paper"><div class="wrap two">
+    <h2>Our outlook</h2>
+    <div class="prose">
+      <p class="lead" style="color:var(--ink)">Our clients range from first-time founders to large industrial companies, in Odisha and elsewhere. They need different things from us, but all of them need a clear answer they can act on.</p>
+      <p>We want the law to be accessible: explained without jargon, with the risks of each course set out before it is chosen. The words on our seal are “Access to Justice”, and we take them as a working instruction.</p>
+      <p>We also aim to stay current. Tax, insolvency, labour, shipping and mining law have all been rewritten in recent months. Advice based on the old text can do harm.</p>
+    </div>
+  </div></section>
+  <Band />
+  <section class="navy"><div class="wrap">
+    <div class="head split"><h2>How we handle a matter</h2><p class="lead">Litigation follows a sequence. So does the preparation for it.</p></div>
+    <ol class="method">
+      <li><h3>Find the crux</h3><p>We read the papers before we give a view. Most disputes turn on one or two points, and the first task is to identify them.</p></li>
+      <li><h3>Set out a roadmap</h3><p>You receive a candid assessment, the forum, the time limits, the likely stages and the alternatives, including settlement.</p></li>
+      <li><h3>Draft with care</h3><p>Pleadings are researched and written to be read by a busy court: accurate, ordered and no longer than they need to be.</p></li>
+      <li><h3>Argue with measure</h3><p>We prepare for the question the Bench is likely to ask, and present the case with courtesy and without exaggeration.</p></li>
+    </ol>
+  </div></section>
+  <Band />
+  <section class="light"><div class="wrap two">
+    <Image src={seal} width={560} alt="Seal of the Chambers, with the words Access to Justice" class="sealimg" />
+    <div class="prose"><h2>What guides us</h2>
+      <dl class="issues">
+        <div><dt>Candour</dt><dd>We tell you what is weak in your case as well as what is strong.</dd></div>
+        <div><dt>Confidence</dt><dd>What a client tells an advocate is protected by professional privilege, subject to the exceptions the law provides.</dd></div>
+        <div><dt>Independence</dt><dd>We check for conflicts before we accept instructions, and decline where we cannot act freely.</dd></div>
+        <div><dt>Rigour</dt><dd>Principled advocacy rests on careful research and on the facts as they are.</dd></div>
+      </dl></div>
+  </div></section>
+  <section class="light paper"><div class="wrap"><div class="head"><h2>The advocates</h2></div><div class="trio">{people.map((p) => <Person p={p} />)}</div></div></section>
+</Base>
+<style>
+  .method { display: grid; gap: 36px clamp(24px, 3vw, 48px); }
+  .method li { border-top: 1px solid var(--gold); padding-top: 22px; }
+  .method h3 { margin-bottom: 12px; }
+  @media (min-width: 720px) { .method { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .method { grid-template-columns: repeat(4, 1fr); } }
+  .sealimg { width: min(100%, 380px); background: var(--navy-900); border-radius: 50%; padding: 12px; align-self: start; }
+  .prose .issues { margin-top: 28px; }
+</style>

@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/anek-latin/standard.css';
+import '@fontsource-variable/baskervville/index.css';
+import '../styles/global.css';
+import anek from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import bask from '@fontsource-variable/baskervville/files/baskervville-latin-wght-normal.woff2?url';
+import { firm, people } from '../data/firm';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Gate from '../components/Gate.astro';
+
+interface Props { title: string; description: string; crumbs?: [string, string][]; ld?: object[]; gate?: boolean; type?: string; noindex?: boolean }
+const { title, description, crumbs = [], ld = [], gate = true, type = 'website', noindex } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const full = Astro.url.pathname === '/' ? title : `${title} | ${firm.name}`;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const graph = [
+  {
+    '@type': 'LegalService', '@id': abs('/#firm'), name: firm.name, alternateName: firm.short, url: firm.url, email: firm.email,
+    logo: abs('/icon-512.png'), image: abs('/og.png'), telephone: people.map((p) => p.phone),
+    areaServed: { '@type': 'State', name: 'Odisha' },
+    address: firm.offices.map((o) => ({ '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.city, addressRegion: 'Odisha', postalCode: o.pin, addressCountry: 'IN' })),
+    employee: people.map((p) => ({ '@id': abs(`/people/${p.slug}/#person`) })),
+  },
+  ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [...crumbs, [title, Astro.url.pathname]].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(href) })) }] : []),
+  ...ld,
+];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0a2039" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={firm.name} />
+    <meta property="og:image" content={abs('/og.png')} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={bask} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={anek} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {gate && <script is:inline>try { if (localStorage.getItem('aalc-notice') !== '2026-12') throw 0 } catch { document.documentElement.classList.add('gated') }</script>}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {gate && <Gate />}
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

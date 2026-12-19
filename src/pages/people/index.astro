@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mast from '../../components/Mast.astro';
+import Person from '../../components/Person.astro';
+import { people } from '../../data/firm';
+---
+<Base title="People" description="The advocates of Agarwal & Agarwal Law Chambers: Dilip Kumar Agarwal, Abhisek Agarwal and Abhijeet Agarwal.">
+  <Mast title="People" lead="Three advocates, one family. Between them they cover tax, commercial, constitutional and regulatory work before courts and tribunals across the country." />
+  <section class="light"><div class="wrap"><div class="trio">{people.map((p) => <Person p={p} eager level="h2" />)}</div></div></section>
+</Base>

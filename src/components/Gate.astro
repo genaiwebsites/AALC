@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import Band from './Band.astro';
+import Wheel from './Wheel.astro';
+---
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <Band />
+  <div class="mid">
+    <div class="wrap">
+      <div class="panel" data-ask>
+        <Image src={logo} width={440} alt="A & A Law Chambers" loading="eager" />
+        <h2 id="gate-title" tabindex="-1">A notice before you enter</h2>
+        <p>The rules of the Bar Council of India do not permit advocates to advertise or solicit work. By choosing “I agree”, you confirm that:</p>
+        <ul>
+          <li>you are seeking information about A &amp; A Law Chambers of your own accord, and no advertisement, personal communication, invitation or inducement of any kind has brought you here;</li>
+          <li>the material on this website is for general information. It is not legal advice and should not be acted on without advice on your own facts;</li>
+          <li>reading this website, or writing to us through it, does not create an advocate and client relationship; and</li>
+          <li>the Chambers are not liable for any action taken in reliance on this website.</li>
+        </ul>
+        <div class="choice">
+          <div class="btns"><button class="btn" data-agree>I agree</button><button class="btn ghost" data-decline>I do not agree</button></div>
+          <p class="navy-link"><a class="link" style="color:var(--gold-light)" href="/disclaimer/">Read the full disclaimer</a></p>
+        </div>
+      </div>
+      <div class="panel" data-refused hidden>
+        <Image src={logo} width={440} alt="A & A Law Chambers" loading="eager" />
+        <h2 tabindex="-1">You have chosen not to enter</h2>
+        <p>This website is available only to visitors who accept the notice. You may close this page, or read the notice again.</p>
+        <div class="btns"><button class="btn" data-again>Read the notice again</button></div>
+      </div>
+    </div>
+  </div>
+  <Band />
+  <Wheel eager />
+</div>

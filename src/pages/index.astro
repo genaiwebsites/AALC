@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import Icon from '../components/Icon.astro';
+import Person from '../components/Person.astro';
+import Plate from '../components/Plate.astro';
+import Posts from '../components/Posts.astro';
+import Wheel from '../components/Wheel.astro';
+import { firm, people } from '../data/firm';
+import { insights } from '../data/insights';
+import { limitById } from '../data/limits';
+import { practiceGroups, practices } from '../data/practices';
+import { sectors } from '../data/sectors';
+const papers: [string, string, string, string][] = [
+  ['An arbitral award', 's34', 'to apply to have it set aside', 'arbitration-adr'],
+  ['A SARFAESI demand notice', 'sar13', 'to pay, or object in writing to the lender', 'debt-recovery'],
+  ['A GST demand order', 'gst107', 'to file the first appeal', 'taxation'],
+  ['An insolvency demand notice from a supplier', 'ibc8', 'to pay, or show a dispute that already existed', 'banking-insolvency'],
+  ['A summons in a commercial suit', 'ws', 'to file a written statement', 'company-commercial'],
+  ['A letter rejecting your bid', 'writ', 'but courts expect a challenge within days, before work begins', 'tender-public-procurement'],
+  ['A State order on your mining lease', 'mcr', 'to seek revision by the Central Government', 'mining-laws'],
+  ['An opposition to your trade mark', 'tmcs', 'to file a counter-statement', 'intellectual-property'],
+];
+---
+<Base title="Agarwal & Agarwal Law Chambers | Advocates in Cuttack and Rourkela" description="Agarwal & Agarwal Law Chambers advise and represent clients in tax, tenders, mining, insolvency, arbitration, company and public law from Cuttack and Rourkela, Odisha.">
+  <section class="hero">
+    <Wheel live eager />
+    <div class="wrap"><div class="hero-copy">
+      <h1>Strategic litigation and advisory for a changing India</h1>
+      <p>Agarwal &amp; Agarwal Law Chambers appear before courts and tribunals across the country, from chambers in Cuttack and Rourkela.</p>
+      <div class="btns"><a class="btn" href="/practice-areas/">Explore practice areas</a><a class="btn ghost" href="/contact/">Contact the Chambers</a></div>
+    </div></div>
+  </section>
+  <Band />
+
+  <section class="light"><div class="wrap">
+    <p class="statement">We aspire to practise law as a living, evolving discipline: one that adapts to societal change, technological advancement and global realities, while remaining firmly rooted in ethics, constitutional values and the rule of law.</p>
+    <a class="link" href="/about/">About the Chambers</a>
+  </div></section>
+
+  <section class="light paper" aria-labelledby="h-practice"><div class="wrap">
+    <div class="head split"><h2 id="h-practice">Areas of practice</h2><p class="lead">The practice began in indirect tax in 1992. It now covers fifteen areas, in four groups.</p></div>
+    {practiceGroups.map((g) => <div class="chapter"><div><h3>{g.id}</h3><p>{g.note}</p></div>
+      <ul class="plist">{practices.filter((p) => p.group === g.id).map((p) => <li><a href={`/practice-areas/${p.slug}/`}><Icon name={p.slug} /><b>{p.name}</b></a></li>)}</ul></div>)}
+  </div></section>
+  <Band />
+
+  <section class="navy" aria-labelledby="h-sector"><div class="wrap">
+    <div class="head split"><h2 id="h-sector">Sectors we understand</h2><p class="lead">A tax dispute in a steel plant is not the same as one in a hospital. Each sector has its own contracts, regulators and records.</p></div>
+    <ul class="stage">{sectors.map((s, i) => <li class={i === 0 ? 'on' : undefined}><a href={`/sectors/${s.slug}/`}><span class="name">{s.name}</span><figure><Plate name={s.slug} /><figcaption class="cap">{s.line}</figcaption></figure></a></li>)}</ul>
+  </div></section>
+  <Band />
+
+  <section class="light" aria-labelledby="h-paper"><div class="wrap two papers">
+    <div class="aside-head"><h2 id="h-paper">Start with the paper in your hand</h2><p class="lead">Most matters begin with a document and a date. Here are eight common ones, and the first time limit that usually follows.</p><p><a class="link" href="/time-limits/">See all time limits</a></p></div>
+    <div class="rows">{papers.map(([d, l, t, p]) => <a class="row" href={`/practice-areas/${p}/`}><b>{d}</b><span class="time">{limitById[l].time}</span><small>{t}</small></a>)}</div>
+  </div></section>
+
+  <section class="light paper" aria-labelledby="h-people"><div class="wrap">
+    <div class="trio titled"><div class="over"><h2 id="h-people">The advocates</h2><p class="lead">A father and two sons, each with a distinct field of work.</p></div>{people.map((p) => <Person p={p} />)}</div>
+  </div></section>
+  <Band />
+
+  <section class="navy" aria-label="Offices"><div class="wrap">
+    <div class="offices">{firm.offices.map((o, i) => <div class="office"><h2>{o.city}</h2><p>{o.note}</p><a class="link" href={i ? '/contact/' : '/forums/'}>{i ? 'Find the office' : 'Courts and tribunals'}</a></div>)}</div>
+    <p style="margin-top:32px">{firm.virtual}</p>
+  </div></section>
+  <Band />
+
+  <section class="light" aria-labelledby="h-notes"><div class="wrap">
+    <div class="head inline"><h2 id="h-notes">Recent notes on the law</h2><a class="link" href="/insights/">Read all notes</a></div>
+    <Posts items={insights.slice(0, 3)} />
+  </div></section>
+</Base>

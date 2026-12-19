@@ -1,0 +1,5 @@
+---
+import type { Limit } from '../data/limits';
+const { items } = Astro.props as { items: Limit[] };
+---
+<ul class="rows">{items.map((l) => <li class="row" id={l.id} data-q={`${l.step} ${l.law} ${l.extra} ${l.group}`.toLowerCase()}><b>{l.step}</b><span class="time">{l.time}</span><small>{l.extra}<br />{l.law}</small></li>)}</ul>

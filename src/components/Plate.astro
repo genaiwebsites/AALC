@@ -1,0 +1,5 @@
+---
+import { plate } from '../lib/art';
+const { name, morph } = Astro.props;
+---
+<svg class="plate" viewBox="0 0 480 400" aria-hidden="true" style={morph && `view-transition-name:plate-${name}`} set:html={plate(name)} />

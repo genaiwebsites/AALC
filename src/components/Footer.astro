@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { firm, people } from '../data/firm';
+import { practices } from '../data/practices';
+import { sectors } from '../data/sectors';
+import Band from './Band.astro';
+import Wheel from './Wheel.astro';
+const contact = Astro.url.pathname.startsWith('/contact');
+---
+<footer class="foot">
+  <Band />
+  <Wheel />
+  <div class="wrap">
+    {!contact && <section class="speak" aria-labelledby="speak">
+      <div><h2 id="speak">Contact the Chambers</h2><p class="lead" style="color:inherit">Write with a short outline and the date of any notice or order. Please do not send confidential papers until we have confirmed that we can act.</p><div class="btns" style="margin-top:30px"><a class="btn" href="/contact/">Contact details</a></div></div>
+      <ul>{people.map((p) => <li><span>{p.name}</span><a href={`tel:${p.phone.replaceAll(' ', '')}`}>{p.phone}</a></li>)}<li><span>Email</span><a href={`mailto:${firm.email}`}>{firm.email}</a></li></ul>
+    </section>}
+    <div class="cols">
+      <div class="who"><Image src={logo} width={460} alt={firm.name} /><p>Advocates in Cuttack and Rourkela, in practice since 1992.</p></div>
+      <nav aria-labelledby="f-p"><h2 id="f-p">Practice areas</h2><ul>{practices.map((p) => <li><a href={`/practice-areas/${p.slug}/`}>{p.name}</a></li>)}</ul></nav>
+      <nav aria-labelledby="f-s"><h2 id="f-s">Sectors</h2><ul>{sectors.map((p) => <li><a href={`/sectors/${p.slug}/`}>{p.name}</a></li>)}</ul></nav>
+      <nav aria-labelledby="f-c"><h2 id="f-c">Chambers</h2><ul>{[['About', '/about/'], ['People', '/people/'], ['Courts and tribunals', '/forums/'], ['Time limits', '/time-limits/'], ['Insights', '/insights/'], ['Contact', '/contact/']].map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+      <div><h2>Offices</h2>{firm.offices.map((o) => <address><strong style="color:#fff;font-weight:500">{o.city}</strong><br />{o.lines.map((l) => <>{l}<br /></>)}</address>)}</div>
+    </div>
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {firm.name}. This website gives general information and is not legal advice, an advertisement or an invitation to engage the Chambers.</p>
+      <nav aria-label="Legal"><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a></nav>
+    </div>
+  </div>
+</footer>

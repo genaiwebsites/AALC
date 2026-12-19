@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mast from '../../components/Mast.astro';
+import Plate from '../../components/Plate.astro';
+import { practiceBySlug } from '../../data/practices';
+import { sectors } from '../../data/sectors';
+export const getStaticPaths = () => sectors.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: sectors[(i + 1) % sectors.length] } }));
+const { s, next } = Astro.props;
+const crumbs: [string, string][] = [['Sectors', '/sectors/']];
+---
+<Base title={s.name} description={`Legal advice and representation for the ${s.name.replace('MSME', 'small enterprise')} sector in Odisha. ${s.line}`} {crumbs}>
+  <Mast title={s.name} lead={s.line} {crumbs}><Plate slot="art" name={s.slug} morph /></Mast>
+  <div class="light"><div class="wrap detail">
+    <div>
+      <section class="prose serif">{s.intro.map((t) => <p>{t}</p>)}</section>
+      <section><h2>Where legal questions arise</h2><dl class="issues">{s.issues.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+      <section class="note"><h2>What to watch</h2><p>{s.watch}</p></section>
+    </div>
+    <aside class="side" aria-label="Related"><div>
+      <h2>Practice areas that apply</h2><ul>{s.practices.map((p) => <li><a class="link" href={`/practice-areas/${p}/`}>{practiceBySlug[p].name}</a></li>)}</ul>
+      <h2>Next sector</h2><ul><li><a class="link" href={`/sectors/${next.slug}/`}>{next.name}</a></li></ul>
+    </div></aside>
+  </div></div>
+</Base>

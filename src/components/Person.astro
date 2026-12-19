@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.jpg', { eager: true });
+const { p, link = true, eager, level: H = 'h3' } = Astro.props;
+const src = shots[`../assets/people/${p.slug}.jpg`].default;
+const Tag = link ? 'a' : 'div';
+---
+<div class="person"><Tag href={link ? `/people/${p.slug}/` : undefined}>
+  <div class="shot" style={`view-transition-name:face-${p.slug}`}><Image src={src} widths={[480, 800, 1200]} sizes="(max-width: 719px) 90vw, 40vw" alt={`Portrait of ${p.name}`} loading={eager ? 'eager' : 'lazy'} quality={82} /></div>
+  {link && <><H class="t">{p.name}</H><p class="role">{p.role}</p><p>{p.line}</p></>}
+</Tag></div>

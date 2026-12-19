@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mast from '../../components/Mast.astro';
+import Person from '../../components/Person.astro';
+import { firm, people } from '../../data/firm';
+import { practiceBySlug } from '../../data/practices';
+export const getStaticPaths = () => people.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props;
+const crumbs: [string, string][] = [['People', '/people/']];
+const ld = [{ '@type': 'Person', '@id': `${firm.url}/people/${p.slug}/#person`, name: p.name, jobTitle: p.role, telephone: p.phone, email: p.email, worksFor: { '@id': `${firm.url}/#firm` }, knowsAbout: p.practice.map((s) => practiceBySlug[s].name) }];
+---
+<Base title={`${p.name}, ${p.role}`} description={`${p.name}, ${p.role} at ${firm.name}. ${p.line}`} {crumbs} {ld} type="profile">
+  <Mast title={p.name} lead={`${p.role}. ${p.since}.`} {crumbs} />
+  <div class="light"><div class="wrap bio">
+    <Person {p} link={false} eager />
+    <div class="detail" style="display:block">
+      <section class="prose serif">{p.bio.map((t) => <p>{t}</p>)}</section>
+      <section><h2>Areas of practice</h2><ul class="ticks">{p.practice.map((s) => <li><a class="link" href={`/practice-areas/${s}/`}>{practiceBySlug[s].name}</a></li>)}</ul></section>
+      <section><h2>Details</h2><dl class="issues">{p.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div><dt>Telephone</dt><dd><a class="link" href={`tel:${p.phone.replaceAll(' ', '')}`}>{p.phone}</a></dd></div><div><dt>Email</dt><dd><a class="link" href={`mailto:${p.email}`}>{p.email}</a></dd></div></dl></section>
+    </div>
+  </div></div>
+</Base>

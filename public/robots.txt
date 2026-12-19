@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aalc.co.in/sitemap-index.xml

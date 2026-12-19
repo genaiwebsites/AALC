@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mast from '../../components/Mast.astro';
+import Icon from '../../components/Icon.astro';
+import Limits from '../../components/Limits.astro';
+import Posts from '../../components/Posts.astro';
+import { people } from '../../data/firm';
+import { forums } from '../../data/forums';
+import { insights } from '../../data/insights';
+import { limitById } from '../../data/limits';
+import { practices } from '../../data/practices';
+import { sectorBySlug } from '../../data/sectors';
+export const getStaticPaths = () => practices.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props;
+const who = people.filter((x) => x.practice.includes(p.slug));
+const notes = insights.filter((i) => i.practice === p.slug);
+const crumbs: [string, string][] = [['Practice areas', '/practice-areas/']];
+---
+<Base title={p.name} description={p.summary} {crumbs}>
+  <Mast title={p.name} lead={p.summary} {crumbs}><Icon slot="art" name={p.slug} /></Mast>
+  <div class="light"><div class="wrap detail">
+    <div>
+      <section class="prose serif">{p.intro.map((t) => <p>{t}</p>)}</section>
+      <section><h2>What we handle</h2><ul class="ticks">{p.matters.map((m) => <li>{m}</li>)}</ul></section>
+      {p.limits.length > 0 && <section><h2>Time limits to watch</h2><Limits items={p.limits.map((l) => limitById[l])} /><p style="margin-top:22px"><a class="link" href="/time-limits/">See all time limits</a></p></section>}
+      <section class="faq"><h2>Common questions</h2>{p.qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+      {notes.length > 0 && <section><h2>Related notes</h2><Posts items={notes} wide /></section>}
+    </div>
+    <aside class="side" aria-label="At a glance"><div>
+      <h2>Governing law</h2><ul>{p.laws.map((l) => <li>{l}</li>)}</ul>
+      <h2>Where it is heard</h2><ul>{p.forums.map((f) => <li>{forums[f].name}</li>)}</ul>
+      {p.sectors.length > 0 && <><h2>Related sectors</h2><ul>{p.sectors.map((s) => <li><a class="link" href={`/sectors/${s}/`}>{sectorBySlug[s].name}</a></li>)}</ul></>}
+      {who.length > 0 && <><h2>Advocates</h2><ul>{who.map((x) => <li><a class="link" href={`/people/${x.slug}/`}>{x.name}</a></li>)}</ul></>}
+    </div></aside>
+  </div></div>
+</Base>

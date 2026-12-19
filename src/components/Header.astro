@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { firm } from '../data/firm';
+const links: [string, string][] = [['The Chambers', '/about/'], ['Practice areas', '/practice-areas/'], ['Sectors', '/sectors/'], ['People', '/people/'], ['Time limits', '/time-limits/'], ['Insights', '/insights/'], ['Contact', '/contact/']];
+const cur = (h: string) => (Astro.url.pathname === h ? 'page' : Astro.url.pathname.startsWith(h) ? 'true' : undefined);
+---
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${firm.name}, home`}><Image src={logo} width={414} alt="" loading="eager" /></a>
+    <nav class="nav" aria-label="Main">{links.map(([t, h]) => <a href={h} aria-current={cur(h)}>{t}</a>)}</nav>
+    <div class="tools">
+      <button class="round" data-open="find" aria-label="Search this website" title="Search (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.500 15.500 5 5" /></svg></button>
+      <button class="round burger" data-open="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="wrap">
+    <div class="bar"><span class="brand"><Image src={logo} width={414} alt={firm.short} /></span><button class="round" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg></button></div>
+    <nav aria-label="Menu"><ul>{[...links.slice(0, 4), ['Courts and tribunals', '/forums/'], ...links.slice(4)].map(([t, h]) => <li><a href={h} aria-current={cur(h)}>{t}</a></li>)}</ul></nav>
+    <p class="small">Cuttack and Rourkela, Odisha<br /><a href={`mailto:${firm.email}`}>{firm.email}</a></p>
+  </div>
+</dialog>
+<dialog class="find" id="find" aria-label="Search this website">
+  <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.500 15.500 5 5" /></svg><span class="sr">Search</span><input type="search" placeholder="Try SARFAESI, royalty or arrest of a ship" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="find-list" /></label>
+  <ul id="find-list" role="listbox" aria-label="Results"></ul>
+  <p role="status" hidden>Nothing matches that. Try a statute, a court or a kind of notice.</p>
+</dialog>

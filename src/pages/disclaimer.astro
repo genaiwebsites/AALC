@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Mast from '../components/Mast.astro';
+import { firm } from '../data/firm';
+---
+<Base title="Disclaimer" description="Terms on which the website of Agarwal & Agarwal Law Chambers is made available, in keeping with the rules of the Bar Council of India." gate={false}>
+  <Mast title="Disclaimer" lead="Please read this page with the notice shown when you enter the website." />
+  <section class="light"><div class="wrap"><div class="article prose">
+    <section class="serif"><h2>No advertisement or solicitation</h2><p>The rules of the Bar Council of India do not permit advocates to advertise or to solicit work. Nothing on this website is an advertisement, a personal communication, an invitation or an inducement of any kind to engage {firm.name} (“the Chambers”) or any of its members. The website exists to give basic information to those who look for it of their own accord.</p></section>
+    <section class="serif"><h2>No legal advice</h2><p>The articles, guides and tables here are general in nature. They may not reflect the latest change in the law, and they do not take account of your circumstances. Time limits in particular depend on facts. Please obtain advice before you act, or decide not to act, on anything you read here.</p></section>
+    <section class="serif"><h2>No advocate and client relationship</h2><p>Reading this website, sending an email or submitting a form does not create an advocate and client relationship. That begins only when the Chambers confirm in writing that they have accepted instructions. Until then, please do not send confidential or time-sensitive information.</p></section>
+    <section class="serif"><h2>Liability</h2><p>The Chambers take care over the content of this website but give no warranty that it is complete, accurate or current. To the extent the law allows, the Chambers are not liable for any loss arising from its use or from reliance on it.</p></section>
+    <section class="serif"><h2>Links</h2><p>Links to other websites are given for reference. The Chambers do not control those websites and do not endorse what they contain.</p></section>
+    <section class="serif"><h2>Intellectual property</h2><p>The name, logo, text and artwork on this website belong to the Chambers. They may not be copied or republished without written permission, except as the law allows.</p></section>
+    <section class="serif"><h2>Illustrations and photographs</h2><p>The engraved drawings are illustrative. They do not depict any client or project. Portraits of the advocates have been retouched for attire and background.</p></section>
+    <section class="serif"><h2>Governing law</h2><p>These terms are governed by the laws of India. Courts at Cuttack, Odisha have jurisdiction.</p><p>Last reviewed on {firm.reviewed}.</p></section>
+  </div></div></section>
+</Base>

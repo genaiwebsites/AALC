@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mast from '../../components/Mast.astro';
+import { firm } from '../../data/firm';
+import { fmtDate, insights } from '../../data/insights';
+import { practiceBySlug } from '../../data/practices';
+export const getStaticPaths = () => insights.map((i, n) => ({ params: { slug: i.slug }, props: { i, next: insights[(n + 1) % insights.length] } }));
+const { i, next } = Astro.props;
+const crumbs: [string, string][] = [['Insights', '/insights/']];
+const ld = [{ '@type': 'Article', headline: i.title, description: i.dek, datePublished: i.date, dateModified: i.date, author: { '@id': `${firm.url}/#firm` }, publisher: { '@id': `${firm.url}/#firm` }, mainEntityOfPage: `${firm.url}/insights/${i.slug}/`, image: `${firm.url}/og.png` }];
+---
+<Base title={i.title} description={i.dek} {crumbs} {ld} type="article">
+  <div class="progress" aria-hidden="true"></div>
+  <Mast title={i.title} lead={i.dek} {crumbs}><p style="margin-top:26px">Position as of {fmtDate(i.date)}, {i.minutes} minute read</p></Mast>
+  <div class="light"><div class="wrap detail">
+    <article class="article prose">{i.body.map((b) => <section class="serif"><h2>{b.h}</h2>{b.p.map((t) => <p>{t}</p>)}</section>)}
+      <section style="margin-top:56px"><h2>Sources</h2><ul>{i.sources.map(([t, h]) => <li style="padding:6px 0"><a class="link" href={h} rel="noopener">{t}</a></li>)}</ul><p style="margin-top:24px;color:var(--slate)">This note states the position as we understood it on {firm.reviewed}. It is general information and not legal advice.</p></section>
+    </article>
+    <aside class="side" aria-label="Check list"><div>
+      <h2>What to check</h2><ul>{i.check.map((c) => <li>{c}</li>)}</ul>
+      <h2>Practice area</h2><ul><li><a class="link" href={`/practice-areas/${i.practice}/`}>{practiceBySlug[i.practice].name}</a></li></ul>
+      <h2>Next note</h2><ul><li><a class="link" href={`/insights/${next.slug}/`}>{next.title}</a></li></ul>
+    </div></aside>
+  </div></div>
+</Base>
