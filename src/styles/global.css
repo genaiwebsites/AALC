@@ -1443,21 +1443,33 @@
   }
 
   .sgrid .plate {
-    border-bottom: 1px solid var(--line-navy);
+    background: var(--navy-900);
+    border-radius: 2px;
     margin-bottom: 20px;
+    transition: transform .5s var(--ease);
+  }
+
+  .sgrid a:hover .plate {
+    transform: translateY(-3px);
   }
 
   .sgrid h2 {
     font-size: 1.5rem;
+    color: var(--ink);
     transition: color .3s;
   }
 
   .sgrid a:hover h2 {
+    color: var(--gold-ink);
+  }
+
+  .navy .sgrid a:hover h2 {
     color: var(--gold-light);
   }
 
   .sgrid p {
     margin-top: 8px;
+    color: var(--slate);
   }
 
   @media (min-width: 640px) {

@@ -6,5 +6,5 @@ import { sectors } from '../../data/sectors';
 ---
 <Base title="Sectors" description="Sector experience at Agarwal & Agarwal Law Chambers: steel, mining, maritime, power, banking, infrastructure, real estate, government, MSME, technology, healthcare and education.">
   <Mast title="Sectors" lead="Twelve industries, each with its own regulators, contracts and points of pressure. These pages bring our practice areas together around the business you are in." />
-  <section class="navy"><div class="wrap"><ul class="sgrid">{sectors.map((s) => <li><a href={`/sectors/${s.slug}/`}><Plate name={s.slug} morph /><h2>{s.name}</h2><p>{s.line}</p></a></li>)}</ul></div></section>
+  <section class="light"><div class="wrap"><ul class="sgrid">{sectors.map((s) => <li><a href={`/sectors/${s.slug}/`}><Plate name={s.slug} morph /><h2>{s.name}</h2><p>{s.line}</p></a></li>)}</ul></div></section>
 </Base>
