@@ -26,9 +26,9 @@ const plates: Record<string, () => string> = {
     // Coiled steel strip (right-back) + stacked rolled I-beam & structural billet deck (left-front)
     let out = '';
     // Base industrial floor grid / scale datum
-    out += path(range(12).map((i) => `M${36 + i * 38} 364h22M${36 + i * 38} 360v8`).join(''), 't');
+    out += path(range(11).map((i) => `M${36 + i * 38} 364h22M${36 + i * 38} 360v8`).join(''), 't');
     // Steel coil cylinder in isometric depth (back-right)
-    const cx = 342, cy = 148, rx = 74, ry = 88, dx = 56, dy = -34;
+    const cx = 326, cy = 148, rx = 68, ry = 82, dx = 46, dy = -28;
     // Outer cylinder body shell
     out += path(`M${n(cx - rx * 0.72)} ${n(cy - ry * 0.68)}L${n(cx - rx * 0.72 + dx)} ${n(cy - ry * 0.68 + dy)}A${rx} ${ry} 0 0 1 ${n(cx + rx * 0.72 + dx)} ${n(cy + ry * 0.68 + dy)}L${n(cx + rx * 0.72)} ${n(cy + ry * 0.68)}Z`, 'k f');
     // Coil wrap lines along cylinder length
@@ -71,37 +71,37 @@ const plates: Record<string, () => string> = {
     // Open-cast terraced pit with spiraling haul road, strata hatching & surface headframe + conveyor
     let out = '';
     const ring = (r: number, cy: number, m: number) => range(m).map((i): P => {
-      const a = (i / m) * T, w = r * (1 + 0.065 * Math.sin(2 * a + 0.5) + 0.04 * Math.sin(3 * a + 1.9) + 0.016 * Math.sin(7 * a + 1));
-      return [232 + w * Math.cos(a), cy + w * 0.55 * Math.sin(a)];
+      const a = (i / m) * T, w = r * (1 + 0.06 * Math.sin(2 * a + 0.5) + 0.035 * Math.sin(3 * a + 1.9) + 0.014 * Math.sin(7 * a + 1));
+      return [234 + w * Math.cos(a), cy + w * 0.54 * Math.sin(a)];
     });
-    // Surface topography contours around pit rim
-    out += range(4).map((i) => path(curve(ring(228 + i * 14, 198 - i * 4, 32), true), 't')).join('');
+    // Surface topography contours around pit rim (staying within safe bounds)
+    out += range(3).map((i) => path(curve(ring(190 + i * 11, 206 - i * 3, 32), true), 't')).join('');
     // 12 terraced benches
     out += range(12).map((i) => {
-      const crest = ring(206 - i * 15.6, 204 + i * 7.6, 34);
-      const toe = ring(198 - i * 15.6, 210 + i * 7.8, 34);
-      const a = ring(206 - i * 15.6, 204 + i * 7.6, 86 - i * 5);
-      const b = ring(198 - i * 15.6, 210 + i * 7.8, 86 - i * 5);
+      const crest = ring(176 - i * 13.2, 210 + i * 7.2, 34);
+      const toe = ring(169 - i * 13.2, 215 + i * 7.4, 34);
+      const a = ring(176 - i * 13.2, 210 + i * 7.2, 84 - i * 5);
+      const b = ring(169 - i * 13.2, 215 + i * 7.4, 84 - i * 5);
       return path(curve(crest, true), i < 3 || i > 9 ? 'k' : '') + path(curve(toe, true), 't') + path(a.map((p, j) => seg(p, b[j])).join(''), 't');
     }).join('');
     // Spiraling haul-road ramp descending across benches
     const rampL: P[] = [], rampR: P[] = [];
     range(26).forEach((i) => {
-      const t = i / 25, a = 0.35 + t * 4.4, r = 202 * (1 - t * 0.78), cy = 204 + t * 84;
-      const w = r * (1 + 0.065 * Math.sin(2 * a + 0.5) + 0.04 * Math.sin(3 * a + 1.9));
-      const x = 232 + w * Math.cos(a), y = cy + w * 0.55 * Math.sin(a);
-      rampL.push([x - 5, y - 3]); rampR.push([x + 5, y + 3]);
+      const t = i / 25, a = 0.35 + t * 4.4, r = 172 * (1 - t * 0.78), cy = 210 + t * 79;
+      const w = r * (1 + 0.06 * Math.sin(2 * a + 0.5) + 0.035 * Math.sin(3 * a + 1.9));
+      const x = 234 + w * Math.cos(a), y = cy + w * 0.54 * Math.sin(a);
+      rampL.push([x - 4.5, y - 2.5]); rampR.push([x + 4.5, y + 2.5]);
     });
     out += path(curve(rampL) + curve(rampR), 'k');
     // Surface crusher / conveyor gantry & headframe on upper-right rim
-    const gx = 340, gy = 98;
+    const gx = 330, gy = 104;
     out += path(`M${gx} ${gy}l14 -54h16l14 54M${gx + 6} ${gy - 22}h32M${gx + 10} ${gy - 40}h24`, 'k f');
     out += path(`M${gx + 14} ${gy - 54}l16 32M${gx + 30} ${gy - 54}l-16 32M${gx + 22} ${gy - 66}a10 10 0 1 1 -0.1 0`, 't');
     // Inclined ore conveyor truss running from pit rim to crusher
-    out += path(`M258 118l88 -42M258 128l88 -42`, 'k');
-    out += path(range(10).map((i) => `M${264 + i * 9} ${n(115 - i * 4.3)}v10l9 -14`).join(''), 't');
+    out += path(`M252 126l84 -42M252 135l84 -42`, 'k');
+    out += path(range(9).map((i) => `M${258 + i * 9} ${n(123 - i * 4.3)}v9l9 -13`).join(''), 't');
     // Survey grid crosshairs
-    out += path('M232 34v18M232 344v20M28 204h18M434 204h18', 't');
+    out += path('M234 42v16M234 342v16M24 210h16M440 210h16', 't');
     return out;
   },
 
@@ -109,12 +109,12 @@ const plates: Record<string, () => string> = {
     // Harbour STS gantry cranes towering above container/bulk cargo vessel in 3/4 profile + waterline waves
     let out = '';
     // Sea horizon & swell ripples
-    out += path('M14 320H466', 'k');
-    out += range(7).map((i) => path(curve(range(19).map((j): P => [16 + j * 25, 330 + i * 7.8 + Math.sin(j * 0.95 + i * 1.1) * (1.8 + i * 0.25)])), 't')).join('');
+    out += path('M24 320H456', 'k');
+    out += range(7).map((i) => path(curve(range(18).map((j): P => [24 + j * 25.4, 330 + i * 7.5 + Math.sin(j * 0.95 + i * 1.1) * (1.8 + i * 0.22)])), 't')).join('');
 
-    // Quay wall on left & far-right background
-    out += path('M16 320V298h140v22', 'k f');
-    out += path(range(7).map((i) => `M${24 + i * 19} 298v22`).join(''), 't');
+    // Quay wall on left background
+    out += path('M24 320V298h134v22', 'k f');
+    out += path(range(7).map((i) => `M${32 + i * 18} 298v22`).join(''), 't');
 
     // Towering Ship-to-Shore (STS) harbour gantry cranes visibly rising above vessel
     const crane = (cx: number, s: number, dir: 1 | -1) => {
@@ -140,7 +140,7 @@ const plates: Record<string, () => string> = {
       d += rect(tx - 16 * s, arm + 34 * s, 32 * s, 12 * s);
       return path(d, 'k f') + path(t, 't');
     };
-    out += crane(132, 0.86, 1) + crane(64, 1.0, 1);
+    out += crane(136, 0.84, 1) + crane(74, 0.96, 1);
 
     // Cargo Vessel Hull (bow pointing right-front, stern left-aft)
     const hull = `M42 262L54 320H398C406 312 426 320 428 308C430 296 408 290 412 278L438 232L352 238L246 244L132 250L42 262Z`;
@@ -184,8 +184,8 @@ const plates: Record<string, () => string> = {
   'power-energy'() {
     // High-voltage transmission towers + twin wind turbines + solar PV array + terrain contours
     let out = '';
-    // Contoured terrain grid
-    out += range(8).map((i) => path(curve(range(10).map((j): P => [j * 56 - 10, 318 + i * i * 1.15 + i * 2 + 4 * Math.sin(j * 0.85 + i * 0.5)])), 't')).join('');
+    // Contoured terrain grid (contained within x=22..458, y=300..374)
+    out += range(8).map((i) => path(curve(range(11).map((j): P => [22 + j * 43.6, 304 + i * i * 1.0 + i * 1.8 + 3.5 * Math.sin(j * 0.85 + i * 0.5)])), 't')).join('');
 
     // Transmission towers (perspective receding right)
     const tower = (x: number, y: number, s: number) => {
@@ -206,10 +206,10 @@ const plates: Record<string, () => string> = {
         tips: ([[196, 74], [242, 60], [288, 46]] as P[]).flatMap(([h, a]) => [at(-a, h - 12), at(a, h - 12)]),
       };
     };
-    const ts = [tower(146, 368, 0.96), tower(302, 336, 0.52), tower(382, 322, 0.32)];
+    const ts = [tower(154, 356, 0.94), tower(302, 326, 0.5), tower(380, 314, 0.3)];
     const sag = (a: P, b: P, d: number) => `M${n(a[0])} ${n(a[1])}Q${n((a[0] + b[0]) / 2)} ${n((a[1] + b[1]) / 2 + d)} ${n(b[0])} ${n(b[1])}`;
     out += range(6).map((i) =>
-      path(sag([-40, ts[0].tips[i][1] - 52], ts[0].tips[i], 58) + sag(ts[0].tips[i], ts[1].tips[i], 52) + sag(ts[1].tips[i], ts[2].tips[i], 24) + sag(ts[2].tips[i], [490, 260 - i * 2], 12))
+      path(sag([24, ts[0].tips[i][1] - 32], ts[0].tips[i], 38) + sag(ts[0].tips[i], ts[1].tips[i], 48) + sag(ts[1].tips[i], ts[2].tips[i], 22) + sag(ts[2].tips[i], [456, 256 - i * 2], 10))
     ).join('');
     out += ts.reverse().map((t) => t.k).join('');
 
@@ -227,12 +227,12 @@ const plates: Record<string, () => string> = {
       });
       return path(d, 'k f') + path(blades, 'k f') + path(circ(tx, hy, 4), 'k f');
     };
-    out += turbine(54, 336, 152, 54, -0.45) + turbine(424, 318, 108, 38, 0.35);
+    out += turbine(64, 326, 144, 46, -0.45) + turbine(418, 308, 104, 36, 0.35);
 
     // Tilted Solar PV Panels (foreground right)
     [
-      [228, 356, 76, 44],
-      [318, 356, 76, 44],
+      [224, 348, 76, 44],
+      [314, 348, 76, 44],
     ].forEach(([px, py, pw, ph]) => {
       const skew = 22;
       // Mounting struts
@@ -344,74 +344,75 @@ const plates: Record<string, () => string> = {
   'infrastructure-construction'() {
     // Twin A-frame Cable-Stayed Bridge + Truss Deck + Construction Tower Crane + River Contours
     let out = '';
-    const deck = (x: number) => 270 - 15 * Math.sin((x / 480) * Math.PI);
+    const deck = (x: number) => 270 - 15 * Math.sin(((x - 20) / 440) * Math.PI);
 
-    // River contours
-    out += range(9).map((i) => path(curve(range(25).map((j): P => [j * 21 - 12, 336 + i * 5.8 + Math.sin(j * 1.1 + i * 1.6) * (1 + i * 0.2)])), 't')).join('');
+    // River contours contained within x=22..458
+    out += range(8).map((i) => path(curve(range(23).map((j): P => [22 + j * 19.8, 336 + i * 5.6 + Math.sin(j * 1.1 + i * 1.6) * (1 + i * 0.2)])), 't')).join('');
 
     // Background construction tower crane on right bank
-    const tx = 424, ty = 328;
-    out += path(`M${tx - 6} ${ty}v-210h12v210M${tx - 96} 118h140l-44 -28l-96 28M${tx + 28} 118v12h16v-12`, 'k');
-    out += path(range(14).map((i) => `M${tx - 6} ${ty - i * 15}l12 -15M${tx + 6} ${ty - i * 15}l-12 -15`).join('') + range(9).map((i) => `M${tx - 90 + i * 14} 118l7 -12l7 12`).join(''), 't');
-    out += path(`M${tx - 62} 118v54M${tx - 66} 172h8l-4 8z`, 't');
+    const tx = 414, ty = 328;
+    out += path(`M${tx - 6} ${ty}v-206h12v206M${tx - 92} 122h132l-40 -26l-92 26M${tx + 24} 122v12h16v-12`, 'k');
+    out += path(range(13).map((i) => `M${tx - 6} ${ty - i * 15}l12 -15M${tx + 6} ${ty - i * 15}l-12 -15`).join('') + range(8).map((i) => `M${tx - 86 + i * 14} 122l7 -12l7 12`).join(''), 't');
+    out += path(`M${tx - 58} 122v50M${tx - 62} 172h8l-4 8z`, 't');
 
-    // Bridge piers & box-girder truss deck
-    const xs = range(15).map((i) => i * 36 - 12);
+    // Bridge approach abutments & box-girder truss deck (x=22..458)
+    const xs = range(13).map((i) => 22 + (i * 436) / 12);
     out += path(curve(xs.map((x): P => [x, deck(x)])), 'k');
     out += path(curve(xs.map((x): P => [x, deck(x) + 12])), 'k');
+    out += path(`M22 ${n(deck(22))}v66M458 ${n(deck(458))}v66`, 'k');
     // Warren truss diagonal bracing inside deck girder
-    out += path(range(40).map((i) => {
-      const x1 = i * 12, x2 = x1 + 12;
+    out += path(range(36).map((i) => {
+      const x1 = 24 + i * 12, x2 = x1 + 12;
       return `M${x1} ${n(deck(x1) + 1)}L${x1 + 6} ${n(deck(x1 + 6) + 11)}L${x2} ${n(deck(x2) + 1)}`;
     }).join(''), 't');
     // Road lamp standards along deck
-    out += path(range(11).map((i) => {
-      const lx = 36 + i * 40, ly = deck(lx);
+    out += path(range(10).map((i) => {
+      const lx = 44 + i * 42, ly = deck(lx);
       return `M${lx} ${n(ly)}v-10l4 -2`;
     }).join(''), 't');
 
     // Twin sculpted A-frame pylons with stay cable fans & pier caissons
     const pylon = (x: number) => {
-      const top = 46, dy = deck(x);
-      let d = `M${x - 16} 336L${x - 5} ${top}h10L${x + 16} 336M${x - 10} 336L${x - 3} ${top + 48}L${x + 3} ${top + 48}L${x + 10} 336`;
-      d += `M${x - 14} ${n(dy + 12)}h28M${x - 12} 336h24v8h-24z`;
+      const top = 48, dy = deck(x);
+      let d = `M${x - 16} 334L${x - 5} ${top}h10L${x + 16} 334M${x - 10} 334L${x - 3} ${top + 48}L${x + 3} ${top + 48}L${x + 10} 334`;
+      d += `M${x - 14} ${n(dy + 12)}h28M${x - 12} 334h24v8h-24z`;
       d += `M${x - 7} 138h14M${x - 9} 198h18`;
-      const stays = range(14).flatMap((i) =>
+      const stays = range(12).flatMap((i) =>
         [-1, 1].map((dir) => {
-          const e = x + dir * (18 + i * 9.8);
-          return seg([e, deck(e)], [x + dir * 2, top + 12 + i * 6.4]);
+          const e = x + dir * (18 + i * 8.4);
+          return seg([e, deck(e)], [x + dir * 2, top + 12 + i * 7.2]);
         })
       );
       return path(stays.join('')) + path(d, 'k f');
     };
-    out += pylon(126) + pylon(344);
+    out += pylon(138) + pylon(336);
     return out;
   },
 
   'real-estate'() {
-    // Isometric Stepped Architectural Towers + Colonnaded Podium + Surveyed Cadastral Site Plan
+    // Isometric Stepped Architectural Towers + Colonnaded Podium + Surveyed Cadastral Site Plan (scaled strictly within viewBox)
     const iso = (u: number, v: number, z = 0): P => [
-      244 + (u - v) * 0.866,
-      276 + (u + v) * 0.48 - z,
+      244 + (u - v) * 0.72,
+      258 + (u + v) * 0.4 - z * 0.85,
     ];
     let out = '';
 
     // Ground cadastral site plan & survey boundaries
     const poly = (pts: P[], cls = '') => path(line(pts, true), cls);
-    out += poly([iso(-165, -145), iso(165, -145), iso(165, 145), iso(-165, 145)], 'k');
+    out += poly([iso(-156, -138), iso(156, -138), iso(156, 138), iso(-156, 138)], 'k');
     // Survey corner monument squares + setback boundary + parcel divisions
-    [[-165, -145], [165, -145], [165, 145], [-165, 145]].forEach(([u, v]) => {
+    [[-156, -138], [156, -138], [156, 138], [-156, 138]].forEach(([u, v]) => {
       const [x, y] = iso(u, v);
       out += path(rect(x - 3.5, y - 3.5, 7, 7), 'k f');
     });
-    out += poly([iso(-145, -125), iso(145, -125), iso(145, 125), iso(-145, 125)], 't');
+    out += poly([iso(-138, -120), iso(138, -120), iso(138, 120), iso(-138, 120)], 't');
     // Plot division lines & courtyard approach drive
     out += path(
-      seg(iso(-165, 25), iso(165, 25))
-      + seg(iso(-165, 55), iso(165, 55))
-      + seg(iso(35, -145), iso(35, 145))
-      + seg(iso(-65, 55), iso(-65, 145))
-      + seg(iso(95, 55), iso(95, 145)),
+      seg(iso(-156, 25), iso(156, 25))
+      + seg(iso(-156, 55), iso(156, 55))
+      + seg(iso(35, -138), iso(35, 138))
+      + seg(iso(-65, 55), iso(-65, 138))
+      + seg(iso(95, 55), iso(95, 138)),
       't'
     );
     // Plaza steps & landscaped court lines
@@ -421,17 +422,14 @@ const plates: Record<string, () => string> = {
     const block = (u0: number, v0: number, u1: number, v1: number, z0: number, z1: number, floors: number, colsU: number, colsV: number) => {
       const b10 = iso(u1, v0, z0), b11 = iso(u1, v1, z0), b01 = iso(u0, v1, z0);
       const t00 = iso(u0, v0, z1), t10 = iso(u1, v0, z1), t11 = iso(u1, v1, z1), t01 = iso(u0, v1, z1);
-      // Left face (u0..u1 at v1) + Right face (v0..v1 at u1) + Roof
       let s = path(line([b01, b11, t11, t01], true), 'k f');
       s += path(line([b11, b10, t10, t11], true), 'k f');
       s += path(line([t00, t10, t11, t01], true), 'k f');
-      // Floor slab bands
       let detail = '';
       range(floors - 1).forEach((f) => {
         const z = z0 + ((z1 - z0) * (f + 1)) / floors;
         detail += seg(iso(u0, v1, z), iso(u1, v1, z)) + seg(iso(u1, v1, z), iso(u1, v0, z));
       });
-      // Vertical facade mullions
       range(colsU - 1).forEach((c) => {
         const u = u0 + ((u1 - u0) * (c + 1)) / colsU;
         detail += seg(iso(u, v1, z0), iso(u, v1, z1));
@@ -440,30 +438,22 @@ const plates: Record<string, () => string> = {
         const v = v0 + ((v1 - v0) * (c + 1)) / colsV;
         detail += seg(iso(u1, v, z0), iso(u1, v, z1));
       });
-      // Rooftop parapet inset
       const pad = 6;
       detail += line([iso(u0 + pad, v0 + pad, z1), iso(u1 - pad, v0 + pad, z1), iso(u1 - pad, v1 - pad, z1), iso(u0 + pad, v1 - pad, z1)], true);
       return s + path(detail, 't');
     };
 
-    // Commercial & residential development massing (back-to-front painter order!)
-    // 1. Podium base
-    out += block(-110, -100, 105, 18, 0, 34, 2, 10, 6);
-    // 2. Main high-rise tower rising behind
-    out += block(-88, -86, 8, -4, 34, 198, 13, 6, 5);
-    // 3. Rooftop mechanical penthouse
-    out += block(-66, -66, -14, -22, 198, 222, 2, 3, 2);
-    // 4. Secondary stepped wing (front-right)
-    out += block(20, -68, 96, 12, 34, 136, 8, 5, 5);
-    // 5. Entrance canopy / colonnade portico (front-left)
-    out += block(-96, 18, -28, 46, 0, 22, 1, 4, 2);
-    // Landscaped avenue courtyard plan trees (architectural plan circles) & boundary tick marks
-    [[-122, 82], [-86, 98], [58, 92], [116, 78]].forEach(([tu, tv]) => {
+    out += block(-108, -98, 104, 18, 0, 34, 2, 10, 6);
+    out += block(-86, -84, 8, -4, 34, 194, 13, 6, 5);
+    out += block(-64, -64, -14, -22, 194, 218, 2, 3, 2);
+    out += block(20, -66, 94, 12, 34, 134, 8, 5, 5);
+    out += block(-94, 18, -28, 46, 0, 22, 1, 4, 2);
+    [[-118, 80], [-82, 96], [56, 90], [112, 76]].forEach(([tu, tv]) => {
       const [tx, ty] = iso(tu, tv);
-      out += path(circ(tx, ty, 11) + circ(tx, ty, 3), 't');
+      out += path(circ(tx, ty, 9) + circ(tx, ty, 2.5), 't');
     });
-    // Architectural survey & height callout ticks on margin
-    out += path('M38 78v198M33 78h10M33 276h10M33 176h10', 't');
+    // Architectural elevation datum ticks
+    out += path('M46 66v192M41 66h10M41 258h10M41 162h10', 't');
     return out;
   },
 
@@ -486,7 +476,7 @@ const plates: Record<string, () => string> = {
       return `M${cx + dx * 0.16} 35C${cx + dx * 0.72} 46 ${cx + dx} 68 ${cx + dx} 98`;
     }).join(''), 't');
     // Cupola lantern & finial spire
-    out += path('M226 36V22h28v14M230 22L240 12L250 22M240 12V4', 'k f');
+    out += path('M226 36V24h28v12M230 24L240 16L250 24', 'k f');
 
     // Recessed background wall with tall arched windows & central portico portal
     out += path(rect(72, 146, 336, 184), 'f');
@@ -587,44 +577,44 @@ const plates: Record<string, () => string> = {
 
     // 48 PCB traces fanning outward from chip package to circular via pads
     const tracesPerSide = 12;
-    const span = 148, pHalf = 92;
+    const span = 144, pHalf = 88;
     let traces = '', vias = '';
     range(tracesPerSide).forEach((i) => {
       const offset = -span / 2 + (span * i) / (tracesPerSide - 1);
-      const fan = offset * 1.95;
-      const run1 = 22 + (i % 3) * 14;
-      const run2 = 44 + ((i + 1) % 3) * 16;
+      const fan = offset * 1.85;
+      const run1 = 18 + (i % 3) * 12;
+      const run2 = 36 + ((i + 1) % 3) * 12;
       // Top
-      traces += line([[cx + offset, cy - pHalf], [cx + offset, cy - pHalf - run1], [cx + fan, cy - pHalf - run1 - Math.abs(fan - offset) * 0.6], [cx + fan, cy - pHalf - run2 - 22]]);
-      vias += circ(cx + fan, cy - pHalf - run2 - 22, 3.2);
+      traces += line([[cx + offset, cy - pHalf], [cx + offset, cy - pHalf - run1], [cx + fan, cy - pHalf - run1 - Math.abs(fan - offset) * 0.52], [cx + fan, cy - pHalf - run2 - 14]]);
+      vias += circ(cx + fan, cy - pHalf - run2 - 14, 3.2);
       // Bottom
-      traces += line([[cx + offset, cy + pHalf], [cx + offset, cy + pHalf + run1], [cx + fan, cy + pHalf + run1 + Math.abs(fan - offset) * 0.6], [cx + fan, cy + pHalf + run2 + 22]]);
-      vias += circ(cx + fan, cy + pHalf + run2 + 22, 3.2);
+      traces += line([[cx + offset, cy + pHalf], [cx + offset, cy + pHalf + run1], [cx + fan, cy + pHalf + run1 + Math.abs(fan - offset) * 0.52], [cx + fan, cy + pHalf + run2 + 14]]);
+      vias += circ(cx + fan, cy + pHalf + run2 + 14, 3.2);
       // Left
-      traces += line([[cx - pHalf, cy + offset], [cx - pHalf - run1, cy + offset], [cx - pHalf - run1 - Math.abs(fan - offset) * 0.6, cy + fan], [cx - pHalf - run2 - 26, cy + fan]]);
-      vias += circ(cx - pHalf - run2 - 26, cy + fan, 3.2);
+      traces += line([[cx - pHalf, cy + offset], [cx - pHalf - run1, cy + offset], [cx - pHalf - run1 - Math.abs(fan - offset) * 0.52, cy + fan], [cx - pHalf - run2 - 20, cy + fan]]);
+      vias += circ(cx - pHalf - run2 - 20, cy + fan, 3.2);
       // Right
-      traces += line([[cx + pHalf, cy + offset], [cx + pHalf + run1, cy + offset], [cx + pHalf + run1 + Math.abs(fan - offset) * 0.6, cy + fan], [cx + pHalf + run2 + 26, cy + fan]]);
-      vias += circ(cx + pHalf + run2 + 26, cy + fan, 3.2);
+      traces += line([[cx + pHalf, cy + offset], [cx + pHalf + run1, cy + offset], [cx + pHalf + run1 + Math.abs(fan - offset) * 0.52, cy + fan], [cx + pHalf + run2 + 20, cy + fan]]);
+      vias += circ(cx + pHalf + run2 + 20, cy + fan, 3.2);
     });
     out += path(traces, '');
     out += path(vias, 'k f');
 
     // Outer QFP Package Frame with chamfered Pin-1 corner
-    out += path(`M${cx - 80} ${cy - 92}H${cx + 92}V${cy + 92}H${cx - 92}V${cy - 80}Z`, 'k f');
-    out += path(rect(cx - 78, cy - 78, 156, 156), '');
+    out += path(`M${cx - 76} ${cy - 88}H${cx + 88}V${cy + 88}H${cx - 88}V${cy - 76}Z`, 'k f');
+    out += path(rect(cx - 74, cy - 74, 148, 148), '');
     // Pin-1 fiducial dot
-    out += path(circ(cx - 72, cy - 72, 4), 'k f');
+    out += path(circ(cx - 68, cy - 68, 4), 'k f');
 
     // Package perimeter pins & gold wire bonds connecting package pads to silicon die
     let wires = '', pins = '';
     range(tracesPerSide).forEach((i) => {
       const o = -span / 2 + (span * i) / (tracesPerSide - 1);
       const di = o * 0.56;
-      pins += rect(cx + o - 3, cy - 92, 6, 8) + rect(cx + o - 3, cy + 84, 6, 8);
-      pins += rect(cx - 92, cy + o - 3, 8, 6) + rect(cx + 84, cy + o - 3, 8, 6);
-      wires += seg([cx + o, cy - 82], [cx + di, cy - 48]) + seg([cx + o, cy + 82], [cx + di, cy + 48]);
-      wires += seg([cx - 82, cy + o], [cx - 48, cy + di]) + seg([cx + 82, cy + o], [cx + 48, cy + di]);
+      pins += rect(cx + o - 3, cy - 88, 6, 8) + rect(cx + o - 3, cy + 80, 6, 8);
+      pins += rect(cx - 88, cy + o - 3, 8, 6) + rect(cx + 80, cy + o - 3, 8, 6);
+      wires += seg([cx + o, cy - 78], [cx + di, cy - 48]) + seg([cx + o, cy + 78], [cx + di, cy + 48]);
+      wires += seg([cx - 78, cy + o], [cx - 48, cy + di]) + seg([cx + 78, cy + o], [cx + 48, cy + di]);
     });
     out += path(pins, 'k');
     out += path(wires, 't');
@@ -695,9 +685,10 @@ const plates: Record<string, () => string> = {
     // 4. Right: Pharmaceutical Fused Benzene & Heterocyclic Molecular Ring Lattice
     const polyPts = (cx: number, cy: number, R: number, sides: number, rot = 0): P[] =>
       range(sides).map((i) => [cx + R * Math.cos((i / sides) * T + rot), cy + R * Math.sin((i / sides) * T + rot)]);
-    const ring1 = polyPts(378, 138, 36, 6, Math.PI / 6);
-    const ring2 = polyPts(378 + 36 * Math.sqrt(3), 138, 36, 6, Math.PI / 6);
-    const ring3 = polyPts(378 + 18 * Math.sqrt(3), 192, 36, 6, Math.PI / 6);
+    const Rmol = 30;
+    const ring1 = polyPts(354, 144, Rmol, 6, Math.PI / 6);
+    const ring2 = polyPts(354 + Rmol * Math.sqrt(3), 144, Rmol, 6, Math.PI / 6);
+    const ring3 = polyPts(354 + (Rmol * Math.sqrt(3)) / 2, 189, Rmol, 6, Math.PI / 6);
     out += path(line(ring1, true) + line(ring2, true) + line(ring3, true), 'k');
     // Double-bond aromatic inner bars
     [
@@ -717,42 +708,82 @@ const plates: Record<string, () => string> = {
   },
 
   education() {
-    // Open Engraved Folio Volume (with column text rules) + Classical University Library Dome & Astrolabe Arc
+    // Unified University Emblem: Classical Library Clock-Tower & Cloister Arches rising cleanly behind an Open Engraved Folio Volume
     let out = '';
     const cx = 240;
 
-    // Upper-back: Celestial armillary / compass degree arc framing a classical university dome
-    out += path('M94 214A146 146 0 0 1 386 214', 't');
-    out += path(range(25).map((i) => {
-      const a = Math.PI + (i / 24) * Math.PI;
-      const r1 = 146, r2 = i % 4 === 0 ? 136 : 141;
-      return seg([cx + r1 * Math.cos(a), 214 + r1 * Math.sin(a)], [cx + r2 * Math.cos(a), 214 + r2 * Math.sin(a)]);
-    }).join(''), 't');
-    // University library dome & portico pediment behind the open book
-    out += path('M178 134C178 92 204 74 240 74C276 74 302 92 302 134Z', 'k f');
-    out += path('M230 76V64h20v12M240 64V52', 'k');
-    out += path(range(5).map((i) => {
-      const dx = (i - 2) * 18;
-      return `M${cx + dx * 0.16} 75C${cx + dx * 0.7} 86 ${cx + dx} 106 ${cx + dx} 134`;
-    }).join(''), 't');
-    out += path('M144 134h192v14H144ZM134 148h212M152 148v54M186 148v54M294 148v54M328 148v54', 'k');
+    // 1. Background Classical University Library Clock-Tower & Cloister Wings (y = 34..240)
+    // Flanking cloister wings with tall arched library windows
+    [-1, 1].forEach((dir) => {
+      const wx = cx + dir * 92;
+      out += path(line([[cx + dir * 48, 160], [cx + dir * 134, 160], [cx + dir * 134, 246], [cx + dir * 48, 246]], true), 'k f');
+      out += path(`M${cx + dir * 44} 160h${dir * 96}`, 'k');
+      // Two arched library windows per wing
+      [-18, 18].forEach((off) => {
+        const ax = wx + off;
+        out += path(`M${ax - 9} 226v-36a9 9 0 0 1 18 0v36z`, '');
+        out += path(`M${ax} 181v45M${ax - 9} 202h18`, 't');
+      });
+    });
 
-    // Open Fanned Folio Book (foreground, occluding lower portico)
-    const bookOffsetY = 26;
-    const leaf = (d: 1 | -1, i: number) => {
-      const t = i / 18, ex = cx + d * (198 - t * 14 - t * t * 84), ey = 276 + bookOffsetY - t * 18 - t * t * 138;
-      return `M${cx} ${n(314 + bookOffsetY - t * 5)}C${n(cx + d * (26 + t * 10))} ${n(248 + bookOffsetY - t * 82)} ${n(cx + d * (116 - t * 34))} ${n(238 + bookOffsetY - t * 92)} ${n(ex)} ${n(ey)}`;
-    };
-    const pageRules = (d: 1 | -1) => range(11).map((r) => {
-      const y = r * 5.2;
-      return `M${cx + d * 32} ${n(286 + bookOffsetY + y * 1.05 - 16)}C${cx + d * 68} ${n(260 + bookOffsetY + y - 12)} ${cx + d * 124} ${n(252 + bookOffsetY + y - 6)} ${n(cx + d * (r % 4 === 3 ? 148 : 182))} ${n(278 + bookOffsetY + y - (r % 4 === 3 ? 8 : 0))}`;
+    // Central Clock-Tower Pavilion + Pediment + Ribbed Dome + Lantern Cupola
+    out += path(rect(cx - 48, 126, 96, 124), 'k f');
+    // Pediment & cornice over clock tower
+    out += path(`M${cx - 54} 126H${cx + 54}L${cx} 96Z`, 'k f');
+    out += path(`M${cx - 38} 122H${cx + 38}L${cx} 102Z`, 't');
+    // Ribbed dome & lantern cupola above tower
+    out += path(`M${cx - 34} 96C${cx - 34} 64 ${cx - 18} 50 ${cx} 50C${cx + 18} 50 ${cx + 34} 64 ${cx + 34} 96Z`, 'k f');
+    out += path(range(5).map((i) => {
+      const dx = (i - 2) * 12;
+      return `M${cx + dx * 0.16} 51C${cx + dx * 0.72} 60 ${cx + dx} 74 ${cx + dx} 96`;
+    }).join(''), 't');
+    out += path(`M${cx - 9} 52V40h18v12M${cx - 6} 40L${cx} 32L${cx + 6} 40M${cx} 32V24`, 'k f');
+
+    // Tower Clock Dial with 12 radial ticks & hands
+    const clockY = 160;
+    out += path(circ(cx, clockY, 22) + circ(cx, clockY, 18), 'k f');
+    out += path(range(12).map((i) => {
+      const a = (i / 12) * T;
+      return seg([cx + 13.5 * Math.cos(a), clockY + 13.5 * Math.sin(a)], [cx + 17.5 * Math.cos(a), clockY + 17.5 * Math.sin(a)]);
+    }).join(''), 't');
+    out += path(`M${cx} ${clockY - 11}V${clockY}L${cx + 8} ${clockY + 4}`, 'k');
+    // Arched gallery below clock
+    out += path(`M${cx - 26} 228v-22a26 26 0 0 1 52 0v22`, '');
+
+    // 2. Open Engraved Folio Volume resting squarely in foreground (y = 212..368, occluding lower tower cleanly)
+    // Solid leather cover boards & stepped fore-edge book block
+    out += path(`M68 232v102c58 -14 118 -8 172 16c54 -24 114 -30 172 -16V232c-54 -16 -116 -12 -172 14c-56 -26 -118 -30 -172 -14Z`, 'k f');
+    // Stepped parchment page-stack thickness lines along bottom & side edges
+    out += path(range(4).map((i) => {
+      const o = (i + 1) * 4.5;
+      return `M${72 + i * 2} ${328 - o}c56 -14 114 -8 168 16c54 -24 112 -30 168 -16`;
+    }).join(''), 't');
+
+    // Left & Right Open Arching Pages (crisp double-page spread)
+    out += path(`M82 222c52 -16 108 -10 158 18v84c-50 -24 -106 -30 -158 -14Z`, 'k f');
+    out += path(`M398 222c-52 -16 -108 -10 -158 18v84c50 -24 106 -30 158 -14Z`, 'k f');
+    // Central gutter crease
+    out += path(`M${cx} 240v84`, 'k');
+
+    // Left Page: Engraved chapter header rule, illuminated drop-cap frame & text lines
+    let leftText = rect(102, 234, 22, 22);
+    leftText += `M132 238h86M132 248h78M132 258h64`;
+    leftText += range(6).map((i) => {
+      const y = 270 + i * 8.5, dy = i * 0.4;
+      return `M102 ${n(y)}c40 -6 82 -2 ${i === 5 ? 92 : 118} ${n(8 + dy)}`;
     }).join('');
-    // Solid occluding cover boards under fanned leaves
-    out += path(`M42 ${276 + bookOffsetY}V${338 + bookOffsetY}C114 ${306 + bookOffsetY} 190 ${320 + bookOffsetY} ${cx} ${372 + bookOffsetY}C290 ${320 + bookOffsetY} 366 ${306 + bookOffsetY} 438 ${338 + bookOffsetY}V${276 + bookOffsetY}C366 ${252 + bookOffsetY} 290 ${260 + bookOffsetY} ${cx} ${314 + bookOffsetY}C190 ${260 + bookOffsetY} 114 ${252 + bookOffsetY} 42 ${276 + bookOffsetY}Z`, 'k f');
-    out += range(19).map((i) => path(leaf(1, i), i % 9 ? '' : 'k') + path(leaf(-1, i), i % 9 ? '' : 'k')).join('');
-    out += path(pageRules(1) + pageRules(-1), 't');
-    out += path(`M${cx} ${314 + bookOffsetY}V${372 + bookOffsetY}`, 'k');
-    out += range(5).map((i) => path(`M42 ${286 + bookOffsetY + i * 10.5}C114 ${256 + bookOffsetY + i * 10.5} 190 ${268 + bookOffsetY + i * 10.5} ${cx} ${324 + bookOffsetY + i * 10.5}C290 ${268 + bookOffsetY + i * 10.5} 366 ${256 + bookOffsetY + i * 10.5} 438 ${286 + bookOffsetY + i * 10.5}`, 't')).join('');
+    out += path(leftText, 't');
+
+    // Right Page: Two-column scholarly treatise lines & section heading rule
+    let rightText = `M258 242c38 -14 78 -18 118 -10`;
+    rightText += range(7).map((i) => {
+      const y = 256 + i * 8.5;
+      return `M258 ${n(y)}c18 -5 36 -7 54 -6M322 ${n(y - 5)}c18 -2 36 0 ${i === 6 ? 38 : 54} 4`;
+    }).join('');
+    out += path(rightText, 't');
+
+    // Notched Ribbon Bookmark emerging below the spine
+    out += path(`M${cx - 5} 348v24l5 -6l5 6v-24`, 'k f');
     return out;
   },
 };
