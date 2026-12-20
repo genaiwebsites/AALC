@@ -1182,6 +1182,15 @@
     border-top: 1px solid var(--line);
   }
 
+  .chapter:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .chapter:last-child {
+    padding-bottom: 0;
+  }
+
   .chapter p {
     color: var(--slate);
     margin-top: 8px;
@@ -1247,7 +1256,7 @@
 
   /* Document finder rows and time limits */
   .rows {
-    border-top: 1px solid var(--line);
+    border-top: 0;
   }
 
   .row {
@@ -1625,6 +1634,15 @@
   .post {
     border-top: 1px solid var(--line);
     padding-block: 26px 34px;
+  }
+
+  .posts.wide .post:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .posts.wide .post:last-child {
+    padding-bottom: 0;
   }
 
   .post a {
