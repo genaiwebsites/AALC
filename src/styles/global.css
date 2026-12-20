@@ -2,6 +2,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -268,7 +269,6 @@
   .foot {
     background: var(--navy-950);
     color: var(--on-navy);
-    border-top: 1px solid rgb(201 162 97 / .16);
   }
 
   .foot a {
@@ -1182,10 +1182,6 @@
     border-top: 1px solid var(--line);
   }
 
-  .chapter:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
   .chapter p {
     color: var(--slate);
     margin-top: 8px;
@@ -1260,6 +1256,10 @@
     padding: 20px 0;
     border-bottom: 1px solid var(--line);
     position: relative;
+  }
+
+  .row:last-child {
+    border-bottom: 0;
   }
 
   a.row::after {
@@ -1805,10 +1805,6 @@
 
   .faq details {
     border-top: 1px solid var(--line);
-  }
-
-  .faq details:last-child {
-    border-bottom: 1px solid var(--line);
   }
 
   .faq summary {

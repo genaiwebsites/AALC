@@ -7,12 +7,10 @@ import {
   CheckCircle2,
   Clock,
   FileText,
-  Globe,
   Landmark,
   Mail,
   MapPin,
   Phone,
-  Scale,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -67,10 +65,12 @@ const errorMessages: Record<string, string> = {
 };
 
 const fieldClass =
-  'h-12 rounded-sm border-input/75 bg-white px-3.5 text-base text-ink shadow-none placeholder:text-slate/75 focus-visible:border-gold-ink focus-visible:ring-gold/35';
+  'h-12 w-full rounded-sm border border-[#b5c2d1] bg-white px-3.5 text-[15px] leading-normal text-ink shadow-none placeholder:text-slate/70 hover:border-[#8799ae] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]';
 
 const selectTriggerClass =
-  'h-12 w-full rounded-sm border-input/75 bg-white px-3.5 text-base text-ink shadow-none focus-visible:border-gold-ink focus-visible:ring-gold/35';
+  'h-12 w-full rounded-sm border border-[#b5c2d1] bg-white px-3.5 text-[15px] leading-normal text-ink shadow-none hover:border-[#8799ae] focus-visible:border-gold-ink focus-visible:ring-gold/35';
+
+const labelClass = 'min-h-5 text-sm font-medium text-ink';
 
 export function ContactChambers({
   people,
@@ -170,102 +170,84 @@ export function ContactChambers({
   return (
     <>
       <section className="light">
-        <div className="wrap grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--head)+32px)] lg:col-span-5">
-            <div className="flex flex-col gap-3">
-              <Badge
-                variant="secondary"
-                className="w-fit rounded-sm border border-gold/35 bg-paper px-2.5 py-1 text-xs font-medium tracking-wide text-gold-ink"
-              >
-                <Scale data-icon="inline-start" className="text-gold-ink" />
-                Direct Chambers
-              </Badge>
-              <h2 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
-                Speak with an advocate
+        <div className="wrap grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Direct Chambers + Concise Guidance */}
+          <div className="flex h-full flex-col justify-between gap-5 lg:col-span-5">
+            <div className="flex flex-col gap-5">
+              <h2 className="font-serif text-3xl leading-tight text-ink sm:text-[2.125rem]">
+                Direct contact
               </h2>
-              <p className="text-base leading-relaxed text-slate">
-                Telephone an advocate directly during working hours, or write to the Chambers
-                mailbox.
-              </p>
-            </div>
 
-            <div className="flex flex-col gap-3">
-              {people.map((person) => (
-                <div
-                  key={person.slug}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-paper p-4 transition-colors hover:bg-navy-900/6"
-                >
+              <div className="flex flex-col gap-2.5">
+                {people.map((person) => (
+                  <div
+                    key={person.slug}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line/60 bg-paper px-4 py-3.5 transition-colors hover:border-gold/50"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy-900 text-gold-light">
+                        <Phone className="size-4" />
+                      </div>
+                      <div className="flex flex-col">
+                        <a
+                          href={`/people/${person.slug}/`}
+                          className="font-serif text-lg leading-snug text-ink transition-colors hover:text-gold-ink"
+                        >
+                          {person.name}
+                        </a>
+                        <span className="text-xs font-medium text-slate">{person.role}</span>
+                      </div>
+                    </div>
+                    <a
+                      href={`tel:${person.phone.replaceAll(' ', '')}`}
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-line/80 bg-white px-3 py-1.5 text-sm font-medium text-ink tabular-nums transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-gold-light"
+                    >
+                      {person.phone}
+                      <ArrowUpRight className="size-3.5 text-gold-ink" />
+                    </a>
+                  </div>
+                ))}
+
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-line/60 bg-paper px-4 py-3.5 transition-colors hover:border-gold/50">
                   <div className="flex items-center gap-3.5">
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy-900 text-gold-light">
-                      <Phone className="size-4" />
+                      <Mail className="size-4" />
                     </div>
                     <div className="flex flex-col">
-                      <a
-                        href={`/people/${person.slug}/`}
-                        className="font-serif text-lg leading-snug text-ink transition-colors hover:text-gold-ink"
-                      >
-                        {person.name}
-                      </a>
-                      <span className="text-sm text-slate">{person.role}</span>
+                      <span className="font-serif text-lg leading-snug text-ink">Chambers email</span>
+                      <span className="text-xs font-medium text-slate">General enquiries</span>
                     </div>
                   </div>
                   <a
-                    href={`tel:${person.phone.replaceAll(' ', '')}`}
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-2 text-sm font-medium text-ink tabular-nums transition-colors hover:bg-navy-900 hover:text-gold-light"
+                    href={`mailto:${firmEmail}`}
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-line/80 bg-white px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-gold-light"
                   >
-                    {person.phone}
+                    {firmEmail}
                     <ArrowUpRight className="size-3.5 text-gold-ink" />
                   </a>
                 </div>
-              ))}
-
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-paper p-4 transition-colors hover:bg-navy-900/6">
-                <div className="flex items-center gap-3.5">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy-900 text-gold-light">
-                    <Mail className="size-4" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-serif text-lg leading-snug text-ink">Chambers email</span>
-                    <span className="text-sm text-slate">General &amp; registry enquiries</span>
-                  </div>
-                </div>
-                <a
-                  href={`mailto:${firmEmail}`}
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-navy-900 hover:text-gold-light"
-                >
-                  {firmEmail}
-                  <ArrowUpRight className="size-3.5 text-gold-ink" />
-                </a>
               </div>
             </div>
 
-            <Card className="gap-4 rounded-sm border-0 bg-navy-900 py-6 text-on-navy shadow-none">
-              <CardHeader className="gap-1.5 px-6">
+            <Card className="gap-3.5 rounded-sm border-0 bg-navy-900 py-5 text-on-navy shadow-none">
+              <CardHeader className="gap-1 px-6">
                 <div className="flex items-center gap-2.5 text-gold-light">
-                  <ShieldCheck className="size-5 shrink-0" />
+                  <ShieldCheck className="size-4 shrink-0" />
                   <CardTitle className="font-serif text-xl font-normal text-white">
                     Before you write
                   </CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="flex flex-col gap-3.5 px-6 text-sm leading-relaxed text-on-navy">
-                <div className="flex items-start gap-3">
+              <CardContent className="flex flex-col gap-3 px-6 text-sm leading-relaxed text-on-navy">
+                <div className="flex items-start gap-2.5">
                   <Calendar className="mt-0.5 size-4 shrink-0 text-gold-light" />
                   <p>
-                    Mention the court, tribunal or authority involved and the date of any notice or
-                    order.
+                    Mention the forum or authority involved and the date of any notice or order.
                   </p>
                 </div>
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-2.5">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0 text-gold-light" />
-                  <p>
-                    Leave out confidential documents until we confirm there is no conflict of
-                    interest.
-                  </p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Globe className="mt-0.5 size-4 shrink-0 text-gold-light" />
-                  <p>{virtualNote}</p>
+                  <p>Hold confidential papers until we confirm there is no conflict of interest.</p>
                 </div>
               </CardContent>
               <CardFooter className="px-6 pt-1">
@@ -281,33 +263,32 @@ export function ContactChambers({
             </Card>
           </div>
 
-          <div className="lg:col-span-7">
-            <Card className="gap-7 rounded-sm border-0 bg-paper py-7 shadow-none sm:py-9">
-              <CardHeader className="gap-2 px-6 sm:px-9">
+          {/* Right Column: Equal-Height Enquiry Card */}
+          <div className="flex h-full lg:col-span-7">
+            <Card className="flex h-full w-full flex-col justify-between gap-6 rounded-sm border border-line/70 bg-paper py-7 shadow-none sm:py-8">
+              <CardHeader className="gap-2 px-6 sm:px-8">
                 <div className="flex items-center gap-3">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy-900 text-gold-light">
                     <FileText className="size-4" />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <CardTitle className="font-serif text-2xl font-normal text-ink sm:text-3xl">
-                      Write to the Chambers
-                    </CardTitle>
-                  </div>
+                  <CardTitle className="font-serif text-2xl font-normal text-ink sm:text-[2rem]">
+                    Write to the Chambers
+                  </CardTitle>
                 </div>
-                <CardDescription className="text-base leading-relaxed text-slate">
-                  Your message goes by email to the Chambers. Please leave out confidential
-                  details, since writing to us does not make you a client.
+                <CardDescription className="text-[15px] leading-relaxed text-slate">
+                  Messages go by email to the Chambers. Leave out confidential details, as writing
+                  does not create a client relationship.
                 </CardDescription>
               </CardHeader>
 
-              <CardContent className="px-6 sm:px-9">
+              <CardContent className="flex flex-1 flex-col px-6 sm:px-8">
                 {sent ? (
                   <div
                     ref={sentRef}
                     id="sent"
                     tabIndex={-1}
                     role="status"
-                    className="flex flex-col gap-4 rounded-sm bg-white p-6 focus-visible:outline-2 focus-visible:outline-gold-ink sm:p-8"
+                    className="flex flex-1 flex-col justify-center gap-4 rounded-sm border border-line/70 bg-white p-6 focus-visible:outline-2 focus-visible:outline-gold-ink sm:p-8"
                   >
                     <div className="flex items-center gap-3 text-navy-900">
                       <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy-900 text-gold-light">
@@ -340,12 +321,12 @@ export function ContactChambers({
                     method="post"
                     noValidate
                     onSubmit={handleSubmit}
-                    className="flex flex-col gap-6"
+                    className="flex flex-1 flex-col justify-between gap-5"
                   >
-                    <FieldGroup className="gap-5">
-                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                        <Field data-invalid={nameInvalid || undefined}>
-                          <FieldLabel htmlFor="name" className="text-sm font-medium text-ink">
+                    <FieldGroup className="gap-4">
+                      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+                        <Field className="gap-2" data-invalid={nameInvalid || undefined}>
+                          <FieldLabel htmlFor="name" className={labelClass}>
                             Full name
                           </FieldLabel>
                           <Input
@@ -362,14 +343,14 @@ export function ContactChambers({
                             className={fieldClass}
                           />
                           {nameInvalid && (
-                            <FieldError className="text-sm text-destructive">
+                            <FieldError className="text-xs text-destructive">
                               Enter your name.
                             </FieldError>
                           )}
                         </Field>
 
-                        <Field data-invalid={emailInvalid || undefined}>
-                          <FieldLabel htmlFor="email" className="text-sm font-medium text-ink">
+                        <Field className="gap-2" data-invalid={emailInvalid || undefined}>
+                          <FieldLabel htmlFor="email" className={labelClass}>
                             Email
                           </FieldLabel>
                           <Input
@@ -387,16 +368,16 @@ export function ContactChambers({
                             className={fieldClass}
                           />
                           {emailInvalid && (
-                            <FieldError className="text-sm text-destructive">
-                              Enter an email address, such as name@example.com.
+                            <FieldError className="text-xs text-destructive">
+                              Enter a valid email address.
                             </FieldError>
                           )}
                         </Field>
 
-                        <Field>
+                        <Field className="gap-2">
                           <FieldLabel
                             htmlFor="phone"
-                            className="flex w-full items-baseline justify-between text-sm font-medium text-ink"
+                            className={`${labelClass} flex w-full items-baseline justify-between`}
                           >
                             <span>Telephone</span>
                             <span className="text-xs font-normal text-slate">Optional</span>
@@ -414,8 +395,8 @@ export function ContactChambers({
                           />
                         </Field>
 
-                        <Field>
-                          <FieldLabel htmlFor="office" className="text-sm font-medium text-ink">
+                        <Field className="gap-2">
+                          <FieldLabel htmlFor="office" className={labelClass}>
                             Preferred office
                           </FieldLabel>
                           <Select name="office" value={office} onValueChange={setOffice}>
@@ -432,8 +413,8 @@ export function ContactChambers({
                           </Select>
                         </Field>
 
-                        <Field>
-                          <FieldLabel htmlFor="subject" className="text-sm font-medium text-ink">
+                        <Field className="gap-2">
+                          <FieldLabel htmlFor="subject" className={labelClass}>
                             Subject
                           </FieldLabel>
                           <Select name="subject" value={subject} onValueChange={setSubject}>
@@ -453,10 +434,10 @@ export function ContactChambers({
                           </Select>
                         </Field>
 
-                        <Field>
+                        <Field className="gap-2">
                           <FieldLabel
                             htmlFor="date"
-                            className="flex w-full items-baseline justify-between text-sm font-medium text-ink"
+                            className={`${labelClass} flex w-full items-baseline justify-between`}
                           >
                             <span>Date of notice or order</span>
                             <span className="text-xs font-normal text-slate">Optional</span>
@@ -472,8 +453,8 @@ export function ContactChambers({
                         </Field>
                       </div>
 
-                      <Field data-invalid={messageInvalid || undefined}>
-                        <FieldLabel htmlFor="message" className="text-sm font-medium text-ink">
+                      <Field className="gap-2" data-invalid={messageInvalid || undefined}>
+                        <FieldLabel htmlFor="message" className={labelClass}>
                           Outline of the matter
                         </FieldLabel>
                         <Textarea
@@ -486,10 +467,10 @@ export function ContactChambers({
                           onBlur={() => setTouched((t) => ({ ...t, message: true }))}
                           aria-invalid={messageInvalid || undefined}
                           required
-                          className="min-h-40 rounded-sm border-input/75 bg-white px-3.5 py-3 text-base text-ink shadow-none placeholder:text-slate/75 focus-visible:border-gold-ink focus-visible:ring-gold/35"
+                          className="min-h-36 w-full rounded-sm border border-[#b5c2d1] bg-white px-3.5 py-3 text-[15px] leading-relaxed text-ink shadow-none placeholder:text-slate/70 hover:border-[#8799ae] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]"
                         />
                         {messageInvalid && (
-                          <FieldError className="text-sm text-destructive">
+                          <FieldError className="text-xs text-destructive">
                             Write a line or two about the matter.
                           </FieldError>
                         )}
@@ -512,7 +493,7 @@ export function ContactChambers({
                       <div
                         id="unsent"
                         role="alert"
-                        className="flex items-start gap-3 rounded-sm bg-white p-4 text-sm text-destructive"
+                        className="flex items-start gap-3 rounded-sm border border-destructive/30 bg-white p-4 text-sm text-destructive"
                       >
                         <AlertCircle className="mt-0.5 size-4 shrink-0" />
                         <p>
@@ -527,8 +508,7 @@ export function ContactChambers({
 
                     <div className="flex flex-col justify-between gap-4 pt-1 sm:flex-row sm:items-center">
                       <p className="max-w-md text-sm leading-relaxed text-slate">
-                        We use these details only to reply and to check for conflicts of interest.
-                        See the{' '}
+                        Used only to reply and check for conflicts. See the{' '}
                         <a className="link" href="/privacy/">
                           privacy page
                         </a>
@@ -554,13 +534,10 @@ export function ContactChambers({
       <section className="navy" aria-labelledby="h-offices">
         <div className="wrap flex flex-col gap-10">
           <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-12">
-            <h2 id="h-offices" className="font-serif text-4xl text-white sm:text-5xl lg:col-span-6">
+            <h2 id="h-offices" className="font-serif text-4xl text-white sm:text-5xl lg:col-span-5">
               Offices
             </h2>
-            <p className="text-lg leading-relaxed text-on-navy lg:col-span-6">
-              Chambers in Cuttack, the seat of the High Court of Orissa, and in Rourkela, where the
-              practice began in 1992.
-            </p>
+            <p className="text-lg leading-relaxed text-on-navy lg:col-span-7">{virtualNote}</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
