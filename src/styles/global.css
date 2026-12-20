@@ -356,6 +356,11 @@
     grid-column: 1 / -1;
   }
 
+  .cols .who > a:first-child {
+    display: inline-block;
+    cursor: pointer;
+  }
+
   .cols .who img {
     width: 220px;
     margin-bottom: 18px;
@@ -603,6 +608,13 @@
     gap: 24px;
   }
 
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
   .brand img {
     width: 184px;
     height: 48px;
@@ -611,7 +623,7 @@
 
   .nav {
     display: none;
-    gap: clamp(18px, 2.1vw, 34px);
+    gap: clamp(14px, 1.8vw, 30px);
     align-items: center;
   }
 
@@ -619,6 +631,7 @@
     position: relative;
     padding: 10px 0;
     font-size: 1.0313rem;
+    white-space: nowrap;
     color: #e4ebf3;
     transition: color .25s;
   }
