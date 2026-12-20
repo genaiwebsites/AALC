@@ -1,0 +1,13 @@
+---
+import { practicePlate } from '../lib/practiceArt';
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+<svg
+  class="pplate"
+  viewBox="0 0 520 420"
+  aria-hidden="true"
+  set:html={practicePlate(name)}
+/>

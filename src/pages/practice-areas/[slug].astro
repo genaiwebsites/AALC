@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Mast from '../../components/Mast.astro';
-import Icon from '../../components/Icon.astro';
+import PracticePlate from '../../components/PracticePlate.astro';
 import Limits from '../../components/Limits.astro';
 import Posts from '../../components/Posts.astro';
 import { people } from '../../data/firm';
@@ -17,7 +17,7 @@ const notes = insights.filter((i) => i.practice === p.slug);
 const crumbs: [string, string][] = [['Practice areas', '/practice-areas/']];
 ---
 <Base title={p.name} description={p.summary} {crumbs}>
-  <Mast title={p.name} lead={p.summary} {crumbs}><Icon slot="art" name={p.slug} /></Mast>
+  <Mast title={p.name} lead={p.summary} {crumbs}><PracticePlate slot="art" name={p.slug} /></Mast>
   <div class="light"><div class="wrap detail">
     <div>
       <section class="prose serif">{p.intro.map((t) => <p>{t}</p>)}</section>

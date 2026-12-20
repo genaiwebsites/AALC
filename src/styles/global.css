@@ -1274,6 +1274,99 @@
     fill: var(--bg);
   }
 
+  /* Static multi-color legal lithographs for Practice Area subpages */
+  .pplate {
+    --bg: var(--navy-900);
+    width: 100%;
+    aspect-ratio: 520 / 420;
+    overflow: hidden;
+    fill: none;
+    stroke: #9bb4ce;
+    stroke-width: 1.05;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pplate .s {
+    stroke: #9bb4ce;
+  }
+
+  .pplate .sb {
+    stroke: #d4e3f2;
+    stroke-width: 1.25;
+  }
+
+  .pplate .sd {
+    stroke: #567391;
+    stroke-width: .7;
+    opacity: .78;
+  }
+
+  .pplate .sf {
+    fill: rgb(143 169 196 / .12);
+    stroke: #8fa9c4;
+  }
+
+  .pplate .nf {
+    fill: #061629;
+  }
+
+  .pplate .n8 {
+    fill: #10304f;
+  }
+
+  .pplate .g {
+    stroke: var(--gold);
+    stroke-width: 1.2;
+  }
+
+  .pplate .gk {
+    stroke: var(--gold-light);
+    stroke-width: 1.45;
+  }
+
+  .pplate .gf {
+    fill: rgb(201 162 97 / .14);
+    stroke: var(--gold);
+  }
+
+  .pplate .c {
+    stroke: #d47164;
+    stroke-width: 1.2;
+  }
+
+  .pplate .cf {
+    fill: rgb(199 109 91 / .16);
+    stroke: #d47164;
+  }
+
+  .pplate .e {
+    stroke: #72b09c;
+    stroke-width: 1.2;
+  }
+
+  .pplate .ef {
+    fill: rgb(108 166 148 / .14);
+    stroke: #72b09c;
+  }
+
+  .pplate .t {
+    stroke-width: .55;
+    opacity: .62;
+  }
+
+  .pplate text {
+    stroke: none;
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: .075em;
+  }
+
+  .pplate .ts { fill: #b4cbe0; }
+  .pplate .tg { fill: var(--gold-light); }
+  .pplate .tc { fill: #e68a7d; }
+  .pplate .te { fill: #8acbb5; }
+
   .plate.draw :is(path, use) {
     animation: draw 1.35s calc(min(var(--i), 95) * 9ms) cubic-bezier(.4, 0, .2, 1) backwards;
   }
