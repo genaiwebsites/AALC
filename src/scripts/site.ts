@@ -1,7 +1,11 @@
+import Lenis from 'lenis';
+
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let lenis: Lenis | undefined;
 
 // Disclaimer gate. Everything behind it is inert until the visitor agrees.
 const gate = $('#gate');
@@ -18,18 +22,21 @@ if (gate && root.classList.contains('gated')) {
     behind.forEach((e) => (e.inert = false));
     root.classList.add('leaving');
     $('#main')!.focus({ preventScroll: true });
-    setTimeout(() => { root.classList.remove('gated'); startWheel(); }, calm ? 0 : 900);
+    setTimeout(() => { root.classList.remove('gated'); startWheel(); startSmoothScroll(); initParallax(); }, calm ? 0 : 900);
     setTimeout(() => root.classList.remove('leaving'), 1600);
   };
-} else startWheel();
+} else { startWheel(); startSmoothScroll(); initParallax(); }
 
 // Dialogs
 const dlg = (id: string) => $<HTMLDialogElement>(`#${id}`)!;
 $$('[data-open]').forEach((b) => (b.onclick = () => open(b.dataset.open!)));
 $$('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog')!.close()));
-$$<HTMLDialogElement>('dialog').forEach((d) => d.addEventListener('click', (e) => e.target === d && d.close()));
+$$<HTMLDialogElement>('dialog').forEach((d) => {
+  d.addEventListener('click', (e) => e.target === d && d.close());
+  d.addEventListener('close', () => lenis?.start());
+});
 addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !root.classList.contains('gated')) { e.preventDefault(); open('find'); } });
-function open(id: string) { const d = dlg(id); if (d.open) return; d.showModal(); if (id === 'find') find(); }
+function open(id: string) { const d = dlg(id); if (d.open) return; lenis?.stop(); d.showModal(); if (id === 'find') find(); }
 
 // Quick find
 type Item = { t: string; k: string; h: string; q: string };
@@ -136,3 +143,122 @@ if (filter) filter.oninput = () => {
   $$('[data-group]').forEach((g) => { let c = 0; $$('[data-q]', g).forEach((r) => { const ok = r.dataset.q!.includes(q); r.hidden = !ok; if (ok) c++; }); g.hidden = !c; total += c; });
   $('#count')!.textContent = total ? `${total} time limit${total === 1 ? '' : 's'} shown` : 'Nothing matches. Try a statute or a kind of order.';
 };
+
+// Lenis butter-smooth inertia scrolling synchronized with parallax
+function startSmoothScroll() {
+  if (calm || lenis) return;
+  lenis = new Lenis({
+    lerp: 0.085,
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+    anchors: true,
+    autoRaf: true,
+    prevent: (node) => Boolean(node.closest('[data-slot="select-content"], [role="listbox"], dialog')),
+  });
+}
+
+// Pure vertical GPU parallax across hero sections and sticky reveal footer (locked to Lenis)
+function initParallax() {
+  if (calm) return;
+  const main = $<HTMLElement>('#main');
+  const foot = $<HTMLElement>('.foot');
+  const footStage = foot ? $<HTMLElement>('.foot-stage', foot) : null;
+  const hero = $<HTMLElement>('.hero, .mast');
+  const heroWheel = hero ? $<HTMLElement>('.wheel', hero) : null;
+  const heroCopy = hero ? $<HTMLElement>('.hero-copy, .mast-copy', hero) : null;
+  const heroArt = hero ? $<HTMLElement>('.art', hero) : null;
+
+  const mqSticky = matchMedia('(min-width: 760px) and (min-height: 580px)');
+  const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+
+  let heroTop = 0;
+  let heroHeight = 1;
+  let footHeight = 0;
+  let docHeight = 0;
+  let stickyOn = false;
+
+  const syncAt = (sy: number) => {
+    if (hero) {
+      const p = clamp((sy - heroTop) / heroHeight, 0, 1);
+      const y = p * heroHeight;
+      const rest = p <= 0.0004;
+      if (heroWheel) {
+        heroWheel.style.transform = rest
+          ? ''
+          : `translate3d(0, ${(y * 0.28).toFixed(2)}px, 0) rotate(${(p * 5).toFixed(3)}deg)`;
+      }
+      if (heroArt) {
+        heroArt.style.transform = rest
+          ? ''
+          : `translate3d(0, ${(y * 0.16).toFixed(2)}px, 0)`;
+        heroArt.style.opacity = rest ? '' : String(clamp(1 - Math.max(0, p - 0.18) * 0.65, 0.25, 1));
+      }
+      if (heroCopy) {
+        heroCopy.style.transform = rest ? '' : `translate3d(0, ${(y * 0.1).toFixed(2)}px, 0)`;
+        heroCopy.style.opacity = rest ? '' : String(clamp(1 - Math.max(0, p - 0.12) * 0.8, 0.2, 1));
+      }
+    }
+
+    if (foot && footStage) {
+      if (!stickyOn) {
+        footStage.style.transform = '';
+        footStage.style.opacity = '';
+        foot.style.removeProperty('--foot-veil');
+      } else {
+        const maxScroll = Math.max(0, docHeight - window.innerHeight);
+        const r = maxScroll <= 0 ? 1 : clamp(1 - (maxScroll - sy) / footHeight, 0, 1);
+        const settled = r >= 0.9994;
+        footStage.style.transform = settled
+          ? ''
+          : `translate3d(0, ${((1 - r) * 44).toFixed(2)}px, 0)`;
+        footStage.style.opacity = settled ? '' : (0.65 + r * 0.35).toFixed(3);
+        foot.style.setProperty('--foot-veil', settled ? '0' : ((1 - r) * 0.9).toFixed(3));
+      }
+    }
+  };
+
+  const measure = () => {
+    const sy = lenis ? lenis.scroll : window.scrollY;
+    if (hero) {
+      const r = hero.getBoundingClientRect();
+      heroTop = r.top + sy;
+      heroHeight = Math.max(1, r.height);
+    }
+    docHeight = document.documentElement.scrollHeight;
+    if (foot) {
+      footHeight = foot.offsetHeight;
+      const fits = footHeight > 0 && footHeight <= window.innerHeight - 48;
+      root.classList.toggle('no-sticky-foot', !fits);
+      stickyOn = mqSticky.matches && fits;
+    } else {
+      stickyOn = false;
+    }
+    syncAt(sy);
+  };
+
+  measure();
+
+  lenis?.on('scroll', (l) => syncAt(l.scroll));
+  addEventListener('scroll', () => {
+    if (!lenis?.isScrolling) syncAt(window.scrollY);
+  }, { passive: true });
+  addEventListener('resize', measure, { passive: true });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(measure);
+    if (main) ro.observe(main);
+    if (foot) ro.observe(foot);
+  }
+
+  // Ensure keyboard tab navigation into sticky footer scrolls cleanly via Lenis to uncover focused links
+  foot?.addEventListener('focusin', (e) => {
+    if (!stickyOn || !main) return;
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+    if (target.getBoundingClientRect().top < main.getBoundingClientRect().bottom + 8) {
+      const bottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (lenis) lenis.scrollTo(bottom);
+      else window.scrollTo({ top: bottom, behavior: 'smooth' });
+    }
+  });
+}

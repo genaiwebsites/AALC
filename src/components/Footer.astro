@@ -8,17 +8,19 @@ const groups: [string, [string, string][]][] = [
 ];
 ---
 <footer class="foot">
-  <div class="wrap cols">
-    <div class="who">
-      <a href="/" aria-label={`${firm.name}, home`}><Image src={logo} width={460} alt="" /></a>
-      <p>Advocates in Cuttack and Rourkela, in practice since 1992.</p>
-      <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>
+  <div class="foot-stage">
+    <div class="wrap cols">
+      <div class="who">
+        <a href="/" aria-label={`${firm.name}, home`}><Image src={logo} width={460} alt="" /></a>
+        <p>Advocates in Cuttack and Rourkela, in practice since 1992.</p>
+        <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>
+      </div>
+      {groups.map(([title, links], i) => <nav aria-labelledby={`foot-${i}`}><h2 id={`foot-${i}`}>{title}</h2><ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>)}
+      {firm.offices.map((o) => <div><h2>{o.city}</h2><address>{o.lines.map((l) => <>{l}<br /></>)}</address></div>)}
     </div>
-    {groups.map(([title, links], i) => <nav aria-labelledby={`foot-${i}`}><h2 id={`foot-${i}`}>{title}</h2><ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>)}
-    {firm.offices.map((o) => <div><h2>{o.city}</h2><address>{o.lines.map((l) => <>{l}<br /></>)}</address></div>)}
+    <div class="legal"><div class="wrap">
+      <p>© {new Date().getFullYear()} {firm.name}</p>
+      <nav aria-label="Legal"><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a></nav>
+    </div></div>
   </div>
-  <div class="legal"><div class="wrap">
-    <p>© {new Date().getFullYear()} {firm.name}</p>
-    <nav aria-label="Legal"><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a></nav>
-  </div></div>
 </footer>

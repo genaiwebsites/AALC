@@ -117,6 +117,11 @@
     background: var(--navy-900);
   }
 
+  html.lenis,
+  html.lenis-smooth {
+    scroll-behavior: auto;
+  }
+
   body {
     margin: 0;
     background: var(--white);
@@ -265,10 +270,55 @@
     padding-block: var(--sec);
   }
 
-  /* Footer */
+  .light {
+    background: var(--white);
+  }
+
+  /* Sticky & Parallax Footer */
+  main#main {
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+  }
+
   .foot {
+    position: relative;
     background: var(--navy-950);
     color: var(--on-navy);
+    overflow: clip;
+  }
+
+  @media (min-width: 760px) and (min-height: 580px) {
+    html:not(.no-sticky-foot) main#main {
+      box-shadow: 0 24px 64px rgb(2 10 20 / 0.44);
+    }
+
+    html:not(.no-sticky-foot) .foot {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    html:not(.no-sticky-foot) .foot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgb(2 10 20 / 0.62), rgb(2 10 20 / 0.16) 46%, transparent);
+      opacity: var(--foot-veil, 0);
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .wheel,
+    .hero-copy,
+    .mast .wheel,
+    .mast-copy,
+    .mast .art,
+    .foot-stage {
+      will-change: transform, opacity;
+    }
   }
 
   .foot a {
@@ -2038,6 +2088,24 @@
     .top::before,
     .progress {
       animation: none;
+    }
+
+    .foot {
+      position: relative !important;
+    }
+
+    .foot::before {
+      display: none !important;
+    }
+
+    .foot-stage,
+    .hero .wheel,
+    .hero-copy,
+    .mast .wheel,
+    .mast-copy,
+    .mast .art {
+      transform: none !important;
+      opacity: 1 !important;
     }
 
     html {

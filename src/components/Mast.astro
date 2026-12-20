@@ -8,7 +8,7 @@ const art = Astro.slots.has('art');
 <div class:list={['mast', wheel && 'round-art']}>
   {wheel && <Wheel eager />}
   <div class:list={['wrap in', art && 'has-art']}>
-    <div>
+    <div class="mast-copy">
       {crumbs.length > 0 && <nav class="crumb" aria-label="Breadcrumb">{crumbs.map(([t, h]) => <a href={h}>{t}</a>)}</nav>}
       <h1>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
