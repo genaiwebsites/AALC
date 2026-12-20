@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
+import HeroPlate from '../components/HeroPlate.astro';
 import { firm } from '../data/firm';
 ---
 <Base title="Privacy" description="How the website of Agarwal & Agarwal Law Chambers handles personal information." gate={false}>
-  <Mast title="Privacy" lead="This website collects very little. Here is what happens to the information you give us." />
+  <Mast title="Privacy" lead="This website collects very little. Here is what happens to the information you give us."><HeroPlate slot="art" name="constitutional-charter" /></Mast>
   <section class="light"><div class="wrap"><div class="article prose">
     <section class="serif"><h2>When you browse</h2><p>The website has no advertising, analytics or tracking cookies. It stores one entry on your device to remember that you accepted the disclaimer. You can remove it by clearing the website data in your browser. The company that hosts the website may keep ordinary server logs for security.</p></section>
     <section class="serif"><h2>When you write to us</h2><p>The contact form sends what you type by email to the Chambers. The website does not keep a copy of your message. To prevent misuse, it keeps a one-way code made from your internet address, with the time of each message. The Chambers use your details only to reply, to check for conflicts of interest and to handle your matter if instructions are accepted.</p></section>

@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Mast from '../../components/Mast.astro';
+import HeroPlate from '../../components/HeroPlate.astro';
 import Posts from '../../components/Posts.astro';
 import { insights } from '../../data/insights';
 ---
 <Base title="Insights" description="Short notes on recent changes in Indian law: mineral levies, insolvency, GST appeals, tenders, shipping, arbitration and the Labour Codes.">
-  <Mast title="Insights" lead="Short notes on recent changes in the law, written for the people who have to act on them." />
+  <Mast title="Insights" lead="Short notes on recent changes in the law, written for the people who have to act on them."><HeroPlate slot="art" name="gazette-scroll" /></Mast>
   <section class="light"><div class="wrap"><Posts items={insights} wide level="h2" /></div></section>
 </Base>

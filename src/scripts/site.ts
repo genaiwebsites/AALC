@@ -22,10 +22,10 @@ if (gate && root.classList.contains('gated')) {
     behind.forEach((e) => (e.inert = false));
     root.classList.add('leaving');
     $('#main')!.focus({ preventScroll: true });
-    setTimeout(() => { root.classList.remove('gated'); startWheel(); startSmoothScroll(); initParallax(); }, calm ? 0 : 900);
+    setTimeout(() => { root.classList.remove('gated'); startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }, calm ? 0 : 900);
     setTimeout(() => root.classList.remove('leaving'), 1600);
   };
-} else { startWheel(); startSmoothScroll(); initParallax(); }
+} else { startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }
 
 // Dialogs
 const dlg = (id: string) => $<HTMLDialogElement>(`#${id}`)!;
@@ -39,24 +39,86 @@ addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLow
 function open(id: string) { const d = dlg(id); if (d.open) return; lenis?.stop(); d.showModal(); if (id === 'find') find(); }
 
 // Quick find
-type Item = { t: string; k: string; h: string; q: string };
+type Item = { t: string; k: string; d: string; h: string; q: string; f?: 1; _t?: string; _k?: string; _d?: string; _all?: string };
 let items: Item[] | undefined, at = 0;
-const input = $<HTMLInputElement>('.find input')!, list = $('#find-list')!, none = $('.find p')!;
+const input = $<HTMLInputElement>('.find input')!, list = $('#find-list')!, none = $('.find-empty')!, scope = $('#find-scope');
 async function find() {
-  items ??= await fetch('/find.json').then((r) => r.json());
+  if (!items) {
+    const raw: Item[] = await fetch('/find.json').then((r) => r.json());
+    items = raw.map((i) => ({
+      ...i,
+      _t: i.t.toLowerCase(),
+      _k: i.k.toLowerCase(),
+      _d: i.d.toLowerCase(),
+      _all: `${i.t} ${i.k} ${i.d} ${i.q}`.toLowerCase(),
+    }));
+  }
   input.select();
   draw();
 }
 function draw() {
-  const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const score = (i: Item) => (words.every((w) => (i.t + ' ' + i.q).toLowerCase().includes(w)) ? (words.some((w) => i.t.toLowerCase().includes(w)) ? 2 : 1) : 0);
-  const hits = items!.map((i) => [score(i), i] as const).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, words.length ? 12 : 7).map(([, i]) => i);
+  const raw = input.value.trim().toLowerCase();
+  const words = raw.split(/\s+/).filter(Boolean);
+  let hits: Item[];
+  let totalMatches = 0;
+
+  if (!words.length) {
+    hits = items!.filter((i) => i.f);
+    totalMatches = items!.length;
+  } else {
+    const ranked = items!
+      .map((i) => {
+        if (!words.every((w) => i._all!.includes(w))) return [0, i] as const;
+        let s = 1;
+        if (i._t === raw || i._t!.startsWith(raw)) s += 14;
+        else if (i._t!.includes(raw)) s += 8;
+        for (const w of words) {
+          if (i._t!.includes(w)) s += 5;
+          if (i._k!.includes(w)) s += 3;
+          if (i._d!.includes(w)) s += 2;
+        }
+        if (i._all!.includes(raw)) s += 3;
+        if (i.k === 'Page' || i.k === 'Office') s += 0.6;
+        if (i.f) s += 0.3;
+        return [s, i] as const;
+      })
+      .filter(([s]) => s > 0)
+      .sort((a, b) => b[0] - a[0]);
+    totalMatches = ranked.length;
+    hits = ranked.slice(0, 20).map(([, i]) => i);
+  }
+
   list.replaceChildren(...hits.map((i, n) => {
-    const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
-    li.role = 'option'; li.id = `hit-${n}`; a.href = i.h; a.tabIndex = -1; a.textContent = i.t; s.textContent = i.k; a.append(s); li.append(a);
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    const main = document.createElement('span');
+    const title = document.createElement('strong');
+    const sub = document.createElement('small');
+    const kind = document.createElement('span');
+    li.role = 'option'; li.id = `hit-${n}`;
+    a.href = i.h; a.tabIndex = -1;
+    main.className = 'find-main';
+    title.textContent = i.t;
+    sub.textContent = i.d;
+    main.append(title, sub);
+    kind.className = 'find-kind';
+    kind.textContent = i.k;
+    a.append(main, kind);
+    li.append(a);
     return li;
   }));
-  none.hidden = hits.length > 0;
+  const empty = hits.length === 0;
+  list.hidden = empty;
+  none.hidden = !empty;
+  if (scope) {
+    scope.textContent = !words.length
+      ? `Across the website · ${items!.length} indexed items`
+      : empty
+        ? '0 matches'
+        : totalMatches > hits.length
+          ? `${totalMatches} matches — showing top ${hits.length}`
+          : `${totalMatches} match${totalMatches === 1 ? '' : 'es'} across the website`;
+  }
   mark(0);
 }
 function mark(n: number) {
@@ -73,9 +135,14 @@ input.onkeydown = (e) => {
 };
 
 // Engraved plates draw themselves once, when first seen
-const trace = (p: Element | null) => { if (!p || calm) return; p.classList.remove('draw'); (p as SVGElement).getBoundingClientRect(); p.classList.add('draw'); };
+function trace(p: Element | null) {
+  if (!p || calm) return;
+  p.classList.remove('draw');
+  (p as SVGElement).getBoundingClientRect();
+  p.classList.add('draw');
+}
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { trace(e.target); io.unobserve(e.target); } }), { threshold: 0.25 });
-$$<SVGElement>('.plate').forEach((p) => { if (!p.closest('.mast')) io.observe(p); });
+$$<SVGElement>('.plate').forEach((p) => { if (!p.closest('.mast, .hero')) io.observe(p); });
 
 const stage = $('.stage');
 if (stage && matchMedia('(min-width: 900px)').matches) {
@@ -144,6 +211,36 @@ if (filter) filter.oninput = () => {
   $('#count')!.textContent = total ? `${total} time limit${total === 1 ? '' : 's'} shown` : 'Nothing matches. Try a statute or a kind of order.';
 };
 
+// Trigger fine copperplate self-engraving on hero plates + subtle desktop depth parallax
+function startHeroReveal() {
+  if (calm) return;
+  $$('.hero .plate, .mast .plate').forEach((p) => trace(p));
+  const scene = $<HTMLElement>('.hero-monument, .mast .art');
+  const back = scene ? $<SVGGElement>('.ha-back, .hp-back', scene) : null;
+  const mid = scene ? $<SVGGElement>('.ha-mid, .hp-mid', scene) : null;
+  const fore = scene ? $<SVGGElement>('.ha-fore, .hp-fore', scene) : null;
+  if (!scene || !back || !mid || !fore || !matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches) return;
+
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const step = () => {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    back.style.transform = `translate3d(${(cx * -2.5).toFixed(2)}px, ${(cy * -1.8).toFixed(2)}px, 0)`;
+    mid.style.transform = `translate3d(${(cx * 5).toFixed(2)}px, ${(cy * 3.5).toFixed(2)}px, 0)`;
+    fore.style.transform = `translate3d(${(cx * 10).toFixed(2)}px, ${(cy * 6).toFixed(2)}px, 0)`;
+    if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002) {
+      raf = 0;
+    } else {
+      raf = requestAnimationFrame(step);
+    }
+  };
+  addEventListener('pointermove', (e) => {
+    tx = (e.clientX / innerWidth) * 2 - 1;
+    ty = (e.clientY / innerHeight) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: true });
+}
+
 // Lenis butter-smooth inertia scrolling synchronized with parallax
 function startSmoothScroll() {
   if (calm || lenis) return;
@@ -165,6 +262,7 @@ function initParallax() {
   const footStage = foot ? $<HTMLElement>('.foot-stage', foot) : null;
   const hero = $<HTMLElement>('.hero, .mast');
   const heroWheel = hero ? $<HTMLElement>('.wheel', hero) : null;
+  const heroMonument = hero ? $<HTMLElement>('.hero-monument', hero) : null;
   const heroCopy = hero ? $<HTMLElement>('.hero-copy, .mast-copy', hero) : null;
   const heroArt = hero ? $<HTMLElement>('.art', hero) : null;
 
@@ -186,6 +284,11 @@ function initParallax() {
         heroWheel.style.transform = rest
           ? ''
           : `translate3d(0, ${(y * 0.28).toFixed(2)}px, 0) rotate(${(p * 5).toFixed(3)}deg)`;
+      }
+      if (heroMonument) {
+        heroMonument.style.transform = rest
+          ? ''
+          : `translate3d(0, ${(y * 0.22).toFixed(2)}px, 0)`;
       }
       if (heroArt) {
         heroArt.style.transform = rest

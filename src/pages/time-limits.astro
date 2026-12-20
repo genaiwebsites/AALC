@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
+import HeroPlate from '../components/HeroPlate.astro';
 import Limits from '../components/Limits.astro';
 import { firm } from '../data/firm';
 import { limits } from '../data/limits';
 const groups = [...new Set(limits.map((l) => l.group))];
 ---
 <Base title="Time limits" description="Common limitation periods in Indian commercial, tax, insolvency, mining, environmental, employment and intellectual property matters, with the statute for each.">
-  <Mast title="Time limits" lead="A good case filed late may not be heard. These are the periods that most often decide whether a remedy is still open." />
+  <Mast title="Time limits" lead="A good case filed late may not be heard. These are the periods that most often decide whether a remedy is still open."><HeroPlate slot="art" name="statutory-hourglass" /></Mast>
   <section class="light"><div class="wrap">
     <div class="head split" style="align-items:start"><div class="field" style="max-width:460px"><label for="filter">Filter by order, notice or statute</label><input id="filter" type="search" placeholder="For example, GST or SARFAESI" /><p id="count" role="status" style="color:var(--slate)">{limits.length} time limits shown</p></div>
       <p style="color:var(--slate)">Reviewed on {firm.reviewed}. This is a general guide. The date from which time runs, exclusions and recent amendments can change the answer, so please confirm the position for your own case.</p></div>

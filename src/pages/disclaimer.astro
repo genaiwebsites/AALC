@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
+import HeroPlate from '../components/HeroPlate.astro';
 import { firm } from '../data/firm';
 ---
 <Base title="Disclaimer" description="Terms on which the website of Agarwal & Agarwal Law Chambers is made available, in keeping with the rules of the Bar Council of India." gate={false}>
-  <Mast title="Disclaimer" lead="Please read this page with the notice shown when you enter the website." />
+  <Mast title="Disclaimer" lead="Please read this page with the notice shown when you enter the website."><HeroPlate slot="art" name="constitutional-charter" /></Mast>
   <section class="light"><div class="wrap"><div class="article prose">
     <section class="serif"><h2>No advertisement or solicitation</h2><p>The rules of the Bar Council of India do not permit advocates to advertise or to solicit work. Nothing on this website is an advertisement, a personal communication, an invitation or an inducement of any kind to engage {firm.name} (“the Chambers”) or any of its members. The website exists to give basic information to those who look for it of their own accord.</p></section>
     <section class="serif"><h2>No legal advice</h2><p>The articles, guides and tables here are general in nature. They may not reflect the latest change in the law, and they do not take account of your circumstances. Time limits in particular depend on facts. Please obtain advice before you act, or decide not to act, on anything you read here.</p></section>

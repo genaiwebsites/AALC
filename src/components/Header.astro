@@ -23,7 +23,11 @@ const cur = (h: string) => (Astro.url.pathname === h ? 'page' : h !== '/' && Ast
   </div>
 </dialog>
 <dialog class="find" id="find" aria-label="Search this website">
-  <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.500 15.500 5 5" /></svg><span class="sr">Search</span><input type="search" placeholder="Try SARFAESI, royalty or arrest of a ship" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="find-list" /></label>
+  <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.500 15.500 5 5" /></svg><span class="sr">Search</span><input type="search" placeholder="Search pages, practice areas, sectors, advocates, courts…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="find-list" /></label>
   <ul id="find-list" role="listbox" aria-label="Results"></ul>
-  <p role="status" hidden>Nothing matches that. Try a statute, a court or a kind of notice.</p>
+  <p class="find-empty" role="status" hidden>Nothing matches that. Try an area of law, sector, advocate, court, statute or office city.</p>
+  <footer class="find-foot" aria-hidden="true">
+    <span id="find-scope"></span>
+    <span class="find-keys">↑↓ Move · ↵ Open · Esc Close</span>
+  </footer>
 </dialog>

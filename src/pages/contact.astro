@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
+import HeroPlate from '../components/HeroPlate.astro';
 import { ContactChambers } from '../components/ContactChambers';
 import { firm, people } from '../data/firm';
 import { practices } from '../data/practices';
@@ -18,11 +19,10 @@ const practiceNames = practices.map((p) => p.name);
   description="Telephone numbers, email and office addresses of Agarwal & Agarwal Law Chambers in Cuttack and Rourkela, Odisha."
 >
   <Mast
-    wheel
     band={false}
     title="Contact the Chambers"
     lead="Speak directly with Counsel, or submit a concise brief of your matter and the date of any notice or impugned order."
-  />
+  ><HeroPlate slot="art" name="chambers-brief" /></Mast>
   <ContactChambers
     client:load
     people={advocateContacts}

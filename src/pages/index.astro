@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import Person from '../components/Person.astro';
 import Plate from '../components/Plate.astro';
 import Posts from '../components/Posts.astro';
-import Wheel from '../components/Wheel.astro';
+import HeroMonument from '../components/HeroMonument.astro';
 import { firm, people } from '../data/firm';
 import { insights } from '../data/insights';
 import { limitById } from '../data/limits';
@@ -24,12 +24,14 @@ const papers: [string, string, string, string][] = [
 ---
 <Base title="Agarwal & Agarwal Law Chambers | Advocates in Cuttack and Rourkela" description="Agarwal & Agarwal Law Chambers advise and represent clients in tax, tenders, mining, insolvency, arbitration, company and public law from Cuttack and Rourkela, Odisha.">
   <section class="hero">
-    <Wheel live eager />
-    <div class="wrap"><div class="hero-copy">
-      <h1>Strategic litigation and advisory for a changing India</h1>
-      <p>Agarwal &amp; Agarwal Law Chambers appear before courts and tribunals across the country, from chambers in Cuttack and Rourkela.</p>
-      <div class="btns"><a class="btn" href="/practice-areas/">Explore practice areas</a><a class="btn ghost" href="/contact/">Contact the Chambers</a></div>
-    </div></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Strategic litigation and advisory for a changing India</h1>
+        <p>Agarwal &amp; Agarwal Law Chambers appear before courts and tribunals across the country, from chambers in Cuttack and Rourkela.</p>
+        <div class="btns"><a class="btn" href="/practice-areas/">Explore practice areas</a><a class="btn ghost" href="/contact/">Contact the Chambers</a></div>
+      </div>
+      <HeroMonument />
+    </div>
   </section>
   <Band />
 

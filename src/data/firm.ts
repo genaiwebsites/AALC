@@ -6,14 +6,28 @@ export const firm = {
   reviewed: '19 December 2026',
   offices: [
     {
-      city: 'Cuttack', lines: ['5CM-839/5, 1st Floor', 'Opposite Reliance Smart Point, CDA-9', 'Cuttack, Odisha 753014'],
-      street: '5CM-839/5, 1st Floor, Opposite Reliance Smart Point, CDA-9', pin: '753014',
+      city: 'Cuttack',
+      lines: [
+        '5CM-839/5, 1st Floor,',
+        'Opposite Reliance Smart Point,',
+        'Sector 9, CDA,',
+        'Cuttack, Odisha – 753014',
+      ],
+      street: '5CM-839/5, 1st Floor, Opposite Reliance Smart Point, Sector 9, CDA',
+      pin: '753014',
       map: 'https://www.google.com/maps/search/?api=1&query=5CM-839%2F5%2C+CDA+Sector+9%2C+Cuttack%2C+Odisha+753014',
       note: 'Cuttack is the seat of the High Court of Orissa. The Cuttack Bench of the National Company Law Tribunal, the Debts Recovery Tribunal and the Income Tax Appellate Tribunal also sit in the city.',
     },
     {
-      city: 'Rourkela', lines: ['112, 1st Floor, Gyan Aakash', 'Kachery Road', 'Rourkela, Odisha 769012'],
-      street: '112, 1st Floor, Gyan Aakash, Kachery Road', pin: '769012',
+      city: 'Rourkela',
+      lines: [
+        '112, 1st Floor,',
+        'Gyan Aakash,',
+        'Kachery Road,',
+        'Rourkela, Odisha – 769012',
+      ],
+      street: '112, 1st Floor, Gyan Aakash, Kachery Road',
+      pin: '769012',
       map: 'https://www.google.com/maps/search/?api=1&query=Gyan+Aakash%2C+Kachery+Road%2C+Rourkela%2C+Odisha+769012',
       note: 'Rourkela is where the practice began in 1992. It is a steel city, close to the iron ore belt of Sundargarh and Keonjhar, and home to a large community of contractors and manufacturers.',
     },

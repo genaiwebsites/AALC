@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Mast from '../../components/Mast.astro';
+import HeroPlate from '../../components/HeroPlate.astro';
 import Icon from '../../components/Icon.astro';
 import { practiceGroups, practices } from '../../data/practices';
 ---
 <Base title="Practice areas" description="Fifteen practice areas of Agarwal & Agarwal Law Chambers, from tenders, tax and mining to arbitration, insolvency, labour, family and intellectual property law.">
-  <Mast wheel title="Practice areas" lead="Each page explains the kind of matter we handle, the statutes that govern it, the forum that hears it and the time limits to watch." />
+  <Mast title="Practice areas" lead="Each page explains the kind of matter we handle, the statutes that govern it, the forum that hears it and the time limits to watch."><HeroPlate slot="art" name="judicial-gavel" /></Mast>
   <section class="light"><div class="wrap">
     {practiceGroups.map((g) => <div class="chapter"><div><h2 class="sub">{g.id}</h2><p>{g.note}</p></div>
       <ul class="plist full">{practices.filter((p) => p.group === g.id).map((p) => <li><a href={`/practice-areas/${p.slug}/`}><Icon name={p.slug} /><div><b>{p.name}</b><p>{p.summary}</p></div></a></li>)}</ul></div>)}

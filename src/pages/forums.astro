@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
+import HeroPlate from '../components/HeroPlate.astro';
 import { forumGroups } from '../data/forums';
 ---
 <Base title="Courts and tribunals" description="A guide to the courts and tribunals that hear matters from Odisha, where they sit and what each one decides.">
-  <Mast title="Courts and tribunals" lead="Choosing the right forum is often the first decision in a case. This guide sets out where matters from Odisha are heard." />
+  <Mast title="Courts and tribunals" lead="Choosing the right forum is often the first decision in a case. This guide sets out where matters from Odisha are heard."><HeroPlate slot="art" name="high-court-edifice" /></Mast>
   <section class="light"><div class="wrap">{forumGroups.map((g) => <div class="chapter"><div><h2 class="sub">{g.title}</h2><p>{g.intro}</p></div>
     <dl class="issues first">{g.items.map((f) => <div id={f.id}><dt>{f.name}<small>{f.place}</small></dt><dd>{f.hears}</dd></div>)}</dl></div>)}</div></section>
 </Base>
