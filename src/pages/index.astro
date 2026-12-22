@@ -63,9 +63,13 @@ const papers: [string, string, string, string][] = [
         <button type="button" class="sector-tab" data-sector-go="8">Enterprise &amp; Institutions</button>
       </div>
       <div class="sector-nav">
-        <span class="sector-count" aria-live="polite">01–04 / 12</span>
-        <button type="button" class="round sector-prev" aria-label="Previous sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
-        <button type="button" class="round sector-next" aria-label="Next sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+        <span class="sector-count" aria-live="polite">1–4 of 12</span>
+        <button type="button" class="sector-ctrl sector-prev" aria-label="Previous sectors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="sector-ctrl sector-next" aria-label="Next sectors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        </button>
       </div>
     </div>
 
@@ -74,10 +78,7 @@ const papers: [string, string, string, string][] = [
         {sectors.map((s, i) => (
           <li>
             <a href={`/sectors/${s.slug}/`}>
-              <div class="folio-top">
-                <span class="folio-num">{String(i + 1).padStart(2, '0')}</span>
-                <span class="folio-dot" aria-hidden="true" />
-              </div>
+              <span class="folio-num">{i + 1}</span>
               <div class="folio-plate"><Plate name={s.slug} morph /></div>
               <h3>{s.name}</h3>
               <p>{s.line}</p>
@@ -86,6 +87,15 @@ const papers: [string, string, string, string][] = [
           </li>
         ))}
       </ul>
+    </div>
+
+    <div class="sector-foot">
+      <div class="sector-dots" role="tablist" aria-label="Sector pages">
+        <button type="button" class="sector-dot on" data-sector-go="0" aria-label="Show sectors 1 to 4" />
+        <button type="button" class="sector-dot" data-sector-go="4" aria-label="Show sectors 5 to 8" />
+        <button type="button" class="sector-dot" data-sector-go="8" aria-label="Show sectors 9 to 12" />
+      </div>
+      <button type="button" class="sector-more">Next: Finance, Land &amp; State (5–8) &rarr;</button>
     </div>
   </div></section>
   <Band />

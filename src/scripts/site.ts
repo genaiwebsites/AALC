@@ -164,11 +164,17 @@ const sectorTrack = $<HTMLElement>('.sector-track');
 if (sectorViewport && sectorTrack) {
   const items = $$('li', sectorTrack);
   const tabs = $$<HTMLButtonElement>('.sector-tab');
+  const dots = $$<HTMLButtonElement>('.sector-dot');
   const prevBtn = $<HTMLButtonElement>('.sector-prev');
   const nextBtn = $<HTMLButtonElement>('.sector-next');
+  const moreBtn = $<HTMLButtonElement>('.sector-more');
   const countEl = $('.sector-count');
-  const pad2 = (n: number) => String(n).padStart(2, '0');
   const visCount = () => Math.max(1, parseInt(getComputedStyle(sectorViewport).getPropertyValue('--vis') || '1', 10));
+  const groupPrompts = [
+    'Next: Finance, Land & State (5–8) →',
+    'Next: Enterprise & Institutions (9–12) →',
+    'Back to Industry & Energy (1–4) →',
+  ];
   const drawnSet = new Set<number>();
   let cur = 0;
   let inView = false;
@@ -191,9 +197,21 @@ if (sectorViewport && sectorTrack) {
     const x = cur === 0 ? 0 : items[cur].offsetLeft;
     sectorTrack.style.transform = `translate3d(${-x}px, 0, 0)`;
     const end = Math.min(items.length, cur + vis);
-    if (countEl) countEl.textContent = vis === 1 ? `${pad2(cur + 1)} / ${items.length}` : `${pad2(cur + 1)}–${pad2(end)} / ${items.length}`;
+    if (countEl) countEl.textContent = vis === 1 ? `${cur + 1} of ${items.length}` : `${cur + 1}–${end} of ${items.length}`;
     const groupIdx = cur >= 8 ? 2 : cur >= 4 ? 1 : 0;
     tabs.forEach((t, idx) => t.classList.toggle('on', idx === groupIdx));
+    dots.forEach((d, idx) => d.classList.toggle('on', idx === groupIdx));
+    if (moreBtn) {
+      if (vis === 4) {
+        moreBtn.textContent = groupPrompts[groupIdx];
+      } else {
+        const nextStart = cur + vis >= items.length ? 0 : Math.min(items.length - vis, cur + vis);
+        const nextEnd = Math.min(items.length, nextStart + vis);
+        moreBtn.textContent = nextStart === 0
+          ? `Back to start (1–${nextEnd}) →`
+          : `Next sectors (${nextStart + 1}–${nextEnd}) →`;
+      }
+    }
     traceVisible();
   };
 
@@ -208,15 +226,18 @@ if (sectorViewport && sectorTrack) {
   }, { threshold: 0.15 });
   vio.observe(sectorViewport);
 
-  tabs.forEach((t) => (t.onclick = () => applySlide(Number(t.dataset.sectorGo || 0))));
-  prevBtn?.addEventListener('click', () => {
+  [...tabs, ...dots].forEach((b) => (b.onclick = () => applySlide(Number(b.dataset.sectorGo || 0))));
+  const goPrev = () => {
     const vis = visCount();
     applySlide(cur <= 0 ? items.length - vis : cur - vis);
-  });
-  nextBtn?.addEventListener('click', () => {
+  };
+  const goNext = () => {
     const vis = visCount();
     applySlide(cur + vis >= items.length ? 0 : cur + vis);
-  });
+  };
+  prevBtn?.addEventListener('click', goPrev);
+  nextBtn?.addEventListener('click', goNext);
+  moreBtn?.addEventListener('click', goNext);
 
   // Touch swipe support on mobile/tablet
   let touchX = 0;
@@ -224,8 +245,7 @@ if (sectorViewport && sectorTrack) {
   sectorViewport.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) < 42) return;
-    const vis = visCount();
-    applySlide(dx < 0 ? (cur + vis >= items.length ? 0 : cur + vis) : (cur <= 0 ? items.length - vis : cur - vis));
+    if (dx < 0) goNext(); else goPrev();
   }, { passive: true });
 
   addEventListener('resize', () => applySlide(cur));
