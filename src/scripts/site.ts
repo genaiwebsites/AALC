@@ -155,14 +155,81 @@ function trace(p: Element | null) {
   (p as SVGElement).getBoundingClientRect();
   p.classList.add('draw');
 }
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { trace(e.target); io.unobserve(e.target); } }), { threshold: 0.25 });
-$$<SVGElement>('.plate').forEach((p) => { if (!p.closest('.mast, .hero')) io.observe(p); });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { trace(e.target); io.unobserve(e.target); } }), { threshold: 0.15 });
+$$<SVGElement>('.plate').forEach((p) => { if (!p.closest('.mast, .hero, .sector-track')) io.observe(p); });
 
-const stage = $('.stage');
-if (stage && matchMedia('(min-width: 900px)').matches) {
-  const li = $$('li', stage);
-  const pick = (l: HTMLElement) => { if (l.classList.contains('on')) return; li.forEach((x) => x.classList.toggle('on', x === l)); trace($('.plate', l)); };
-  li.forEach((l) => { l.addEventListener('pointerenter', () => pick(l)); l.addEventListener('focusin', () => pick(l)); });
+// Horizontal sector exhibition on home page
+const sectorViewport = $<HTMLElement>('.sector-viewport');
+const sectorTrack = $<HTMLElement>('.sector-track');
+if (sectorViewport && sectorTrack) {
+  const items = $$('li', sectorTrack);
+  const tabs = $$<HTMLButtonElement>('.sector-tab');
+  const prevBtn = $<HTMLButtonElement>('.sector-prev');
+  const nextBtn = $<HTMLButtonElement>('.sector-next');
+  const countEl = $('.sector-count');
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const visCount = () => Math.max(1, parseInt(getComputedStyle(sectorViewport).getPropertyValue('--vis') || '1', 10));
+  const drawnSet = new Set<number>();
+  let cur = 0;
+  let inView = false;
+
+  const traceVisible = () => {
+    if (!inView) return;
+    const vis = visCount();
+    for (let i = cur; i < Math.min(items.length, cur + vis); i++) {
+      if (!drawnSet.has(i)) {
+        drawnSet.add(i);
+        trace($('.plate', items[i]));
+      }
+    }
+  };
+
+  const applySlide = (targetIdx: number) => {
+    const vis = visCount();
+    const maxStart = Math.max(0, items.length - vis);
+    cur = Math.max(0, Math.min(maxStart, targetIdx));
+    const x = cur === 0 ? 0 : items[cur].offsetLeft;
+    sectorTrack.style.transform = `translate3d(${-x}px, 0, 0)`;
+    const end = Math.min(items.length, cur + vis);
+    if (countEl) countEl.textContent = vis === 1 ? `${pad2(cur + 1)} / ${items.length}` : `${pad2(cur + 1)}–${pad2(end)} / ${items.length}`;
+    const groupIdx = cur >= 8 ? 2 : cur >= 4 ? 1 : 0;
+    tabs.forEach((t, idx) => t.classList.toggle('on', idx === groupIdx));
+    traceVisible();
+  };
+
+  const vio = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (e.isIntersecting) {
+        inView = true;
+        traceVisible();
+        vio.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  vio.observe(sectorViewport);
+
+  tabs.forEach((t) => (t.onclick = () => applySlide(Number(t.dataset.sectorGo || 0))));
+  prevBtn?.addEventListener('click', () => {
+    const vis = visCount();
+    applySlide(cur <= 0 ? items.length - vis : cur - vis);
+  });
+  nextBtn?.addEventListener('click', () => {
+    const vis = visCount();
+    applySlide(cur + vis >= items.length ? 0 : cur + vis);
+  });
+
+  // Touch swipe support on mobile/tablet
+  let touchX = 0;
+  sectorViewport.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  sectorViewport.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) < 42) return;
+    const vis = visCount();
+    applySlide(dx < 0 ? (cur + vis >= items.length ? 0 : cur + vis) : (cur <= 0 ? items.length - vis : cur - vis));
+  }, { passive: true });
+
+  addEventListener('resize', () => applySlide(cur));
+  applySlide(0);
 }
 
 // The wheel turns only on capable desktops, and only while it is on screen

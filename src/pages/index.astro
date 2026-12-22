@@ -48,8 +48,45 @@ const papers: [string, string, string, string][] = [
   <Band />
 
   <section class="navy" aria-labelledby="h-sector"><div class="wrap">
-    <div class="head split"><h2 id="h-sector">Sectors we understand</h2><p class="lead">A tax dispute in a steel plant is not the same as one in a hospital. Each sector has its own contracts, regulators and records.</p></div>
-    <ul class="stage">{sectors.map((s, i) => <li class={i === 0 ? 'on' : undefined}><a href={`/sectors/${s.slug}/`}><span class="name">{s.name}</span><figure><Plate name={s.slug} /><figcaption class="cap">{s.line}</figcaption></figure></a></li>)}</ul>
+    <div class="head split">
+      <div>
+        <h2 id="h-sector">Sectors we understand</h2>
+        <p style="margin-top:14px"><a class="link" style="color:var(--gold-light)" href="/sectors/">View all 12 sectors</a></p>
+      </div>
+      <p class="lead">A tax dispute in a steel plant is not the same as one in a hospital. Each sector has its own contracts, regulators and records.</p>
+    </div>
+
+    <div class="sector-bar" aria-label="Sector exhibition controls">
+      <div class="sector-tabs" role="tablist" aria-label="Sector groups">
+        <button type="button" class="sector-tab on" data-sector-go="0">Industry &amp; Energy</button>
+        <button type="button" class="sector-tab" data-sector-go="4">Finance, Land &amp; State</button>
+        <button type="button" class="sector-tab" data-sector-go="8">Enterprise &amp; Institutions</button>
+      </div>
+      <div class="sector-nav">
+        <span class="sector-count" aria-live="polite">01–04 / 12</span>
+        <button type="button" class="round sector-prev" aria-label="Previous sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+        <button type="button" class="round sector-next" aria-label="Next sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+      </div>
+    </div>
+
+    <div class="sector-viewport">
+      <ul class="sector-track" aria-label="Sectors">
+        {sectors.map((s, i) => (
+          <li>
+            <a href={`/sectors/${s.slug}/`}>
+              <div class="folio-top">
+                <span class="folio-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="folio-dot" aria-hidden="true" />
+              </div>
+              <div class="folio-plate"><Plate name={s.slug} morph /></div>
+              <h3>{s.name}</h3>
+              <p>{s.line}</p>
+              <span class="folio-go" aria-hidden="true">Explore sector &rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div></section>
   <Band />
 
