@@ -274,6 +274,10 @@
     background: var(--white);
   }
 
+  .contact-brief {
+    padding-block: clamp(32px, 3.4vw, 46px);
+  }
+
   /* Sticky & Parallax Footer */
   main#main {
     position: relative;
