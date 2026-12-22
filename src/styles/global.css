@@ -1075,7 +1075,7 @@
   }
 
   .gate .btns {
-    margin: 0;
+    margin: 0 0 0 auto;
     gap: 10px;
   }
 
@@ -1103,7 +1103,6 @@
   .gate-more {
     font-size: 0.875rem;
     color: var(--gold-light);
-    margin-left: auto;
     transition: color .2s ease, background-size .3s var(--ease);
   }
 
@@ -1178,6 +1177,8 @@
 
     .gate .btns {
       width: 100%;
+      margin-left: 0;
+      order: -1;
     }
 
     .gate .btns .btn {
@@ -1187,7 +1188,6 @@
     }
 
     .gate-more {
-      margin-left: 0;
       text-align: center;
       align-self: center;
     }
