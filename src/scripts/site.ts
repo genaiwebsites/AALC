@@ -13,7 +13,21 @@ const behind = $$('.skip, .top, #main, .foot');
 if (gate && root.classList.contains('gated')) {
   behind.forEach((e) => (e.inert = true));
   const ask = $('[data-ask]', gate)!, refused = $('[data-refused]', gate)!;
-  const show = (a: HTMLElement, b: HTMLElement) => { b.hidden = true; a.hidden = false; $('h2', a)!.focus(); };
+  const show = (a: HTMLElement, b: HTMLElement) => {
+    if (calm) {
+      b.hidden = true;
+      a.hidden = false;
+      $('h2', a)!.focus();
+      return;
+    }
+    const out = b.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 160, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    out.onfinish = () => {
+      b.hidden = true;
+      a.hidden = false;
+      a.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      $('h2', a)!.focus();
+    };
+  };
   $('h2', ask)!.focus({ preventScroll: true });
   $('[data-decline]', gate)!.onclick = () => show(refused, ask);
   $('[data-again]', gate)!.onclick = () => show(ask, refused);
@@ -22,8 +36,8 @@ if (gate && root.classList.contains('gated')) {
     behind.forEach((e) => (e.inert = false));
     root.classList.add('leaving');
     $('#main')!.focus({ preventScroll: true });
-    setTimeout(() => { root.classList.remove('gated'); startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }, calm ? 0 : 900);
-    setTimeout(() => root.classList.remove('leaving'), 1600);
+    setTimeout(() => { root.classList.remove('gated'); startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }, calm ? 0 : 460);
+    setTimeout(() => root.classList.remove('leaving'), 1100);
   };
 } else { startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }
 
