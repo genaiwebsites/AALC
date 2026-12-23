@@ -66,12 +66,12 @@ const errorMessages: Record<string, string> = {
 };
 
 const fieldClass =
-  'h-10 w-full rounded-sm border border-[#b5c2d1] bg-white px-3 text-[14.5px] leading-normal text-ink shadow-none placeholder:text-slate/70 hover:border-[#8799ae] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[14.5px]';
+  'h-11 w-full rounded-sm border border-[#9aabbf] bg-white px-3 text-base leading-normal text-ink shadow-none placeholder:text-[#576a82] hover:border-[#6d8199] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]';
 
 const selectTriggerClass =
-  'h-10 w-full rounded-sm border border-[#b5c2d1] bg-white px-3 text-[14.5px] leading-normal text-ink shadow-none hover:border-[#8799ae] focus-visible:border-gold-ink focus-visible:ring-gold/35';
+  'h-11 w-full rounded-sm border border-[#9aabbf] bg-white px-3 text-base leading-normal text-ink shadow-none hover:border-[#6d8199] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]';
 
-const labelClass = 'min-h-4 text-[13px] font-medium text-ink';
+const labelClass = 'min-h-5 text-[14px] font-medium text-ink sm:text-[13.5px]';
 
 export function ContactChambers({
   people,
@@ -178,11 +178,11 @@ export function ContactChambers({
               <CardHeader className="gap-1.5 px-6 sm:px-7">
                 <div className="flex items-center gap-2.5">
                   <div className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-navy-950 text-gold-light">
-                    <Scale className="size-4" />
+                    <Scale className="size-4" aria-hidden="true" />
                   </div>
-                  <CardTitle className="font-serif text-2xl font-normal text-white sm:text-[1.7rem]">
+                  <h2 className="font-serif text-2xl font-normal text-white sm:text-[1.7rem]">
                     Speak with Counsel
-                  </CardTitle>
+                  </h2>
                 </div>
                 <CardDescription className="text-sm leading-snug text-on-navy">
                   Direct chambers lines for partners and registry correspondence.
@@ -197,67 +197,67 @@ export function ContactChambers({
                       className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4"
                     >
                       <div className="flex items-start gap-2.5">
-                        <Phone className="mt-1 size-3.5 shrink-0 text-gold-light/85" />
+                        <Phone className="mt-1 size-3.5 shrink-0 text-gold-light/85" aria-hidden="true" />
                         <div className="min-w-0">
                           <a
                             href={`/people/${person.slug}/`}
-                            className="block font-serif text-base leading-snug text-white transition-colors hover:text-gold-light"
+                            className="inline-flex min-h-11 items-center font-serif text-base leading-snug text-white transition-colors hover:text-gold-light sm:min-h-0"
                           >
                             {person.name}
                           </a>
-                          <span className="block text-[11.5px] font-medium tracking-wide text-gold-light/80">
+                          <span className="block text-[13px] font-medium tracking-wide text-gold-light/90">
                             {person.role}
                           </span>
                         </div>
                       </div>
                       <a
                         href={`tel:${person.phone.replaceAll(' ', '')}`}
-                        className="inline-flex items-center gap-1.5 pl-6 text-sm font-medium whitespace-nowrap text-gold-light tabular-nums transition-colors hover:text-white sm:justify-self-end sm:pl-0"
+                        className="inline-flex min-h-11 items-center gap-1.5 pl-6 text-sm font-medium whitespace-nowrap text-gold-light tabular-nums transition-colors hover:text-white sm:min-h-0 sm:justify-self-end sm:pl-0"
                       >
                         {person.phone}
-                        <ArrowUpRight className="size-3.5 shrink-0" />
+                        <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
                       </a>
                     </div>
                   ))}
 
                   <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
                     <div className="flex items-start gap-2.5">
-                      <Mail className="mt-1 size-3.5 shrink-0 text-gold-light/85" />
+                      <Mail className="mt-1 size-3.5 shrink-0 text-gold-light/85" aria-hidden="true" />
                       <div className="min-w-0">
                         <span className="block font-serif text-base leading-snug text-white">
                           Chambers Registry
                         </span>
-                        <span className="block text-[11.5px] font-medium tracking-wide text-gold-light/80">
+                        <span className="block text-[13px] font-medium tracking-wide text-gold-light/90">
                           Briefs &amp; filings
                         </span>
                       </div>
                     </div>
                     <a
                       href={`mailto:${firmEmail}`}
-                      className="inline-flex items-center gap-1.5 pl-6 text-sm font-medium whitespace-nowrap text-gold-light transition-colors hover:text-white sm:justify-self-end sm:pl-0"
+                      className="inline-flex min-h-11 items-center gap-1.5 pl-6 text-sm font-medium whitespace-nowrap text-gold-light transition-colors hover:text-white sm:min-h-0 sm:justify-self-end sm:pl-0"
                     >
                       {firmEmail}
-                      <ArrowUpRight className="size-3.5 shrink-0" />
+                      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2.5 border-t border-gold/15 pt-3.5">
                   <div className="flex items-center gap-2 text-gold-light">
-                    <ShieldCheck className="size-4 shrink-0" />
+                    <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
                     <h3 className="font-serif text-base font-normal text-white">
                       Pre-Briefing Protocol
                     </h3>
                   </div>
-                  <div className="flex flex-col gap-2 text-[13.5px] leading-snug text-on-navy">
+                  <div className="flex flex-col gap-2 text-sm leading-snug text-on-navy">
                     <div className="flex items-start gap-2">
-                      <Calendar className="mt-0.5 size-3.5 shrink-0 text-gold-light/85" />
+                      <Calendar className="mt-0.5 size-3.5 shrink-0 text-gold-light/85" aria-hidden="true" />
                       <p>
                         Specify the forum or authority and the date of any notice or impugned order.
                       </p>
                     </div>
                     <div className="flex items-start gap-2">
-                      <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-gold-light/85" />
+                      <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-gold-light/85" aria-hidden="true" />
                       <p>
                         Withhold privileged papers until we complete a conflict-of-interest check.
                       </p>
@@ -265,11 +265,11 @@ export function ContactChambers({
                   </div>
                   <a
                     href="/time-limits/"
-                    className="inline-flex items-center gap-1.5 pt-0.5 text-[13.5px] font-medium text-gold-light transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-1.5 pt-0.5 text-sm font-medium text-gold-light transition-colors hover:text-white sm:min-h-0"
                   >
-                    <Clock className="size-3.5" />
+                    <Clock className="size-3.5" aria-hidden="true" />
                     Check statutory limitation periods
-                    <ArrowUpRight className="size-3.5" />
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </CardContent>
@@ -282,11 +282,11 @@ export function ContactChambers({
               <CardHeader className="gap-1.5 px-6 sm:px-7">
                 <div className="flex items-center gap-2.5">
                   <div className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-navy-900 text-gold-light">
-                    <FileText className="size-4" />
+                    <FileText className="size-4" aria-hidden="true" />
                   </div>
-                  <CardTitle className="font-serif text-2xl font-normal text-ink sm:text-[1.7rem]">
+                  <h2 className="font-serif text-2xl font-normal text-ink sm:text-[1.7rem]">
                     Submit a Matter Brief
-                  </CardTitle>
+                  </h2>
                 </div>
                 <CardDescription className="text-sm leading-snug text-slate">
                   Transmitted directly to the Chambers registry. Writing does not create an
@@ -393,7 +393,7 @@ export function ContactChambers({
                             className={`${labelClass} flex w-full items-baseline justify-between`}
                           >
                             <span>Telephone</span>
-                            <span className="text-xs font-normal text-slate">Optional</span>
+                            <span className="text-[13px] font-normal text-slate">Optional</span>
                           </FieldLabel>
                           <Input
                             id="phone"
@@ -453,7 +453,7 @@ export function ContactChambers({
                             className={`${labelClass} flex w-full items-baseline justify-between`}
                           >
                             <span>Date of notice / order</span>
-                            <span className="text-xs font-normal text-slate">Optional</span>
+                            <span className="text-[13px] font-normal text-slate">Optional</span>
                           </FieldLabel>
                           <Input
                             id="date"
@@ -481,7 +481,7 @@ export function ContactChambers({
                           onBlur={() => setTouched((t) => ({ ...t, message: true }))}
                           aria-invalid={messageInvalid || undefined}
                           required
-                          className="min-h-[84px] w-full rounded-sm border border-[#b5c2d1] bg-white px-3 py-2.5 text-[14.5px] leading-relaxed text-ink shadow-none placeholder:text-slate/70 hover:border-[#8799ae] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[14.5px]"
+                          className="min-h-[96px] w-full rounded-sm border border-[#9aabbf] bg-white px-3 py-2.5 text-base leading-relaxed text-ink shadow-none placeholder:text-[#576a82] hover:border-[#6d8199] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]"
                         />
                         {messageInvalid && (
                           <FieldError className="text-xs text-destructive">
@@ -524,12 +524,12 @@ export function ContactChambers({
                       <Button
                         type="submit"
                         disabled={submitting}
-                        className="h-10 w-full rounded-sm border border-gold bg-gold px-8 text-[15px] font-medium text-navy-950 shadow-none transition-colors hover:bg-gold-light sm:w-72"
+                        className="min-h-12 w-full rounded-sm border border-gold bg-gold px-8 text-base font-medium text-navy-950 shadow-none transition-colors hover:bg-gold-light sm:w-72"
                       >
-                        <Send data-icon="inline-start" />
+                        <Send data-icon="inline-start" aria-hidden="true" />
                         {submitting ? 'Sending...' : 'Send message'}
                       </Button>
-                      <p className="w-full text-center text-[11.5px] leading-snug text-slate/85">
+                      <p className="w-full text-center text-[13px] leading-snug text-slate">
                         Details are used solely to respond and run a conflict-of-interest check. See the{' '}
                         <a className="link" href="/privacy/">
                           privacy policy
@@ -560,18 +560,18 @@ export function ContactChambers({
                 key={officeItem.city}
                 className="justify-between gap-6 rounded-sm border border-gold/20 bg-navy-800/45 py-8 text-on-navy shadow-none"
               >
-                <CardHeader className="gap-4 px-7 sm:px-9">
-                  <div className="flex items-center justify-between gap-3">
+                <CardHeader className="gap-4 px-5 sm:px-9">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-navy-950 text-gold-light">
                       {index === 0 ? (
-                        <Landmark className="size-5" />
+                        <Landmark className="size-5" aria-hidden="true" />
                       ) : (
-                        <Building2 className="size-5" />
+                        <Building2 className="size-5" aria-hidden="true" />
                       )}
                     </div>
                     <Badge
                       variant="outline"
-                      className="rounded-sm border-gold/30 bg-navy-950/60 px-3 py-1 text-xs font-medium text-gold-light"
+                      className="max-w-full whitespace-normal rounded-sm border-gold/35 bg-navy-950/70 px-3 py-1 text-left text-[13px] font-medium text-gold-light sm:whitespace-nowrap"
                     >
                       {index === 0
                         ? 'Principal Seat · High Court & Tribunals'

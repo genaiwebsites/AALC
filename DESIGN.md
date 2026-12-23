@@ -1,6 +1,6 @@
 ---
 name: Agarwal & Agarwal Law Chambers
-description: Navy, gold and white. Engraved line work, a Baskerville serif, and one gold filigree wheel.
+description: Navy, gold and white. Engraved copperplate line work, Baskervville serif, and Anek Latin UI.
 colors:
   navy-950: "#061629"
   navy-900: "#0a2039"
@@ -230,8 +230,8 @@ Both are open-source Google Fonts. They are served from the site itself through 
 
 - The serif is always weight 400. Size creates hierarchy, not boldness.
 - The sans is 400, with 500 for buttons, links, form labels and roles.
-- No text is smaller than 16px.
-- Sentence case everywhere. No capitals for labels, and no small label above a heading.
+- Body copy is 17px (`1.0625rem`). Secondary UI metadata, captions and badges stay `>= 13px` (`>= 14px` for readable controls and mobile touch interfaces); mobile form inputs stay `>= 16px` (`1rem`) to prevent iOS Safari focus zoom.
+- Sentence case everywhere. No small all-caps kickers above headings.
 - Do not colour or italicise one word of a heading for effect.
 - Figures are always lining figures, so dates and sections sit level in legal text.
 - Keep lines readable: `.prose` is capped at 40rem and `.lead` at 42em.
@@ -301,21 +301,14 @@ On phones the home sector list becomes a horizontal, snapping row. Everything el
 
 ## 6. Signature artwork
 
-### The filigree wheel
+### Hero monument, masthead plates & sector engravings
 
-The firm's mark in motion. It joins the rings of the firm's seal, Cuttack filigree and the 24 spokes of the dharma chakra.
+Architectural and domain copperplate SVG line work generated at build time (`src/lib/heroArt.ts`, `src/lib/art.ts`, and `src/lib/practiceArt.ts`).
 
-- **Construction:** one 15-degree segment of gold wire, repeated 24 times, in `src/scripts/wheel.ts`.
-- **Still image:** `src/assets/brand/wheel.png`, delivered as AVIF in three sizes. Every visitor sees this first.
-- **Live version:** three.js, on the home page only. It needs a screen of 900px or more, a mouse, no reduced-motion setting and no data-saver mode. Otherwise the still image remains.
-- **Movement:** one slow turn takes nearly four minutes. It leans slightly towards the pointer, and pauses when off screen or in a background tab.
-- **Allowed places:** home hero, entry notice, and mastheads of general pages that pass `wheel`. Never in the footer, behind body text or as a small icon.
-
-On the entry notice it sits exactly where it does in the hero, so agreeing seems to reveal the site rather than close a box.
-
-### Sector plates
-
-Twelve line engravings, drawn by code when the site is built. Canvas 480 × 400, gold on navy.
+- **Home hero monument (`HeroMonument.astro`):** Supreme Court cupola, classical columns, scales and dais rendered on `760 × 600` viewBox with subtle pointer depth parallax on fine-pointer desktops.
+- **Inner page mastheads (`.mast`):** Standardized compact height (`min-height: 390px` on desktop, ~`444px–453px` with artwork) paired with scoped `HeroPlate`, static multi-color `PracticePlate`, or `Plate` graphics (`max-width: 340px` desktop, `260px` mobile).
+- **Twelve sector plates (`480 × 400`):** Gold on navy (`--gold`, `--gold-light`, `--navy-900` fill masking `.f`), self-drawing once when entering view.
+- **Practice plates (`PracticePlate.astro`):** Multi-color architectural/statutory compositions for each of the fifteen practice subpages.
 
 | Sector | Subject |
 |---|---|
@@ -376,16 +369,16 @@ Opens from the header icon or with Ctrl K. Results come from `/find.json`. Arrow
 
 ### Entry notice (`Gate.astro`)
 
-The Bar Council notice, full screen, on the first visit.
+The Bar Council of India Rule 36 notice, displayed as a centered modal card on first visit.
 
-- "I agree" and "I do not agree" sit side by side at the same height, and both are easy to find. Declining shows a closing message and a way back.
-- Nothing behind it can be reached until the visitor agrees.
+- `.gate-card` uses a flex column (`overflow: hidden`) with fixed header, scrollable body (`.gate-body`), and pinned footer actions (`.gate-foot`) so **"I agree & enter"** and **"I do not agree"** always remain visible without scrolling on compact and landscape mobile screens.
+- Nothing behind it can be reached until the visitor agrees (`inert` background + keyboard `Tab` wrapping).
 - The choice is stored in the browser as `aalc-notice` with the value `2026-12`. **If the notice wording changes, change that value in both `Base.astro` and `site.ts`** so that visitors are asked again.
 - A page opts out with `gate={false}`. Only the disclaimer and privacy pages do this.
 
 ### Masthead (`Mast.astro`)
 
-Opens every inner page: optional breadcrumb, title, lead, and artwork on the right. Use a practice icon, a sector plate or the wheel, never two together.
+Opens every inner page in a compact, consistent height (`min-height: 390px` desktop): optional breadcrumb, `h1` (`clamp(2.125rem, 3.6vw, 3.5rem)`), lead, and scoped artwork on the right (`max-width: 340px` desktop, `260px` mobile).
 
 ### Lists
 
@@ -398,21 +391,22 @@ Opens every inner page: optional breadcrumb, title, lead, and artwork on the rig
 | Notes | `.post` | Topic, title, summary |
 | Questions | `.faq` | Native expanding rows, so they work without scripts |
 
-### Sector stage
+### Sector exhibition & sector stage
 
-On wide screens, the sector names are on the left and one plate is on the right. Pointing at a name, or reaching it by keyboard, changes the plate, which then draws itself.
+- **Home page (`.sector-viewport`):** Horizontal exhibition (1 card on mobile, 2 at `560px`, 3 at `840px`, 4 at `1180px`) with group tabs, `44×44px` circular prev/next controls, GPU `scaleX()` progress indicators (`52×44px` tap targets), and touch swipe support.
+- **Sectors index:** Full 3-column responsive grid (`.sgrid`) displaying all twelve sectors.
 
 ### Side panel and note
 
 `.side` is a paper panel with a 2px gold top, and sticks while the reader scrolls. `.note` is a navy block with serif text, used for "What to watch". Use one note per page at most.
 
-### Contact form
+### Contact brief & Chambers (`ContactChambers.tsx`)
 
-- Labels are above fields and always visible. Placeholders never replace labels.
-- Fields are 52px tall. Focus shows a darker gold border and a soft gold ring.
-- Errors appear beside the field only after the visitor has tried to fill it.
-- The button reads "Send message", then "Sending". Success is shown only once the mail server has accepted the message.
-- If sending fails, the page says why and the typed text is kept.
+Implemented with React, shadcn/ui primitives, Radix Select, and Lucide icons:
+
+- Equal-height two-column grid on desktop (`Speak with Counsel` navy card alongside `Submit a Matter Brief` paper form card).
+- Visible labels above every field; `16px` mobile input typography (`min-h-11` = `44px` height) to prevent iOS Safari zoom and maintain accessible touch targets; WCAG AA contrast placeholders (`#576a82`).
+- Validation on blur and submit; button updates to `"Sending..."`; success replaces form only after `/enquiry.php` accepts the brief.
 
 ### Footer
 
@@ -481,34 +475,23 @@ Standard curve: `--ease`, `cubic-bezier(.22, .7, .2, 1)`.
 
 The target is WCAG 2.2 AA.
 
-- One `h1` on each page, with headings in order.
+- One `h1` on each page, with headings strictly ordered (`h1 → h2 → h3`, no skipped levels).
 - A 2px focus outline with a 4px gap: `--gold` on navy, `--gold-ink` on light.
-- Buttons and fields are at least 44px tall.
-- A skip link comes first on every page.
+- Interactive controls and touch links hit at least `44×44px` on touch screens; mobile inputs use `16px` font sizing to avoid browser auto-zoom.
+- `viewport-fit=cover` paired with `env(safe-area-inset-*)` padding protects notched iOS/Android screens.
+- A skip link comes first on every page; background landmarks become `inert` while the Gate modal is active.
 - Decorative artwork is hidden from screen readers. Portraits have descriptions.
 - Colour is never the only signal.
-- Everything works by keyboard, and every page can be read without scripts.
-- Pages must not scroll sideways at 360px wide.
-
-Automated checks have found no violations. The site has not yet been tested by a person using a screen reader.
+- Everything works keyboard-only; content pages work without client scripts (`ContactChambers` progressively handles form posts).
+- Pages must not scroll sideways at `360px` wide or in phone landscape.
 
 ---
 
 ## 12. Performance
 
-| Measure (phone, Lighthouse) | Latest results | Keep to |
-|---|---|---|
-| Performance score | 95 to 98 | 90 or more |
-| Largest element shown | 2.5 to 2.8s | under 3s |
-| Layout shift | 0 | under 0.05 |
-| Page weight | 385 to 437 KiB | under 600 KiB |
-
-Measured on 19 December 2026 from a local copy, on the home page, one practice page, one advocate page and the sector index. Measure again once the site is live.
-
-- Pages are static HTML. There is no interface framework.
-- The 3D library loads only for the home wheel, after the page is ready.
-- Plates and icons are drawn at build time.
-- Use Astro's image component for every new image.
+- Most pages ship static Astro HTML (`build.inlineStylesheets: 'auto'`), preloaded variable `woff2` fonts, and optimized `webp` portraits/logos.
+- Unused legacy `wheel.png` (`4.1 MB`) and Three.js `wheel.ts` (`544 KiB`) imports are detached from production routes; React/Radix client hydration ships strictly on `/contact/`.
+- CSS animations use GPU `transform` / `opacity` without layout-property transitions (`width`, `height`), and respect `prefers-reduced-motion`.
 
 ---
 

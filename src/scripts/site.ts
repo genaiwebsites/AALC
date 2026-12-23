@@ -28,18 +28,33 @@ if (gate && root.classList.contains('gated')) {
       $('h2', a)!.focus();
     };
   };
+  const onGateKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Tab' || !root.classList.contains('gated')) return;
+    const focusables = $$<HTMLElement>('a[href], button:not([disabled])', gate).filter((el) => !el.closest('[hidden]'));
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !gate.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !gate.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  addEventListener('keydown', onGateKey);
   $('h2', ask)!.focus({ preventScroll: true });
   $('[data-decline]', gate)!.onclick = () => show(refused, ask);
   $('[data-again]', gate)!.onclick = () => show(ask, refused);
   $('[data-agree]', gate)!.onclick = () => {
+    removeEventListener('keydown', onGateKey);
     try { localStorage.setItem('aalc-notice', '2026-12'); } catch { /* private mode: ask again next time */ }
     behind.forEach((e) => (e.inert = false));
     root.classList.add('leaving');
     $('#main')!.focus({ preventScroll: true });
-    setTimeout(() => { root.classList.remove('gated'); startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }, calm ? 0 : 460);
+    setTimeout(() => { root.classList.remove('gated'); startHeroReveal(); startSmoothScroll(); initParallax(); }, calm ? 0 : 460);
     setTimeout(() => root.classList.remove('leaving'), 1100);
   };
-} else { startWheel(); startHeroReveal(); startSmoothScroll(); initParallax(); }
+} else { startHeroReveal(); startSmoothScroll(); initParallax(); }
 
 // Dialogs
 const dlg = (id: string) => $<HTMLDialogElement>(`#${id}`)!;
@@ -252,58 +267,6 @@ if (sectorViewport && sectorTrack) {
   applySlide(0);
 }
 
-// The wheel turns only on capable desktops, and only while it is on screen
-async function startWheel() {
-  const box = $('[data-live]'), canvas = box && $<HTMLCanvasElement>('canvas', box);
-  const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (!canvas || calm || saver || !matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches) return;
-  await new Promise((r) => ('requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 300)));
-  try {
-    const { createWheel } = await import('./wheel');
-    const w = createWheel(canvas);
-    let seen = true, raf = 0, t = 0, last = 0;
-    const tick = (now: number) => { t += Math.min(50, now - (last || now)) / 1000; last = now; w.render(t); raf = requestAnimationFrame(tick); };
-    const run = () => { cancelAnimationFrame(raf); last = 0; if (seen && !document.hidden) raf = requestAnimationFrame(tick); };
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(canvas);
-    new ResizeObserver(() => w.resize()).observe(canvas);
-    document.addEventListener('visibilitychange', run);
-    addEventListener('pointermove', (e) => w.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
-    canvas.addEventListener('webglcontextlost', () => box!.classList.remove('live'));
-    w.render(0);
-    box!.classList.add('live');
-  } catch { /* no WebGL: the still image stays */ }
-}
-
-// Contact form: sends through /enquiry.php and only says "sent" once the mail server has accepted it
-const form = $<HTMLFormElement>('#enquiry');
-if (form) {
-  const button = $<HTMLButtonElement>('button', form)!, unsent = $('#unsent')!, sent = $('#sent')!;
-  const why: Record<string, string> = {
-    limit: 'Several messages have already come from your connection, so this one was not sent.',
-    invalid: 'Some of the details could not be read, so your message was not sent.',
-    unsure: 'We could not confirm that your message was sent.',
-    preview: 'This is a preview, so nothing was sent. Messages are sent only from the live website.',
-  };
-  form.noValidate = true;
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    if (button.disabled) return;
-    if (!form.checkValidity()) { form.querySelector<HTMLElement>(':invalid')!.focus(); return; }
-    unsent.hidden = true; button.disabled = true; button.textContent = 'Sending';
-    let error = 'unsure';
-    try {
-      if (import.meta.env.DEV) error = 'preview';
-      else {
-        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(45000) });
-        error = r.headers.get('content-type')?.includes('json') ? (await r.json()).error : 'server';
-      }
-    } catch { /* no connection, or no answer in time */ }
-    button.disabled = false; button.textContent = 'Send message';
-    if (error) { $('[data-why]', unsent)!.textContent = why[error] ?? 'Your message was not sent.'; unsent.hidden = false; return; }
-    form.reset(); form.hidden = true; sent.hidden = false; sent.focus();
-  };
-}
-
 // Time limits filter
 const filter = $<HTMLInputElement>('#filter');
 if (filter) filter.oninput = () => {
@@ -342,9 +305,11 @@ function startHeroReveal() {
   }, { passive: true });
 }
 
-// Lenis butter-smooth inertia scrolling synchronized with parallax
+// Lenis butter-smooth inertia scrolling synchronized with parallax (desktop wheel only; keep native touch scrolling crisp)
 function startSmoothScroll() {
   if (calm || lenis) return;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!finePointer) return;
   lenis = new Lenis({
     lerp: 0.085,
     smoothWheel: true,
