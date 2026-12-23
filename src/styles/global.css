@@ -345,7 +345,8 @@
   }
 
   .cols .who img {
-    width: 220px;
+    width: 228px;
+    height: auto;
     margin-bottom: 18px;
   }
 
@@ -637,9 +638,9 @@
   }
 
   .brand img {
-    width: min(184px, 48vw);
+    width: min(192px, 50vw);
     height: auto;
-    max-height: 48px;
+    max-height: 52px;
     object-fit: contain;
   }
 
@@ -721,8 +722,9 @@
     }
 
     .brand img {
-      width: 207px;
-      height: 54px;
+      width: 214px;
+      height: auto;
+      max-height: 58px;
     }
   }
 
@@ -988,7 +990,7 @@
   }
 
   .gate-head img {
-    width: 176px;
+    width: 192px;
     height: auto;
   }
 
@@ -1192,7 +1194,7 @@
     }
 
     .gate-head img {
-      width: 140px;
+      width: 152px;
     }
 
     .gate h2 {

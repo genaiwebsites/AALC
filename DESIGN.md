@@ -343,7 +343,7 @@ Three portraits, 4:5, 1200 × 1500. All share one midnight navy studio backgroun
 
 ### Logo
 
-`src/assets/brand/logo.png`, gold on navy only. It is 184px wide in the header on small screens, 207px on large ones, and 220px in the footer. Do not recolour it or place it on white. The seal appears by itself only on the Chambers page.
+`src/assets/brand/logo.png` pairs the Chambers shield crest (navy wings with a hairline brass-gold perimeter, pointed negative-space archway, and ascending brass-gold arrow) alongside the horizontal `AGARWAL & AGARWAL / LAW CHAMBERS` wordmark in gold on navy. It renders up to 192px wide in the header on small screens, 214px on large screens, 192px in the Rule 36 entry modal (152px on small screens), and 228px in the footer. On `/about/`, `src/assets/brand/seal.png` displays the stacked vertical lockup in navy and brass-gold on a framed `--paper` archival plate.
 
 ---
 
