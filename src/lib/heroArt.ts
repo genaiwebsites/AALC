@@ -870,82 +870,128 @@ const innerHeroPlates: Record<string, () => string> = {
     return `<g class="hp-back">${back}</g><g class="hp-mid">${mid}</g><g class="hp-fore">${fore}</g>`;
   },
 
-  /** /sectors/ — Twelve Regulated Industries Panorama: Blast Furnace Steel Mill, Pylon, Domed Tribunal, Maritime Ship & Gantry */
+  /** /sectors/ — Twelve-Sector Regulatory Compass & Constitutional Exchange Hall */
   'india-commerce-compass'() {
     let back = '', mid = '', fore = '';
-    const cx = 244;
+    const cx = 240;
+    const cy = 188;
 
+    // Back Plane: 12-Sector Graduated Statutory Astrolabe Ring (tucked cleanly into plinth at base)
     back += path(
-      rect(cx - 52, 132, 104, 24) + rect(cx - 56, 126, 112, 6) +
-        `M${cx - 44} 126C${cx - 44} 78 ${cx - 20} 64 ${cx} 64C${cx + 20} 64 ${cx + 44} 78 ${cx + 44} 126Z`,
+      circ(cx, cy, 176) + circ(cx, cy, 162) + circ(cx, cy, 146),
       'k f',
     );
-    back += kalashaFinial(cx, 64, 0.8);
     back += path(
-      range(7).map((i) => {
-        const dx = (i - 3) * 13;
-        return `M${n(cx + dx * 0.16)} 65C${n(cx + dx * 0.72)} 80 ${n(cx + dx)} 102 ${n(cx + dx)} 126`;
-      }).join('') + range(7).map((i) => `M${cx - 39 + i * 13} 136v16`).join(''),
+      range(72).map((i) => {
+        const a = (i / 72) * Math.PI * 2;
+        const rIn = i % 6 === 0 ? 146 : i % 3 === 0 ? 156 : 159;
+        return seg([cx + rIn * Math.cos(a), cy + rIn * Math.sin(a)], [cx + 162 * Math.cos(a), cy + 162 * Math.sin(a)]);
+      }).join('') +
+        range(24).map((i) => {
+          const a = (i / 24) * Math.PI * 2;
+          return seg([cx + 162 * Math.cos(a), cy + 162 * Math.sin(a)], [cx + 176 * Math.cos(a), cy + 176 * Math.sin(a)]);
+        }).join(''),
       't',
     );
+    // Twelve Sector Medallion Nodes around outer ring bezel (clear of dome Kalasha spire)
     back += path(
-      `M${cx - 70} 196H${cx + 70}L${cx} 152ZM${cx - 54} 191H${cx + 54}L${cx} 160Z` +
-        rect(cx - 64, 196, 128, 12) + rect(cx - 60, 208, 120, 128),
+      range(12).map((i) => {
+        const a = ((i * 30 - 90) * Math.PI) / 180;
+        const r = 169;
+        return circ(cx + r * Math.cos(a), cy + r * Math.sin(a), i % 3 === 0 ? 3.8 : 2.5);
+      }).join(''),
       'k f',
     );
-    range(4).forEach((i) => {
-      back += column(cx - 42 + i * 28, 208, 336, 6.5, 5.5, 'k f');
+    // Inner Astrolabe Meridian Mesh behind Architecture
+    back += path(
+      circ(cx, cy, 126) +
+        range(12).map((i) => {
+          const a = ((i * 30 - 90) * Math.PI) / 180;
+          return seg([cx + 62 * Math.cos(a), cy + 62 * Math.sin(a)], [cx + 146 * Math.cos(a), cy + 146 * Math.sin(a)]);
+        }).join(''),
+      't',
+    );
+
+    // Mid Plane: Unified Constitutional Commercial & Regulatory Exchange Building (Anchored solidly on stepped plinth)
+    // Flanking Bilateral Arcade Wings (x = 58..164 and x = 316..422, grounded cleanly onto y = 338)
+    mid += path(
+      rect(58, 224, 108, 114) + rect(52, 214, 114, 10) +
+        rect(314, 224, 108, 114) + rect(314, 214, 114, 10),
+      'k f',
+    );
+    // Rooftop Balustrades above Side Arcade Wings
+    mid += path(
+      rect(60, 202, 100, 12) + rect(320, 202, 100, 12) +
+        range(9).map((i) => `M${66 + i * 11} 202v12M${326 + i * 11} 202v12`).join(''),
+      't',
+    );
+    // Corner Fluted Wing Pilasters & Double-Tiered Arched Registry Windows (3 bays per wing)
+    mid += column(66, 224, 338, 6.2, 5.4, 'k f');
+    mid += column(414, 224, 338, 6.2, 5.4, 'k f');
+    [-1, 1].forEach((side) => {
+      const startX = side < 0 ? 84 : 332;
+      range(3).forEach((b) => {
+        const wx = startX + b * 24;
+        mid += path(
+          `M${wx} 274v-24a7 7 0 0 1 14 0v24Z` +
+            `M${wx} 326v-30a7 7 0 0 1 14 0v30Z`,
+          'k f',
+        );
+        mid += path(`M${wx + 7} 244v30M${wx + 7} 290v36M${wx} 258h14M${wx} 308h14`, 't');
+      });
     });
-    back += path(`M${cx - 12} 336v-54a12 12 0 0 1 24 0v54`, 'k');
 
+    // Imperial Dome Seated Squarely on Fluted Drum, Attic Parapet & Entablature (zero gaps, zero overlapping roof line)
     mid += path(
-      rect(34, 174, 24, 162) + `M34 174a12 12 0 0 1 24 0` +
-        rect(64, 158, 26, 178) + `M64 158a13 13 0 0 1 26 0` +
-        rect(96, 198, 14, 138) + rect(92, 190, 22, 8),
+      rect(cx - 52, 128, 104, 32) + rect(cx - 56, 121, 112, 7) +
+        rect(cx - 66, 160, 132, 12) +
+        `M${cx - 46} 121C${cx - 46} 76 ${cx - 20} 63 ${cx} 63C${cx + 20} 63 ${cx + 46} 76 ${cx + 46} 121Z`,
       'k f',
     );
-    mid += path(range(5).map((i) => `M34 ${198 + i * 26}h24M64 ${184 + i * 26}h26`).join(''), 't');
+    mid += kalashaFinial(cx, 63, 0.78);
     mid += path(
-      `M30 336v-72l26 -18v18l26 -18v18l26 -18v90Z` +
-        rect(42, 290, 14, 26) + rect(68, 290, 14, 26) + rect(92, 290, 10, 26),
-      'k f',
-    );
-    mid += path(
-      `M122 336l16 -156h10l16 156` + `M138 180l5 -42l5 42` + `M114 198h58M122 174h42`,
-      'k f',
-    );
-    mid += path(
-      `M128 296l30 -44M158 296l-30 -44M132 252l22 -36M154 252l-22 -36M136 216l14 -24M150 216l-14 -24` +
-        `M116 198v12M170 198v12M124 174v10M162 174v10`,
+      range(7).map((i) => {
+        const dx = (i - 3) * 13.5;
+        return `M${n(cx + dx * 0.16)} 64C${n(cx + dx * 0.72)} 78 ${n(cx + dx)} 98 ${n(cx + dx)} 121`;
+      }).join('') +
+        range(7).map((i) => `M${cx - 39 + i * 13} 132v24`).join('') +
+        `M${cx - 54} 166h108`,
       't',
     );
 
+    // Central Portico: Backing Masonry Wall, Pediment tucked cleanly under Terrace (y = 172..218), and Architrave
     mid += path(
-      rect(394, 152, 18, 184) + `M336 168h112l-14 -16h-84Z` + `M364 168l30 -32l18 32`,
+      rect(cx - 78, 172, 156, 166) +
+        `M${cx - 86} 218H${cx + 86}L${cx} 174ZM${cx - 64} 213H${cx + 64}L${cx} 183Z` +
+        rect(cx - 78, 218, 156, 12),
       'k f',
     );
+    // Four Grand Indo-Classical Columns with generous inner bay clearance
+    [-62, -32, 32, 62].forEach((dx) => {
+      mid += column(cx + dx, 230, 338, 6.8, 5.8, 'k f');
+    });
+    // Central Sanctum Arched Portal & Coffered Double Doors
+    mid += path(`M${cx - 15} 338v-52a15 15 0 0 1 30 0v52Z`, 'k f');
     mid += path(
-      range(7).map((i) => `M394 ${174 + i * 22}l18 20M412 ${174 + i * 22}l-18 20`).join('') +
-        `M352 168v76M364 168v76` + rect(346, 244, 24, 14),
-      't',
-    );
-    mid += path(
-      `M308 308h134l-18 28h-100Z` + rect(322, 286, 46, 22) + rect(334, 266, 28, 20) +
-        rect(376, 290, 22, 18) + rect(402, 290, 22, 18) + rect(376, 272, 22, 18),
-      'k f',
-    );
-    mid += path(
-      `M316 322h116` + circ(332, 297, 2.2) + circ(344, 297, 2.2) + circ(356, 297, 2.2) +
-        range(4).map((i) => `M${381 + i * 4.5} 292v14M${407 + i * 4.5} 292v14M${381 + i * 4.5} 274v14`).join(''),
+      `M${cx} 271v67M${cx - 15} 288h30` +
+        rect(cx - 11, 294, 8, 17) + rect(cx + 3, 294, 8, 17) +
+        rect(cx - 11, 316, 8, 17) + rect(cx + 3, 316, 8, 17),
       't',
     );
 
+    // Fore Plane: Unified 3-Tiered Granite & Brass Foundation Plinth + End Pier Finials + Clear Equity Scale
     fore += path(
-      rect(24, 336, 432, 12) + rect(36, 348, 408, 12) + rect(48, 360, 384, 10) +
-        rect(314, 326, 8, 10) + rect(432, 326, 8, 10),
+      rect(34, 338, 412, 11) + rect(26, 349, 428, 11) + rect(18, 360, 444, 12) +
+        rect(42, 312, 16, 26) + rect(39, 306, 22, 6) +
+        rect(422, 312, 16, 26) + rect(419, 306, 22, 6),
       'k f',
     );
-    fore += `<g class="hp-wave">` + path(`M316 333c18 4 36 -4 54 0c18 4 36 -4 54 0`, 't') + `</g>`;
+    fore += path(
+      circ(50, 300, 5.5) + circ(430, 300, 5.5) + `M46 344h388M38 355h404`,
+      't',
+    );
+    // Poised Regulatory Balance Scale centered cleanly between Inner Columns without colliding with shafts
+    fore += `<g class="hp-beam" style="transform-origin:${cx}px 239px">${balanceScale(cx, 239, 14.5, 16, 5)}</g>`;
 
     return `<g class="hp-back">${back}</g><g class="hp-mid">${mid}</g><g class="hp-fore">${fore}</g>`;
   },
