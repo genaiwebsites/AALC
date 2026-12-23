@@ -106,7 +106,10 @@ const papers: [string, string, string, string][] = [
   </div></section>
 
   <section class="light paper" aria-labelledby="h-people"><div class="wrap">
-    <div class="head split"><h2 id="h-people">The advocates</h2><p class="lead">A father and two sons, each with a distinct field of work.</p></div>
+    <div class="head split">
+      <div class="head-group"><h2 id="h-people">The advocates</h2><p><a class="link" href="/people/">View profiles and areas of practice</a></p></div>
+      <p class="lead">A father and two sons, each with a distinct field of work.</p>
+    </div>
     <div class="trio">{people.map((p) => <Person p={p} />)}</div>
   </div></section>
   <Band />

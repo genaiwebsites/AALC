@@ -4,9 +4,7 @@ import Base from '../layouts/Base.astro';
 import Mast from '../components/Mast.astro';
 import Band from '../components/Band.astro';
 import HeroPlate from '../components/HeroPlate.astro';
-import Person from '../components/Person.astro';
 import seal from '../assets/brand/seal.png';
-import { people } from '../data/firm';
 ---
 <Base title="The Chambers" description="The history, outlook and working method of Agarwal & Agarwal Law Chambers, founded on a tax practice begun in Rourkela in 1992.">
   <Mast title="A family of advocates, and a practice built on preparation" lead="Agarwal & Agarwal Law Chambers grew from an indirect tax practice begun in Rourkela in 1992. It now advises and represents clients across fifteen areas of law."><HeroPlate slot="art" name="lady-justice" /></Mast>
@@ -45,9 +43,10 @@ import { people } from '../data/firm';
         <div><dt>Confidence</dt><dd>What a client tells an advocate is protected by professional privilege, subject to the exceptions the law provides.</dd></div>
         <div><dt>Independence</dt><dd>We check for conflicts before we accept instructions, and decline where we cannot act freely.</dd></div>
         <div><dt>Rigour</dt><dd>Principled advocacy rests on careful research and on the facts as they are.</dd></div>
-      </dl></div>
+      </dl>
+      <p><a class="link" href="/people/">View the advocates and their areas of practice</a></p>
+    </div>
   </div></section>
-  <section class="light paper"><div class="wrap"><div class="head"><h2>The advocates</h2></div><div class="trio">{people.map((p) => <Person p={p} />)}</div></div></section>
 </Base>
 <style>
   .method { display: grid; gap: 36px clamp(24px, 3vw, 48px); }

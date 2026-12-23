@@ -2381,12 +2381,183 @@
     }
   }
 
+  .head-group {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
   .head.inline {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px 40px;
+  }
+
+  /* Dedicated editorial dossiers on /people/ */
+  .roster {
+    display: grid;
+    gap: clamp(48px, 6vw, 84px);
+  }
+
+  .dossier {
+    display: grid;
+    gap: 28px clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .dossier + .dossier {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(48px, 6vw, 84px);
+  }
+
+  .dossier-shot {
+    display: block;
+    width: min(100%, 340px);
+  }
+
+  .dossier-shot .shot {
+    overflow: hidden;
+    background: var(--navy-900);
+  }
+
+  .dossier-shot img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: scale 1.2s var(--ease);
+  }
+
+  .dossier-shot:hover img {
+    scale: 1.025;
+  }
+
+  .dossier-main {
+    min-width: 0;
+    display: grid;
+    gap: 22px;
+  }
+
+  .dossier-head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .dossier-meta {
+    color: var(--gold-ink);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .dossier-sep {
+    color: var(--slate);
+    font-weight: 400;
+    margin-inline: 4px;
+  }
+
+  .dossier-since {
+    color: var(--slate);
+    font-weight: 400;
+  }
+
+  .dossier-head h2 {
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  .dossier-head h2 a {
+    background: linear-gradient(var(--gold-ink), var(--gold-ink)) 0 100% / 0 1px no-repeat;
+    transition: color .25s ease, background-size .5s var(--ease);
+  }
+
+  .dossier-head h2 a:hover {
+    color: var(--gold-ink);
+    background-size: 100% 1px;
+  }
+
+  .dossier-focus {
+    max-width: 40em;
+  }
+
+  .dossier-bio {
+    color: var(--ink);
+    max-width: 42em;
+  }
+
+  .dossier-facts {
+    border-top: 1px solid var(--line);
+  }
+
+  .dossier-facts > div {
+    display: grid;
+    gap: 6px 32px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .dossier-facts dt {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .dossier-facts dd {
+    min-width: 0;
+    color: var(--slate);
+    overflow-wrap: anywhere;
+  }
+
+  .dossier-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .dossier-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .dossier-dot {
+    color: var(--slate);
+    user-select: none;
+  }
+
+  .dossier-action {
+    margin-top: 2px;
+  }
+
+  @media (min-width: 640px) {
+    .dossier-facts > div {
+      grid-template-columns: minmax(150px, 11rem) minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .dossier {
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    }
+
+    .dossier-shot {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 1079px), (pointer: coarse) {
+    .head-group .link,
+    .dossier-links .link,
+    .dossier-action .link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding-bottom: 0;
+      background-position: 0 calc(100% - 10px);
+    }
   }
 
   .bio {

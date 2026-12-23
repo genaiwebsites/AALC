@@ -448,10 +448,12 @@ Standard curve: `--ease`, `cubic-bezier(.22, .7, .2, 1)`.
 
 | Page | Structure |
 |---|---|
-| Home | Hero, statement, practice index, sector stage, document finder, advocates, offices, recent notes |
-| Practice area | Masthead with icon; introduction, what we handle, time limits, questions, related notes; side panel with governing law, courts, sectors and advocates |
+| Home | Hero, statement, practice index, sector exhibition, document finder, advocates (`trio` preview), offices, recent notes |
+| The Chambers | Masthead, how it began, outlook, 4-stage method, seal & values, link to advocates |
+| People | Masthead, three horizontal rule-separated advocate dossiers (`roster` / `dossier`: portrait, role/tenure, focus, opening bio, facts, clickable practice links, direct contact) |
+| Practice area | Masthead with plate; introduction, what we handle, time limits, questions, related notes; side panel with governing law, courts, sectors and advocates |
 | Sector | Masthead with plate; introduction, where legal questions arise, what to watch; side panel with practice areas and next sector |
-| Advocate | Portrait beside the biography |
+| Advocate | Portrait beside full biography, areas of practice, details and direct contact |
 | Note on the law | Progress line, sections in reading text, points to check, sources |
 | Time limits | Filter, then grouped rows |
 
