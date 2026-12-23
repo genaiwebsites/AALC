@@ -798,7 +798,8 @@
   }
 
   dialog::backdrop {
-    background: rgb(4 14 27 / .72);
+    background: rgb(4 14 27 / .82);
+    backdrop-filter: blur(18px);
   }
 
   /* Quick find */
@@ -943,17 +944,15 @@
     inset: 0;
     z-index: 50;
     padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-    background: rgb(4 14 27 / .74);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgb(4 14 27 / .82);
+    backdrop-filter: blur(22px);
     color: var(--on-navy);
     overflow: hidden;
     opacity: 1;
-    transition: opacity .44s cubic-bezier(.22, 1, .36, 1), backdrop-filter .44s ease;
+    transition: opacity .44s cubic-bezier(.22, 1, .36, 1);
 
     @starting-style {
       opacity: 0;
-      backdrop-filter: blur(0px);
     }
   }
 
@@ -1172,7 +1171,6 @@
 
   .leaving .gate {
     opacity: 0;
-    backdrop-filter: blur(0px);
     pointer-events: none;
   }
 

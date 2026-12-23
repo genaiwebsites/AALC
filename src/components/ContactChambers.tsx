@@ -15,15 +15,12 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
   Field,
@@ -545,70 +542,65 @@ export function ContactChambers({
         </div>
       </section>
 
-      <section className="navy" aria-labelledby="h-offices">
-        <div className="wrap flex flex-col gap-10">
-          <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-12">
-            <h2 id="h-offices" className="font-serif text-4xl text-white sm:text-5xl lg:col-span-5">
+      <section className="navy py-14 sm:py-16" aria-labelledby="h-offices">
+        <div className="wrap flex flex-col gap-7 sm:gap-9">
+          <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2 md:gap-0">
+            <h2 id="h-offices" className="font-serif text-3xl text-white sm:text-4xl md:pr-10 lg:pr-12">
               Chambers &amp; Seats
             </h2>
-            <p className="text-lg leading-relaxed text-on-navy lg:col-span-7">{virtualNote}</p>
+            <p className="max-w-2xl text-[15.5px] leading-relaxed text-on-navy md:pl-10 lg:pl-12">
+              {virtualNote}
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          <div className="grid grid-cols-1 divide-y divide-gold/20 border-t border-gold/20 md:grid-cols-2 md:divide-x md:divide-y-0">
             {offices.map((officeItem, index) => (
-              <Card
+              <article
                 key={officeItem.city}
-                className="justify-between gap-6 rounded-sm border border-gold/20 bg-navy-800/45 py-8 text-on-navy shadow-none"
+                className={`flex flex-col pt-7 pb-2 sm:pt-8 sm:pb-2 ${
+                  index === 0 ? 'md:pr-10 lg:pr-12' : 'md:pl-10 lg:pl-12'
+                }`}
               >
-                <CardHeader className="gap-4 px-5 sm:px-9">
-                  <div className="flex flex-wrap items-center justify-between gap-2.5">
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-navy-950 text-gold-light">
-                      {index === 0 ? (
-                        <Landmark className="size-5" aria-hidden="true" />
-                      ) : (
-                        <Building2 className="size-5" aria-hidden="true" />
-                      )}
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className="max-w-full whitespace-normal rounded-sm border-gold/35 bg-navy-950/70 px-3 py-1 text-left text-[13px] font-medium text-gold-light sm:whitespace-nowrap"
-                    >
-                      {index === 0
-                        ? 'Principal Seat · High Court & Tribunals'
-                        : 'Founding Chambers · Est. 1992'}
-                    </Badge>
-                  </div>
-                  <CardTitle className="font-serif text-3xl font-normal text-white sm:text-4xl">
-                    {officeItem.city}
-                  </CardTitle>
-                </CardHeader>
+                <p className="inline-flex items-center gap-2 text-[13.5px] font-medium text-gold-light">
+                  {index === 0 ? (
+                    <Landmark className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  ) : (
+                    <Building2 className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  )}
+                  <span>
+                    {index === 0
+                      ? 'Principal Seat · High Court & Tribunals'
+                      : 'Founding Chambers · Est. 1992'}
+                  </span>
+                </p>
 
-                <CardContent className="flex flex-col gap-5 px-7 sm:px-9">
-                  <div className="flex items-start gap-3 text-white">
-                    <MapPin className="mt-1 size-4 shrink-0 text-gold-light" />
-                    <address className="not-italic leading-relaxed">
-                      {officeItem.lines.map((line) => (
-                        <React.Fragment key={line}>
-                          {line}
-                          <br />
-                        </React.Fragment>
-                      ))}
-                    </address>
-                  </div>
-                  <p className="text-base leading-relaxed text-on-navy">{officeItem.note}</p>
-                </CardContent>
+                <h3 className="mt-2 font-serif text-2xl font-normal text-white sm:text-[1.85rem]">
+                  {officeItem.city}
+                </h3>
 
-                <CardFooter className="px-7 pt-2 sm:px-9">
+                <p className="mt-3 text-[15px] leading-relaxed text-on-navy">
+                  {officeItem.note}
+                </p>
+
+                <div className="mt-4 flex items-start gap-2 text-[14.5px] leading-snug text-white">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-gold-light" aria-hidden="true" />
+                  <address className="not-italic">
+                    <span className="block">{officeItem.lines.slice(0, 2).join(' ')}</span>
+                    <span className="block">{officeItem.lines.slice(2).join(' ').replace(' – ', '\u00A0–\u00A0')}</span>
+                  </address>
+                </div>
+
+                <div className="mt-auto pt-5">
                   <a
                     href={officeItem.map}
                     rel="noopener"
-                    className="inline-flex items-center gap-2 text-base font-medium text-gold-light transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-gold-light transition-colors hover:text-white sm:min-h-0"
                   >
                     Open in Google Maps
-                    <ArrowUpRight className="size-4" />
+                    <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
                   </a>
-                </CardFooter>
-              </Card>
+                </div>
+              </article>
             ))}
           </div>
         </div>
