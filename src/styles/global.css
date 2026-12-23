@@ -387,40 +387,56 @@
   }
 
   .legal {
-    background: rgb(0 0 0 / .24);
+    background: rgb(3 12 24 / .28);
+    border-top: 1px solid rgb(201 162 97 / .12);
+    color: #96a8be;
+    font-size: 0.875rem;
     line-height: 1.5;
   }
 
   .legal .wrap {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 40px;
-    padding-block: 18px max(18px, env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-block: 16px max(16px, env(safe-area-inset-bottom));
   }
 
   .legal nav {
     display: flex;
-    gap: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
   }
 
   .legal a {
-    padding-block: 6px;
+    padding-block: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .legal .wrap {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 32px;
+    }
   }
 
   @media (max-width: 1079px), (pointer: coarse) {
     .cols li a,
-    .cols .who .link,
-    .legal a {
+    .cols .who .link {
       min-width: 44px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
     }
 
-    .legal nav {
-      gap: 20px;
+    .legal a {
+      min-width: 44px;
+      min-height: 44px;
+      margin-block: -10px;
+      display: inline-flex;
+      align-items: center;
     }
   }
 
