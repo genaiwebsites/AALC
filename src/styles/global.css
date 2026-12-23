@@ -377,8 +377,9 @@
   }
 
   .cols .who p {
-    max-width: 17em;
-    margin-bottom: 12px;
+    max-width: 23em;
+    line-height: 1.58;
+    margin-bottom: 14px;
   }
 
   .cols .who .link {

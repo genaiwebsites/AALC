@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import { firm } from '../data/firm';
 const groups: [string, [string, string][]][] = [
-  ['The Chambers', [['About', '/about/'], ['People', '/people/'], ['Insights', '/insights/'], ['Contact', '/contact/']]],
-  ['Our work', [['Practice areas', '/practice-areas/'], ['Sectors', '/sectors/'], ['Courts and tribunals', '/forums/'], ['Time limits', '/time-limits/']]],
+  ['Our Work', [['Practice Areas', '/practice-areas/'], ['Sectors', '/sectors/'], ['Time Limits', '/time-limits/'], ['Courts & Tribunals', '/forums/']]],
+  ['Chambers', [['Chambers', '/about/'], ['People', '/people/'], ['Insights', '/insights/'], ['Contact', '/contact/']]],
 ];
 ---
 <footer class="foot">
@@ -12,7 +12,7 @@ const groups: [string, [string, string][]][] = [
     <div class="wrap cols">
       <div class="who">
         <a href="/" aria-label={`${firm.name}, home`}><Image src={logo} width={460} alt="" /></a>
-        <p>Advocates in Cuttack and Rourkela, in practice since 1992.</p>
+        <p>Litigation, statutory advisory, and representation before courts and tribunals across India. Established 1992.</p>
         <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>
       </div>
       {groups.map(([title, links], i) => <nav aria-labelledby={`foot-${i}`}><h2 id={`foot-${i}`}>{title}</h2><ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>)}
