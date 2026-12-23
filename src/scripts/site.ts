@@ -320,88 +320,45 @@ function startSmoothScroll() {
   });
 }
 
-// Pure vertical GPU parallax across hero sections and sticky reveal footer (locked to Lenis)
+// Pure vertical GPU parallax across hero sections (locked to Lenis)
 function initParallax() {
   if (calm) return;
-  const main = $<HTMLElement>('#main');
-  const foot = $<HTMLElement>('.foot');
-  const footStage = foot ? $<HTMLElement>('.foot-stage', foot) : null;
   const hero = $<HTMLElement>('.hero, .mast');
-  const heroWheel = hero ? $<HTMLElement>('.wheel', hero) : null;
-  const heroMonument = hero ? $<HTMLElement>('.hero-monument', hero) : null;
-  const heroCopy = hero ? $<HTMLElement>('.hero-copy, .mast-copy', hero) : null;
-  const heroArt = hero ? $<HTMLElement>('.art', hero) : null;
-
-  const mqSticky = matchMedia('(min-width: 760px) and (min-height: 580px)');
+  if (!hero) return;
+  const heroMonument = $<HTMLElement>('.hero-monument', hero);
+  const heroCopy = $<HTMLElement>('.hero-copy, .mast-copy', hero);
+  const heroArt = $<HTMLElement>('.art', hero);
   const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
 
   let heroTop = 0;
   let heroHeight = 1;
-  let footHeight = 0;
-  let docHeight = 0;
-  let stickyOn = false;
 
   const syncAt = (sy: number) => {
-    if (hero) {
-      const p = clamp((sy - heroTop) / heroHeight, 0, 1);
-      const y = p * heroHeight;
-      const rest = p <= 0.0004;
-      if (heroWheel) {
-        heroWheel.style.transform = rest
-          ? ''
-          : `translate3d(0, ${(y * 0.28).toFixed(2)}px, 0) rotate(${(p * 5).toFixed(3)}deg)`;
-      }
-      if (heroMonument) {
-        heroMonument.style.transform = rest
-          ? ''
-          : `translate3d(0, ${(y * 0.22).toFixed(2)}px, 0)`;
-      }
-      if (heroArt) {
-        heroArt.style.transform = rest
-          ? ''
-          : `translate3d(0, ${(y * 0.16).toFixed(2)}px, 0)`;
-        heroArt.style.opacity = rest ? '' : String(clamp(1 - Math.max(0, p - 0.18) * 0.65, 0.25, 1));
-      }
-      if (heroCopy) {
-        heroCopy.style.transform = rest ? '' : `translate3d(0, ${(y * 0.1).toFixed(2)}px, 0)`;
-        heroCopy.style.opacity = rest ? '' : String(clamp(1 - Math.max(0, p - 0.12) * 0.8, 0.2, 1));
-      }
+    const p = clamp((sy - heroTop) / heroHeight, 0, 1);
+    const y = p * heroHeight;
+    const rest = p <= 0.0004;
+    if (heroMonument) {
+      heroMonument.style.transform = rest
+        ? ''
+        : `translate3d(0, ${(y * 0.22).toFixed(2)}px, 0)`;
     }
-
-    if (foot && footStage) {
-      if (!stickyOn) {
-        footStage.style.transform = '';
-        footStage.style.opacity = '';
-        foot.style.removeProperty('--foot-veil');
-      } else {
-        const maxScroll = Math.max(0, docHeight - window.innerHeight);
-        const r = maxScroll <= 0 ? 1 : clamp(1 - (maxScroll - sy) / footHeight, 0, 1);
-        const settled = r >= 0.9994;
-        footStage.style.transform = settled
-          ? ''
-          : `translate3d(0, ${((1 - r) * 44).toFixed(2)}px, 0)`;
-        footStage.style.opacity = settled ? '' : (0.65 + r * 0.35).toFixed(3);
-        foot.style.setProperty('--foot-veil', settled ? '0' : ((1 - r) * 0.9).toFixed(3));
-      }
+    if (heroArt) {
+      heroArt.style.transform = rest
+        ? ''
+        : `translate3d(0, ${(y * 0.16).toFixed(2)}px, 0)`;
+      heroArt.style.opacity = rest ? '' : String(clamp(1 - Math.max(0, p - 0.18) * 0.65, 0.25, 1));
+    }
+    if (heroCopy) {
+      heroCopy.style.transform = rest ? '' : `translate3d(0, ${(y * 0.1).toFixed(2)}px, 0)`;
+      heroCopy.style.opacity = rest ? '' : String(clamp(1 - Math.max(0, p - 0.12) * 0.8, 0.2, 1));
     }
   };
 
   const measure = () => {
     const sy = lenis ? lenis.scroll : window.scrollY;
-    if (hero) {
-      const r = hero.getBoundingClientRect();
-      heroTop = r.top + sy;
-      heroHeight = Math.max(1, r.height);
-    }
-    docHeight = document.documentElement.scrollHeight;
-    if (foot) {
-      footHeight = foot.offsetHeight;
-      const fits = footHeight > 0 && footHeight <= window.innerHeight - 48;
-      root.classList.toggle('no-sticky-foot', !fits);
-      stickyOn = mqSticky.matches && fits;
-    } else {
-      stickyOn = false;
-    }
+    const r = hero.getBoundingClientRect();
+    heroTop = r.top + sy;
+    heroHeight = Math.max(1, r.height);
     syncAt(sy);
   };
 
@@ -414,20 +371,6 @@ function initParallax() {
   addEventListener('resize', measure, { passive: true });
 
   if (typeof ResizeObserver !== 'undefined') {
-    const ro = new ResizeObserver(measure);
-    if (main) ro.observe(main);
-    if (foot) ro.observe(foot);
+    new ResizeObserver(measure).observe(hero);
   }
-
-  // Ensure keyboard tab navigation into sticky footer scrolls cleanly via Lenis to uncover focused links
-  foot?.addEventListener('focusin', (e) => {
-    if (!stickyOn || !main) return;
-    const target = e.target as HTMLElement | null;
-    if (!target) return;
-    if (target.getBoundingClientRect().top < main.getBoundingClientRect().bottom + 8) {
-      const bottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (lenis) lenis.scrollTo(bottom);
-      else window.scrollTo({ top: bottom, behavior: 'smooth' });
-    }
-  });
 }

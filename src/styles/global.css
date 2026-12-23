@@ -278,10 +278,8 @@
     padding-block: clamp(32px, 3.4vw, 46px);
   }
 
-  /* Sticky & Parallax Footer */
+  /* Footer */
   main#main {
-    position: relative;
-    z-index: 2;
     background: var(--white);
   }
 
@@ -292,36 +290,11 @@
     overflow: clip;
   }
 
-  @media (min-width: 760px) and (min-height: 580px) {
-    html:not(.no-sticky-foot) main#main {
-      box-shadow: 0 24px 64px rgb(2 10 20 / 0.44);
-    }
-
-    html:not(.no-sticky-foot) .foot {
-      position: sticky;
-      bottom: 0;
-      z-index: 1;
-    }
-
-    html:not(.no-sticky-foot) .foot::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgb(2 10 20 / 0.62), rgb(2 10 20 / 0.16) 46%, transparent);
-      opacity: var(--foot-veil, 0);
-      pointer-events: none;
-      z-index: 2;
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .hero .wheel,
     .hero-monument,
     .hero-copy,
-    .mast .wheel,
     .mast-copy,
-    .mast .art,
-    .foot-stage {
+    .mast .art {
       will-change: transform, opacity;
     }
   }
@@ -2977,19 +2950,8 @@
       animation: none;
     }
 
-    .foot {
-      position: relative !important;
-    }
-
-    .foot::before {
-      display: none !important;
-    }
-
-    .foot-stage,
-    .hero .wheel,
     .hero-monument,
     .hero-copy,
-    .mast .wheel,
     .mast-copy,
     .mast .art,
     .plate .hp-hand,
