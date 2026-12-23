@@ -80,8 +80,8 @@
   --destructive: #a3261d;
   --destructive-foreground: #ffffff;
   --border: #d3dbe5;
-  --input: #7d8ea3;
-  --ring: #7a5a1e;
+  --input: #c6d1df;
+  --ring: #c9a261;
   --radius: 0.25rem;
   interpolate-size: allow-keywords;
 }
@@ -2902,25 +2902,26 @@
     min-height: 52px;
     padding: 12px 15px;
     background: var(--white);
-    border: 1px solid #7d8ea3;
+    border: 1px solid #c6d1df;
     border-radius: 2px;
+    box-shadow: 0 1px 2px rgb(10 32 57 / .03);
     font-size: 1rem;
     color: var(--ink);
     transition: border-color .2s, box-shadow .2s;
   }
 
   .field :is(input, textarea)::placeholder {
-    color: #576a82;
+    color: #6b7e95;
   }
 
   .field :is(input, textarea, select):hover {
-    border-color: #546880;
+    border-color: #99acc2;
   }
 
   .field :is(input, textarea, select):focus {
     outline: 0;
-    border-color: var(--gold-ink);
-    box-shadow: 0 0 0 3px rgb(201 162 97 / .32);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgb(201 162 97 / .2);
   }
 
   .trap {

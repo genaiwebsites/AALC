@@ -63,10 +63,10 @@ const errorMessages: Record<string, string> = {
 };
 
 const fieldClass =
-  'h-11 w-full rounded-sm border border-[#9aabbf] bg-white px-3 text-base leading-normal text-ink shadow-none placeholder:text-[#576a82] hover:border-[#6d8199] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]';
+  'h-11 w-full rounded-sm border border-[#c6d1df] bg-white px-3 text-base leading-normal text-ink shadow-[0_1px_2px_rgba(10,32,57,0.03)] placeholder:text-[#6b7e95] hover:border-[#99acc2] focus-visible:border-gold focus-visible:ring-[3px] focus-visible:ring-gold/20 md:text-[15px]';
 
 const selectTriggerClass =
-  'h-11 w-full rounded-sm border border-[#9aabbf] bg-white px-3 text-base leading-normal text-ink shadow-none hover:border-[#6d8199] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]';
+  'h-11 w-full rounded-sm border border-[#c6d1df] bg-white px-3 text-base leading-normal text-ink shadow-[0_1px_2px_rgba(10,32,57,0.03)] hover:border-[#99acc2] focus-visible:border-gold focus-visible:ring-[3px] focus-visible:ring-gold/20 md:text-[15px]';
 
 const labelClass = 'min-h-5 text-[14px] font-medium text-ink sm:text-[13.5px]';
 
@@ -478,7 +478,7 @@ export function ContactChambers({
                           onBlur={() => setTouched((t) => ({ ...t, message: true }))}
                           aria-invalid={messageInvalid || undefined}
                           required
-                          className="min-h-[96px] w-full rounded-sm border border-[#9aabbf] bg-white px-3 py-2.5 text-base leading-relaxed text-ink shadow-none placeholder:text-[#576a82] hover:border-[#6d8199] focus-visible:border-gold-ink focus-visible:ring-gold/35 md:text-[15px]"
+                          className="min-h-[96px] w-full rounded-sm border border-[#c6d1df] bg-white px-3 py-2.5 text-base leading-relaxed text-ink shadow-[0_1px_2px_rgba(10,32,57,0.03)] placeholder:text-[#6b7e95] hover:border-[#99acc2] focus-visible:border-gold focus-visible:ring-[3px] focus-visible:ring-gold/20 md:text-[15px]"
                         />
                         {messageInvalid && (
                           <FieldError className="text-xs text-destructive">
