@@ -12,7 +12,7 @@ import {
   MapPin,
   Phone,
   Scale,
-  Send,
+  ScrollText,
   ShieldCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -523,8 +523,8 @@ export function ContactChambers({
                         disabled={submitting}
                         className="min-h-12 w-full rounded-sm border border-gold bg-gold px-8 text-base font-medium text-navy-950 shadow-none transition-colors hover:bg-gold-light sm:w-72"
                       >
-                        <Send data-icon="inline-start" aria-hidden="true" />
-                        {submitting ? 'Sending...' : 'Send message'}
+                        <ScrollText className="size-4 shrink-0" data-icon="inline-start" aria-hidden="true" />
+                        {submitting ? 'Transmitting brief...' : 'Submit Brief to Counsel'}
                       </Button>
                       <p className="w-full text-center text-[13px] leading-snug text-slate">
                         Details are used solely to respond and run a conflict-of-interest check. See the{' '}
