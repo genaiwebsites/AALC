@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*-advocate.jpg', { eager: true });
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*-advocate-pen-4k.jpg', { eager: true });
 const { p, link = true, eager, level: H = 'h3' } = Astro.props;
-const src = shots[`../assets/people/${p.slug}-advocate.jpg`].default;
+const src = shots[`../assets/people/${p.slug}-advocate-pen-4k.jpg`].default;
 const Tag = link ? 'a' : 'div';
 ---
 <div class="person"><Tag href={link ? `/people/${p.slug}/` : undefined}>

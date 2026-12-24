@@ -333,9 +333,15 @@ Fifteen icons, one for each practice area, on a 48-unit grid. Strokes are 1.25 w
 
 ### Portraits
 
-Three court-attire portraits (`*-advocate.jpg` in `src/assets/people/`) in exact 4:5 studio proportion (`1600 × 2000` JPEGs), alongside the three original non-court portraits (`dilip-kumar-agarwal.jpg`, `abhisek-agarwal.jpg`, `abhijeet-agarwal.jpg`) preserved in the repository. All share one midnight navy studio background with a soft light behind the shoulders and dark corners. Any new portrait must match.
+Active website portraits (`*-advocate-pen-4k.jpg` in `src/assets/people/`) in exact 4:5 studio proportion (`3840 × 4800` JPEGs), alongside all preserved variants in `src/assets/people/`:
+- `*-advocate-pen-4k.jpg` / `*-advocate-pen-white-4k.jpg` (`3840 × 4800` 4K UHD navy & white studio backgrounds, Montblanc pocket fountain pen clipped in chest welt)
+- `*-advocate-4k.jpg` / `*-advocate-white-4k.jpg` (`3840 × 4800` 4K UHD navy & white studio backgrounds, no pocket pen)
+- `*-advocate.jpg` (`1600 × 2000` navy studio court-attire set)
+- `dilip-kumar-agarwal.jpg`, `abhisek-agarwal.jpg`, `abhijeet-agarwal.jpg` (original non-court portraits)
 
-- Active website portraits use strict Indian High Court Advocate dress (`dilip-kumar-agarwal-advocate.jpg`, `abhisek-agarwal-advocate.jpg`, `abhijeet-agarwal-advocate.jpg`) — crisp white poplin shirt, closed collar, twin straight-cut white Advocate's bands, matte black court coat, and pleated black Advocate's gown. No open collars, patterned cloth, pocket squares or pens.
+All dark-backdrop variants share one midnight navy studio background with a soft light behind the shoulders and dark corners. Any new site portrait must match.
+
+- Active website portraits use strict Indian High Court Advocate dress (`*-advocate-pen-4k.jpg`) — crisp white poplin shirt, closed collar, twin straight-cut white Advocate's bands, matte black court coat with a subtle black-and-gold pocket pen clipped into the left chest welt, and pleated black Advocate's gown. No open collars, patterned cloth or pocket squares.
 - Never smooth skin or reshape a face.
 - Get the person's approval before publishing.
 
