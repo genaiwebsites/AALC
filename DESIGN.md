@@ -333,12 +333,10 @@ Fifteen icons, one for each practice area, on a 48-unit grid. Strokes are 1.25 w
 
 ### Portraits
 
-Three portraits, 4:5, 1200 × 1500. All share one midnight navy studio background with a soft light behind the shoulders and dark corners. Any new portrait must match.
+Three court-attire portraits (`*-advocate.jpg` in `src/assets/people/`) in exact 4:5 studio proportion (`1600 × 2000` JPEGs), alongside the three original non-court portraits (`dilip-kumar-agarwal.jpg`, `abhisek-agarwal.jpg`, `abhijeet-agarwal.jpg`) preserved in the repository. All share one midnight navy studio background with a soft light behind the shoulders and dark corners. Any new portrait must match.
 
-- Formal attire only: a dark suit with a closed white collar and tie, or a plain navy bandhgala. No open collars, patterned cloth, pocket squares or pens.
-- Suits and jackets sit in charcoal or navy. Gilt buttons stay gilt.
-- Two portraits have retouched clothing. Dilip Kumar Agarwal's collar and tie were added. Abhijeet Agarwal's patterned maroon jacket was made plain navy.
-- Retouched cloth must show weave, folds and shadow at full size. Never smooth skin or reshape a face.
+- Active website portraits use strict Indian High Court Advocate dress (`dilip-kumar-agarwal-advocate.jpg`, `abhisek-agarwal-advocate.jpg`, `abhijeet-agarwal-advocate.jpg`) — crisp white poplin shirt, closed collar, twin straight-cut white Advocate's bands, matte black court coat, and pleated black Advocate's gown. No open collars, patterned cloth, pocket squares or pens.
+- Never smooth skin or reshape a face.
 - Get the person's approval before publishing.
 
 ### Logo

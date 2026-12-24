@@ -6,13 +6,13 @@ import HeroPlate from '../../components/HeroPlate.astro';
 import { people } from '../../data/firm';
 import { practiceBySlug } from '../../data/practices';
 
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/people/*.jpg', { eager: true });
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/people/*-advocate.jpg', { eager: true });
 ---
 <Base title="People" description="The advocates of Agarwal & Agarwal Law Chambers: Dilip Kumar Agarwal, Abhisek Agarwal and Abhijeet Agarwal.">
   <Mast title="People" lead="Three advocates, one family. Between them they cover tax, commercial, constitutional and regulatory work before courts and tribunals across the country."><HeroPlate slot="art" name="advocates-rostrum" /></Mast>
   <section class="light" aria-label="Advocate dossiers"><div class="wrap roster">
     {people.map((p, idx) => {
-      const src = shots[`../../assets/people/${p.slug}.jpg`].default;
+      const src = shots[`../../assets/people/${p.slug}-advocate.jpg`].default;
       const areas = p.practice.map((s) => practiceBySlug[s]);
       return (
         <article class="dossier" aria-labelledby={`adv-${p.slug}`}>
