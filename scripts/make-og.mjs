@@ -16,13 +16,14 @@ const JFIF_APP0 = Buffer.from([
 ]);
 
 // Strip non-pixel metadata (e.g. C2PA/JUMBF) via raw pixel decode and prepend a standard 72 DPI
-// JFIF APP0 header so strict link-preview decoders (such as WhatsApp Desktop) render the full banner.
+// JFIF APP0 header so strict link-preview decoders reliably render the full banner.
 function ensureJfifBaseline(buf) {
   if (buf.readUInt16BE(0) !== 0xffd8 || buf.readUInt16BE(2) === 0xffe0) return buf;
   return Buffer.concat([buf.subarray(0, 2), JFIF_APP0, buf.subarray(2)]);
 }
 
-await rm(path.join('public', 'og'), { recursive: true, force: true });
+// Keep previous hashed banners online by default (Rule 9); pass --clean to prune stale files.
+if (process.argv.includes('--clean')) await rm(path.join('public', 'og'), { recursive: true, force: true });
 const files = (await readdir('og-src', { recursive: true })).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
 const manifest = {};
 

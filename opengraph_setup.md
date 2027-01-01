@@ -25,7 +25,7 @@ Checked on 2 January 2027 with Next.js 16.5 and Astro 7.5.
 Your page supplies a title, description and banner. Each app then decides how to draw the card. No tag can force a large card every time.
 
 - **One setup covers every device.** Android, iPhone, tablet and laptop apps all read the same tags. You do not need separate images or code for each device.
-- **Some places always use a small card**, such as replies, compact chat lists and some desktop layouts.
+- **Some places always use a small card**, such as replies, compact chat lists, and messages composed and sent from **WhatsApp Desktop for Windows** (even when the link is configured correctly). Links sent from **WhatsApp Mobile (Android or iPhone)** attach the high-resolution banner, which both mobile and desktop display full-width when received.
 - **Messages already sent keep their old preview.** Changes affect new shares only.
 - **The sender can remove the preview**, and a receiver's privacy settings can hide it.
 
@@ -39,7 +39,7 @@ Following this guide gives every new share the best chance of the large banner.
 2. **Use full `https://` addresses** for `og:image` and `og:url`. Never use `/og.jpg`.
 3. **Always include the image width and height.** Facebook can then show the image on the very first share.
 4. **Set `twitter:card` to `summary_large_image`.** Discord and Slack use it for the large layout too, not only X.
-5. **Use JPG and stay under 300 KB.** WhatsApp's official limit is 600 KB, but many site owners report missing images above 300 KB.
+5. **Use a baseline JFIF JPG under 150 KB (and never above 300 KB).** WhatsApp's documented limit is 600 KB, but strict preview decoders can drop the image or fall back to a small cropped thumbnail if the file uses progressive encoding (`SOF2`), `4:4:4` chroma subsampling, or embedded metadata blocks (such as C2PA/JUMBF or large ICC profiles). Encode as standard **Baseline JPG (`SOF0`)**, **`4:2:0`** chroma subsampling, with metadata stripped and a standard JFIF `APP0` header.
 6. **Give every page its own title, description and `og:url`.** Leave the brand out of `og:title` and put it in `og:site_name`. Apple and WhatsApp both ask for this.
 7. **Put the tags in the HTML your server sends, high in `<head>`.** Preview crawlers generally do not run JavaScript. WhatsApp reads only the first 300 KB.
 8. **A changed banner needs a new file name.** Apps save images by address. The generator in this guide does this for you.
@@ -64,7 +64,7 @@ Following this guide gives every new share the best chance of the large banner.
 | **Slack** | `summary_large_image` for the largest image | Wait about 30 minutes |
 | **Google Search, Discover** | May use `og:image` as the thumbnail. Needs `max-image-preview:large` | Request indexing in Search Console |
 
-A single 1200 × 630 JPG under 300 KB meets all of these.
+A single 1200 × 630 baseline JFIF JPG under 150 KB meets all of these.
 
 **If Google Discover matters to a page**, note that Google advises against logos and text in the preferred image. Keep the designed banner in `og:image` for sharing, and give Google a clean photo through the schema.org `primaryImageOfPage` property. Google chooses automatically, so neither is guaranteed.
 
@@ -109,7 +109,22 @@ npm i -D sharp
 node scripts/make-og.mjs
 ```
 
-Run this again whenever you add or change a picture. Commit `public/og/` and `src/og/manifest.json`.
+Run this again whenever you add or change a picture. Commit `public/og/` and `src/og/manifest.json`. By default, `make-og.mjs` keeps older hashed files online (per Rule 9); pass `--clean` only when replacing broken pre-launch files.
+
+**Serve `/og/` with long-lived immutable cache headers.** Because filenames already include a content hash, configure your host to send `Cache-Control: public, max-age=31536000, immutable` on `/og/*`. On Vercel (which defaults static files to `max-age=0, must-revalidate`), add a `vercel.json`:
+
+```json
+{
+  "headers": [
+    {
+      "source": "/og/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
+```
 
 **Step 5. Connect the pages** using section 5, 6 or 7.
 
@@ -322,7 +337,7 @@ It imitates those apps from your computer. A firewall can still treat their real
 ### Phone test
 - [ ] WhatsApp on Android
 - [ ] WhatsApp on iPhone
-- [ ] WhatsApp Web or Desktop
+- [ ] WhatsApp Desktop (received from a phone — **send the test link from Android or iPhone**, not from WhatsApp Desktop for Windows itself, because WhatsApp Desktop only attaches compact small-square previews on outgoing messages)
 - [ ] Telegram
 - [ ] Facebook or Messenger
 - [ ] LinkedIn
@@ -336,7 +351,7 @@ In WhatsApp, **wait for the preview to appear before pressing send**. Allow up t
 
 | Problem | Likely cause | Fix |
 | :-- | :-- | :-- |
-| Small square card | Missing width and height, a second `og:image`, or a saved old preview | Run the checker, then test with `?v=2` |
+| Small square card | Sent from WhatsApp Desktop for Windows instead of Mobile, progressive/`4:4:4` JPG, embedded `c2pa`/metadata chunks, missing width and height, a second `og:image`, or a saved old preview | Test sending from **WhatsApp Mobile** (wait for preview before sending), run the generator for baseline `SOF0` / `4:2:0` JFIF output, run the checker, and test with `?v=2` |
 | Title but no picture | Image too heavy, a relative address, or blocked | Use a JPG under 300 KB and check that it opens in a private window |
 | No preview at all | Login, firewall or tags added by JavaScript | Allow preview crawlers and send the tags from the server |
 | Old picture | Saved preview | Use a new file name, then clear it using section 9 |
@@ -565,11 +580,25 @@ Both. Creates the banners.
 //   og-src/team.cover.jpg      ".cover" = photo: crop to fill. Otherwise nothing is cropped.
 // Needs: npm i -D sharp
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const W = 1200, H = 630, MAX = 300 * 1024;
+const W = 1200, H = 630, MAX = 150 * 1024;
+const JFIF_APP0 = Buffer.from([
+  0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00,
+  0x01, 0x01, 0x01, 0x00, 0x48, 0x00, 0x48, 0x00, 0x00,
+]);
+
+// Strip non-pixel metadata (e.g. C2PA/JUMBF) via raw pixel decode and prepend a standard 72 DPI
+// JFIF APP0 header so strict link-preview decoders reliably render the full banner.
+function ensureJfifBaseline(buf) {
+  if (buf.readUInt16BE(0) !== 0xffd8 || buf.readUInt16BE(2) === 0xffe0) return buf;
+  return Buffer.concat([buf.subarray(0, 2), JFIF_APP0, buf.subarray(2)]);
+}
+
+// Keep previous hashed banners online by default (Rule 9); pass --clean to prune stale files.
+if (process.argv.includes('--clean')) await rm(path.join('public', 'og'), { recursive: true, force: true });
 const files = (await readdir('og-src', { recursive: true })).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
 const manifest = {};
 
@@ -579,21 +608,26 @@ for (const file of files) {
   if (manifest[key]) throw new Error(`Two source files for "${key}". Keep one.`);
 
   const input = await readFile(path.join('og-src', file));
-  const src = await sharp(input).rotate().toColourspace('srgb').png().toBuffer({ resolveWithObject: true });
+  const src = await sharp(input).rotate().toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   if (src.info.width < W) console.warn(`! ${file} is only ${src.info.width}px wide and may look blurry. Use ${W}px or more.`);
 
   // Padding takes the colour of the top-left pixel (white if it is transparent).
-  const px = await sharp(src.data).ensureAlpha().extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
-  const background = px[3] === 255 ? { r: px[0], g: px[1], b: px[2] } : '#ffffff';
-  const canvas = await sharp(src.data).flatten({ background })
-    .resize(W, H, { fit: cover ? 'cover' : 'contain', background }).png().toBuffer();
+  const background = src.data[3] === 255 ? { r: src.data[0], g: src.data[1], b: src.data[2] } : '#ffffff';
+  const canvas = await sharp(src.data, { raw: { width: src.info.width, height: src.info.height, channels: src.info.channels } })
+    .flatten({ background })
+    .resize(W, H, { fit: cover ? 'cover' : 'contain', background })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
 
-  let out, quality = 92;
+  let out, quality = 88;
   do {
-    out = await sharp(canvas).jpeg({ quality, mozjpeg: true, chromaSubsampling: '4:4:4' }).toBuffer();
+    const rawJpg = await sharp(canvas.data, { raw: { width: canvas.info.width, height: canvas.info.height, channels: canvas.info.channels } })
+      .jpeg({ quality, progressive: false, chromaSubsampling: '4:2:0', optimizeCoding: true, mozjpeg: false })
+      .toBuffer();
+    out = ensureJfifBaseline(rawJpg);
     quality -= 4;
   } while (out.length > MAX && quality >= 60);
-  if (out.length > MAX) throw new Error(`${file} is still over 300 KB. Use a simpler image.`);
+  if (out.length > MAX) throw new Error(`${file} is still over ${Math.round(MAX / 1024)} KB. Use a simpler image.`);
 
   // The name contains a fingerprint of the picture: new picture = new URL = no stale cache.
   const hash = createHash('sha256').update(out).digest('hex').slice(0, 8);
@@ -605,6 +639,7 @@ for (const file of files) {
 }
 
 if (!manifest.home) throw new Error('og-src/home.png (or .jpg) is required: it is the default banner.');
+await mkdir('src/og', { recursive: true });
 await writeFile('src/og/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 ```
 
@@ -652,16 +687,26 @@ async function sitemap(url, depth = 0) {
   }
 }
 
-function size(b) { // width and height of PNG or JPG
-  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+function inspectImage(b) { // dimensions plus baseline JFIF checks for PNG or JPG
+  if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), format: 'png' };
   if (b.readUInt16BE(0) !== 0xffd8) return null;
+  let w, h, progressive = false, hasJfif = false, heavyMeta = false;
   for (let i = 2; i < b.length - 9;) {
     if (b[i] !== 0xff) { i++; continue; }
     const m = b[i + 1];
-    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
-    i += 2 + b.readUInt16BE(i + 2);
+    if (m === 0xd8 || m === 0xd9 || m === 0x00 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+    const len = b.readUInt16BE(i + 2);
+    if (m === 0xe0) hasJfif = true;
+    else if (m >= 0xe1 && m <= 0xef && len > 1024) heavyMeta = true;
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) {
+      progressive ||= m === 0xc2;
+      w = b.readUInt16BE(i + 7);
+      h = b.readUInt16BE(i + 5);
+    }
+    if (m === 0xda) break;
+    i += 2 + len;
   }
-  return null;
+  return w && h ? { w, h, format: 'jpeg', progressive, hasJfif, heavyMeta } : null;
 }
 
 async function checkPage(url) {
@@ -705,11 +750,15 @@ async function checkImage(url, { at, w, h }) {
     const type = r.headers.get('content-type') ?? '', b = Buffer.from(await r.arrayBuffer());
     if (!/^image\/(jpeg|png)/.test(type)) { bad(`is "${type}". Use JPG or PNG.`); continue; }
     if (b.length >= 600 * 1024) bad(`is ${Math.round(b.length / 1024)} KB, WhatsApp's limit is 600 KB`);
-    else if (b.length > 300 * 1024) warnings.push(`image ${url} is ${Math.round(b.length / 1024)} KB, aim for under 300 KB`);
-    const s = size(b);
-    if (!s) { bad('could not be read'); continue; }
-    if (w && h && (s[0] !== w || s[1] !== h)) bad(`is ${s.join('x')} but the tags say ${w}x${h}`);
-    if (s[0] < 1200 || Math.abs(s[0] / s[1] - 1.91) > 0.03) bad(`is ${s.join('x')}, should be 1200x630`);
+    else if (b.length > 150 * 1024) warnings.push(`image ${url} is ${Math.round(b.length / 1024)} KB, aim for under 150 KB`);
+    const info = inspectImage(b);
+    if (!info) { bad('could not be read'); continue; }
+    if (w && h && (info.w !== w || info.h !== h)) bad(`is ${info.w}x${info.h} but the tags say ${w}x${h}`);
+    if (info.w < 1200 || Math.abs(info.w / info.h - 1.91) > 0.03) bad(`is ${info.w}x${info.h}, should be 1200x630`);
+    if (info.format === 'jpeg' && (info.progressive || !info.hasJfif || info.heavyMeta)) {
+      const reasons = [info.progressive && 'progressive SOF2', !info.hasJfif && 'missing JFIF header', info.heavyMeta && 'large metadata block'].filter(Boolean).join(', ');
+      warnings.push(`image ${url} uses ${reasons}; re-run make-og.mjs for baseline JFIF`);
+    }
   }
 }
 

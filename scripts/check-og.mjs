@@ -38,16 +38,26 @@ async function sitemap(url, depth = 0) {
   }
 }
 
-function size(b) { // width and height of PNG or JPG
-  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+function inspectImage(b) { // dimensions plus baseline JFIF checks for PNG or JPG
+  if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), format: 'png' };
   if (b.readUInt16BE(0) !== 0xffd8) return null;
+  let w, h, progressive = false, hasJfif = false, heavyMeta = false;
   for (let i = 2; i < b.length - 9;) {
     if (b[i] !== 0xff) { i++; continue; }
     const m = b[i + 1];
-    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
-    i += 2 + b.readUInt16BE(i + 2);
+    if (m === 0xd8 || m === 0xd9 || m === 0x00 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+    const len = b.readUInt16BE(i + 2);
+    if (m === 0xe0) hasJfif = true;
+    else if (m >= 0xe1 && m <= 0xef && len > 1024) heavyMeta = true;
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) {
+      progressive ||= m === 0xc2;
+      w = b.readUInt16BE(i + 7);
+      h = b.readUInt16BE(i + 5);
+    }
+    if (m === 0xda) break;
+    i += 2 + len;
   }
-  return null;
+  return w && h ? { w, h, format: 'jpeg', progressive, hasJfif, heavyMeta } : null;
 }
 
 async function checkPage(url) {
@@ -91,11 +101,15 @@ async function checkImage(url, { at, w, h }) {
     const type = r.headers.get('content-type') ?? '', b = Buffer.from(await r.arrayBuffer());
     if (!/^image\/(jpeg|png)/.test(type)) { bad(`is "${type}". Use JPG or PNG.`); continue; }
     if (b.length >= 600 * 1024) bad(`is ${Math.round(b.length / 1024)} KB, WhatsApp's limit is 600 KB`);
-    else if (b.length > 300 * 1024) warnings.push(`image ${url} is ${Math.round(b.length / 1024)} KB, aim for under 300 KB`);
-    const s = size(b);
-    if (!s) { bad('could not be read'); continue; }
-    if (w && h && (s[0] !== w || s[1] !== h)) bad(`is ${s.join('x')} but the tags say ${w}x${h}`);
-    if (s[0] < 1200 || Math.abs(s[0] / s[1] - 1.91) > 0.03) bad(`is ${s.join('x')}, should be 1200x630`);
+    else if (b.length > 150 * 1024) warnings.push(`image ${url} is ${Math.round(b.length / 1024)} KB, aim for under 150 KB`);
+    const info = inspectImage(b);
+    if (!info) { bad('could not be read'); continue; }
+    if (w && h && (info.w !== w || info.h !== h)) bad(`is ${info.w}x${info.h} but the tags say ${w}x${h}`);
+    if (info.w < 1200 || Math.abs(info.w / info.h - 1.91) > 0.03) bad(`is ${info.w}x${info.h}, should be 1200x630`);
+    if (info.format === 'jpeg' && (info.progressive || !info.hasJfif || info.heavyMeta)) {
+      const reasons = [info.progressive && 'progressive SOF2', !info.hasJfif && 'missing JFIF header', info.heavyMeta && 'large metadata block'].filter(Boolean).join(', ');
+      warnings.push(`image ${url} uses ${reasons}; re-run make-og.mjs for baseline JFIF`);
+    }
   }
 }
 
