@@ -1,0 +1,12 @@
+---
+// Astro only. Place inside <head>, in the shared layout.
+import { metaTags, resolve, type PageInput } from './core';
+
+type Props = Omit<PageInput, 'path'> & { path?: string };
+const page: PageInput = { ...Astro.props, path: Astro.props.path ?? Astro.url.pathname };
+const r = resolve(page);
+---
+
+<title>{r.fullTitle}</title>
+<link rel="canonical" href={r.url} />
+{metaTags(page).map((tag) => <meta {...tag} />)}
